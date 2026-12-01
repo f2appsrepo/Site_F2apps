@@ -1,0 +1,6 @@
+{
+  "name": "F2 APPS",
+  "description": "Soluções digitais com inteligência artificial integradas ao WhatsApp para organização de rotina profissional, gestão e produtividade.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
