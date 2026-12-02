@@ -1,0 +1,115 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/caixapratica",
+      "destination": "/caixa-pratica/",
+      "permanent": true
+    },
+    {
+      "source": "/caixapratica/:path*",
+      "destination": "/caixa-pratica/",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/caixa-pratica/sw.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/caixa-pratica",
+      "destination": "/caixa-pratica/index.html"
+    },
+    {
+      "source": "/caixa-pratica/",
+      "destination": "/caixa-pratica/index.html"
+    },
+    {
+      "source": "/caixa-pratica/rateio",
+      "destination": "/caixa-pratica/rateio/index.html"
+    },
+    {
+      "source": "/caixa-pratica/rateio/",
+      "destination": "/caixa-pratica/rateio/index.html"
+    },
+    {
+      "source": "/caixa-pratica/termometro-humor",
+      "destination": "/caixa-pratica/termometro-humor/index.html"
+    },
+    {
+      "source": "/caixa-pratica/termometro-humor/",
+      "destination": "/caixa-pratica/termometro-humor/index.html"
+    },
+    {
+      "source": "/caixa-pratica/ultima-vez",
+      "destination": "/caixa-pratica/ultima-vez/index.html"
+    },
+    {
+      "source": "/caixa-pratica/ultima-vez/",
+      "destination": "/caixa-pratica/ultima-vez/index.html"
+    },
+    {
+      "source": "/caixa-pratica/porcentagem",
+      "destination": "/caixa-pratica/porcentagem/index.html"
+    },
+    {
+      "source": "/caixa-pratica/porcentagem/",
+      "destination": "/caixa-pratica/porcentagem/index.html"
+    },
+    {
+      "source": "/caixa-pratica/juros",
+      "destination": "/caixa-pratica/juros/index.html"
+    },
+    {
+      "source": "/caixa-pratica/juros/",
+      "destination": "/caixa-pratica/juros/index.html"
+    },
+    {
+      "source": "/caixa-pratica/idade",
+      "destination": "/caixa-pratica/idade/index.html"
+    },
+    {
+      "source": "/caixa-pratica/idade/",
+      "destination": "/caixa-pratica/idade/index.html"
+    },
+    {
+      "source": "/caixa-pratica/guias/porcentagem",
+      "destination": "/caixa-pratica/guias/porcentagem/index.html"
+    },
+    {
+      "source": "/caixa-pratica/guias/porcentagem/",
+      "destination": "/caixa-pratica/guias/porcentagem/index.html"
+    },
+    {
+      "source": "/caixa-pratica/guias/juros-compostos",
+      "destination": "/caixa-pratica/guias/juros-compostos/index.html"
+    },
+    {
+      "source": "/caixa-pratica/guias/juros-compostos/",
+      "destination": "/caixa-pratica/guias/juros-compostos/index.html"
+    },
+    {
+      "source": "/caixa-pratica/guias/idade-exata",
+      "destination": "/caixa-pratica/guias/idade-exata/index.html"
+    },
+    {
+      "source": "/caixa-pratica/guias/idade-exata/",
+      "destination": "/caixa-pratica/guias/idade-exata/index.html"
+    },
+    {
+      "source": "/((?!caixa-pratica|assets|sitemap\\.xml|robots\\.txt).*)",
+      "destination": "/index.html"
+    }
+  ]
+}
