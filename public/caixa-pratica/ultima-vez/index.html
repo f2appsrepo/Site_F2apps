@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rastreador Última Vez: Controle Hábitos e Tarefas | CaixaPrática</title>
+    <meta
+      name="description"
+      content="Saiba há quantos dias você trocou a escova, regou plantas ou fez manutenção. Defina intervalos e veja o que já passou do prazo sem criar conta."
+    />
+    <link rel="canonical" href="https://f2apps.com/caixa-pratica/ultima-vez" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CaixaPrática — F2APPS" />
+    <meta property="og:title" content="Rastreador Última Vez: Controle Hábitos e Tarefas | CaixaPrática" />
+    <meta
+      property="og:description"
+      content="Registre tarefas recorrentes e acompanhe exatamente há quantos dias realizou cada uma pela última vez, 100% offline."
+    />
+    <meta property="og:url" content="https://f2apps.com/caixa-pratica/ultima-vez" />
+    <meta property="og:image" content="https://f2apps.com/og/caixa-pratica-ultima-vez.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Rastreador Última Vez: Controle Hábitos e Tarefas | CaixaPrática" />
+    <meta
+      name="twitter:description"
+      content="Controle há quantos dias realizou tarefas domésticas, cuidados pessoais ou rotinas do trabalho sem cadastro."
+    />
+    <meta name="theme-color" content="#00C9A7" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="CaixaPrática" />
+    <link rel="manifest" href="/caixa-pratica/manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="/caixa-pratica/icon.svg" />
+    <link rel="stylesheet" href="/caixa-pratica/styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Última Vez — Rastreador de Hábitos e Tarefas | CaixaPrática",
+            "url": "https://f2apps.com/caixa-pratica/ultima-vez",
+            "applicationCategory": "ProductivityApplication",
+            "operatingSystem": "All",
+            "browserRequirements": "Funciona offline no navegador.",
+            "inLanguage": "pt-BR",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "BRL"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Para que serve o rastreador Última Vez?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Ele ajuda a lembrar quando foi a última vez que você realizou tarefas espaçadas, como trocar a escova de dentes, limpar o filtro do ar-condicionado, trocar óleo do carro ou ligar para um familiar."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Como funcionam os intervalos sugeridos?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Ao adicionar um item, você pode informar um intervalo opcional em dias. Quando o prazo é atingido, a linha recebe um destaque visual automático no topo da lista."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "F2APPS", "item": "https://f2apps.com/" },
+              { "@type": "ListItem", "position": 2, "name": "CaixaPrática", "item": "https://f2apps.com/caixa-pratica" },
+              { "@type": "ListItem", "position": 3, "name": "Última vez", "item": "https://f2apps.com/caixa-pratica/ultima-vez" }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+
+  <body data-cp-page="lasttime">
+    <header class="cp-topbar">
+      <div class="cp-topbar-inner">
+        <div class="cp-topbar-left">
+          <a href="/caixa-pratica/" class="cp-back-btn" aria-label="Voltar para o hub CaixaPrática">← Voltar</a>
+          <a href="/caixa-pratica/" class="cp-brand-tag">CaixaPrática</a>
+        </div>
+        <div class="cp-topbar-right">
+          <span id="network-status" class="cp-status-indicator" data-online="true" aria-live="polite">Online</span>
+          <button id="btn-install-pwa" type="button" class="cp-install-btn" hidden>Instalar app</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="cp-container">
+      <nav aria-label="Breadcrumb" class="cp-breadcrumb">
+        <a href="/">F2APPS</a>
+        <span aria-hidden="true">›</span>
+        <a href="/caixa-pratica/">CaixaPrática</a>
+        <span aria-hidden="true">›</span>
+        <span aria-current="page">Última vez</span>
+      </nav>
+
+      <section class="cp-view cp-panel">
+        <div class="cp-panel-header">
+          <span class="cp-app-icon" aria-hidden="true">⏱️</span>
+          <div>
+            <h1>Última vez — Rastreador de tarefas e hábitos</h1>
+            <p>Acompanhe há quantos dias realizou seus itens recorrentes</p>
+          </div>
+        </div>
+
+        <form id="lasttime-form" class="cp-form-grid cols-3" novalidate>
+          <div class="cp-field" style="grid-column: span 1;">
+            <label for="lasttime-item" class="cp-label">Novo item</label>
+            <input
+              id="lasttime-item"
+              type="text"
+              placeholder="Ex.: Trocar escova de dentes"
+              class="cp-input"
+              required
+            />
+          </div>
+
+          <div class="cp-field">
+            <label for="lasttime-interval" class="cp-label">Lembrar a cada (dias, opcional)</label>
+            <input
+              id="lasttime-interval"
+              type="number"
+              min="1"
+              max="3650"
+              placeholder="Ex.: 90"
+              class="cp-input"
+            />
+          </div>
+
+          <div class="cp-field" style="justify-content: flex-end;">
+            <button type="submit" class="cp-primary-btn">Adicionar item</button>
+          </div>
+        </form>
+
+        <div id="lasttime-suggestions" class="cp-btn-row" style="margin-top: 12px;" hidden>
+          <span style="font-size: 0.78rem; color: var(--cp-muted); align-self: center;">Sugestões rápidas:</span>
+          <button type="button" class="cp-chip-btn" data-suggest-item="Trocar escova" data-suggest-days="90">+ Trocar escova (90d)</button>
+          <button type="button" class="cp-chip-btn" data-suggest-item="Regar plantas" data-suggest-days="7">+ Regar plantas (7d)</button>
+          <button type="button" class="cp-chip-btn" data-suggest-item="Ligar pra família" data-suggest-days="14">+ Ligar pra família (14d)</button>
+        </div>
+
+        <div id="lasttime-list" class="cp-lasttime-list"></div>
+      </section>
+
+      <article class="cp-seo-section">
+        <h2>Ideias do que acompanhar com o Última Vez</h2>
+        <p>
+          Diferente de listas de tarefas diárias comuns, o rastreador Última Vez foca naquelas
+          atividades que não têm hora marcada, mas que precisam acontecer de tempos em tempos.
+          Os itens mais antigos aparecem sempre no topo da lista.
+        </p>
+        <ul>
+          <li><strong>Casa e manutenção:</strong> limpar filtro de ar-condicionado (30 dias), trocar filtro de água (180 dias), regar plantas (7 dias).</li>
+          <li><strong>Saúde e rotina:</strong> trocar escova de dentes (90 dias), consulta odontológica (180 dias), revisão do carro.</li>
+          <li><strong>Trabalho e negócios:</strong> backup de arquivos importantes (14 dias), revisão de custos e assinaturas (30 dias).</li>
+        </ul>
+
+        <h2>Perguntas frequentes</h2>
+        <div class="cp-faq-list">
+          <details class="cp-faq-item">
+            <summary>Como marco que realizei uma tarefa hoje?</summary>
+            <p>Basta clicar no botão <strong>Feito agora</strong> ao lado do item. A contagem é zerada para "Feito hoje" instantaneamente.</p>
+          </details>
+          <details class="cp-faq-item">
+            <summary>Os itens ficam salvos se eu fechar o navegador?</summary>
+            <p>Sim. Todos os registros ficam armazenados localmente no seu dispositivo e carregam mesmo sem internet.</p>
+          </details>
+        </div>
+
+        <div class="cp-related-box">
+          <h2>Outras ferramentas do CaixaPrática</h2>
+          <div class="cp-related-grid">
+            <a href="/caixa-pratica/termometro-humor/" class="cp-related-link">
+              <strong>😊 Termômetro de humor</strong>
+              <span>Acompanhe seu estado diário em 1 clique.</span>
+            </a>
+            <a href="/caixa-pratica/idade/" class="cp-related-link">
+              <strong>🎂 Calculadora de idade</strong>
+              <span>Veja dias vividos e contagem para aniversários.</span>
+            </a>
+            <a href="/caixa-pratica/" class="cp-related-link">
+              <strong>🧰 Ver todas as ferramentas</strong>
+              <span>Voltar ao hub CaixaPrática.</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <footer class="cp-footer">
+        <span>CaixaPrática · F2APPS</span>
+        <div class="cp-btn-row">
+          <a href="/caixa-pratica/">Hub CaixaPrática</a>
+          <a href="/">Site F2APPS</a>
+        </div>
+      </footer>
+    </main>
+
+    <div id="toast-stack" class="cp-toast-stack" aria-live="polite"></div>
+
+    <div id="ios-install-modal" class="cp-modal-backdrop" hidden>
+      <div class="cp-modal" role="dialog" aria-modal="true" aria-labelledby="ios-modal-title">
+        <h3 id="ios-modal-title" style="margin: 0 0 8px; font-size: 1.1rem;">Instalar no iPhone / iPad</h3>
+        <p style="margin: 0 0 14px; font-size: 0.9rem; color: var(--cp-muted);">
+          1. Toque no botão <strong>Compartilhar</strong> na barra do Safari.<br />
+          2. Role até <strong>Adicionar à Tela de Início</strong> e confirme.
+        </p>
+        <button id="ios-modal-close" type="button" class="cp-primary-btn" style="width: 100%;">Entendi</button>
+      </div>
+    </div>
+
+    <script type="module" src="/caixa-pratica/app.js"></script>
+  </body>
+</html>

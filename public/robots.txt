@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+
+# Bloqueia parâmetros de consulta duplicados para preservar crawl budget
+Disallow: /*?*sort=
+Disallow: /*?*filter=
+Disallow: /*?*utm_
+Disallow: /*?*fbclid=
+
+Sitemap: https://f2apps.com/sitemap.xml

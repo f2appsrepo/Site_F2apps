@@ -269,7 +269,7 @@ export function ProductsSection() {
                 <div>
                   <div className="flex items-center justify-between gap-2">
                     <p className="text-xs font-medium text-[#7FC6A4]">
-                      Em desenvolvimento · Hub de Micro-soluções
+                      PWA Offline-First · Hub de Micro-soluções
                     </p>
                     <Wrench className="h-5 w-5 text-[#7FC6A4]" aria-hidden="true" />
                   </div>
@@ -283,9 +283,9 @@ export function ProductsSection() {
                   </p>
 
                   <p className="mt-4 text-base leading-[1.7] text-[#CBD2E1]">
-                    Um hub de ferramentas utilitárias para profissionais e empresas,
-                    focado em resolver dores rápidas do dia a dia — como orçamentos,
-                    cálculos e textos prontos para WhatsApp.
+                    Hub de micro-apps rápidos (rateio, humor, última vez, porcentagem,
+                    juros e idade) rodando 100% no navegador com salvamento local e
+                    funcionamento offline.
                   </p>
 
                   {/* Modern utility mini-grid */}
@@ -318,11 +318,18 @@ export function ProductsSection() {
                   </p>
                 </div>
 
-                <div className="mt-8 border-t border-white/10 pt-6">
+                <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-white/10 pt-6">
+                  <a
+                    href="/caixa-pratica/"
+                    className="inline-flex min-h-[44px] items-center gap-2.5 rounded-lg bg-[#7FC6A4] px-5 py-3 text-sm font-semibold text-[#171A3B] transition-colors duration-150 hover:bg-[#6AB591] whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  >
+                    <span>Abrir CaixaPrática</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </a>
+
                   <MorphingDialog>
-                    <MorphingDialogTrigger className="inline-flex min-h-[44px] cursor-pointer items-center gap-2.5 rounded-lg border border-[#7FC6A4]/50 bg-transparent px-5 py-3 text-sm font-semibold text-[#7FC6A4] transition-colors duration-150 hover:border-[#7FC6A4] hover:bg-[#7FC6A4] hover:text-[#171A3B] whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7FC6A4]">
-                      <span>Conhecer o CaixaPrática</span>
-                      <ArrowRight className="h-4 w-4" />
+                    <MorphingDialogTrigger className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-lg border border-white/20 bg-transparent px-4 py-3 text-sm font-semibold text-white transition-colors duration-150 hover:border-[#7FC6A4] hover:text-[#7FC6A4] whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7FC6A4]">
+                      <span>Detalhes</span>
                     </MorphingDialogTrigger>
 
                     <MorphingDialogContainer>
@@ -330,7 +337,7 @@ export function ProductsSection() {
                         <div className="flex items-start justify-between gap-4">
                           <div>
                             <MorphingDialogSubtitle className="text-xs font-medium text-[#7FC6A4]">
-                              Em desenvolvimento · Utilitário Moderno
+                              PWA Offline-First · Armazenamento Local
                             </MorphingDialogSubtitle>
                             <MorphingDialogTitle className="mt-1 font-[Poppins] text-2xl font-bold text-white sm:text-3xl">
                               CaixaPrática
@@ -344,10 +351,9 @@ export function ProductsSection() {
                             Caixa de ferramentas práticas para o seu negócio
                           </p>
                           <p className="text-base leading-[1.7] text-[#CBD2E1]">
-                            Um hub rápido, limpo e intuitivo reunindo micro-soluções para
-                            acelerar entregas de freelancers, autônomos, pequenas empresas
-                            e profissionais liberais como psicólogos, designers e
-                            prestadores de serviço.
+                            Inclui Calculadora de rateio, Termômetro de humor, Última vez,
+                            Calculadora de porcentagem, Calculadora de juros e Calculadora
+                            de idade — tudo salvo localmente no seu navegador via IndexedDB.
                           </p>
 
                           <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -371,6 +377,16 @@ export function ProductsSection() {
                                 </div>
                               );
                             })}
+                          </div>
+
+                          <div className="pt-2">
+                            <a
+                              href="/caixa-pratica/"
+                              className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#7FC6A4] px-5 py-2.5 text-sm font-semibold text-[#171A3B] transition-colors hover:bg-[#6AB591]"
+                            >
+                              <span>Acessar hub CaixaPrática</span>
+                              <ArrowRight className="h-4 w-4" />
+                            </a>
                           </div>
 
                           {caixaSent ? (

@@ -9,6 +9,62 @@ export default defineConfig(() => {
     plugins: [
       react(),
       tailwindcss(),
+      {
+        name: 'serve-caixapratica-subpages',
+        configureServer(server) {
+          server.middlewares.use((req, res, next) => {
+            if (!req.url || (req.method !== 'GET' && req.method !== 'HEAD')) {
+              return next();
+            }
+            const urlPath = req.url.split('?')[0];
+            if (!urlPath.startsWith('/caixa-pratica')) {
+              return next();
+            }
+            if (path.extname(urlPath) && !urlPath.endsWith('.html')) {
+              return next();
+            }
+            const cleanRel = urlPath.replace(/^\/+/, '').replace(/\/+$/, '');
+            const candidate = cleanRel.endsWith('.html')
+              ? path.resolve(__dirname, 'public', cleanRel)
+              : path.resolve(__dirname, 'public', cleanRel, 'index.html');
+
+            if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) {
+              res.statusCode = 200;
+              res.setHeader('Content-Type', 'text/html; charset=utf-8');
+              res.setHeader('Cache-Control', 'no-cache');
+              fs.createReadStream(candidate).pipe(res);
+              return;
+            }
+            return next();
+          });
+        },
+        configurePreviewServer(server) {
+          server.middlewares.use((req, res, next) => {
+            if (!req.url || (req.method !== 'GET' && req.method !== 'HEAD')) {
+              return next();
+            }
+            const urlPath = req.url.split('?')[0];
+            if (!urlPath.startsWith('/caixa-pratica')) {
+              return next();
+            }
+            if (path.extname(urlPath) && !urlPath.endsWith('.html')) {
+              return next();
+            }
+            const cleanRel = urlPath.replace(/^\/+/, '').replace(/\/+$/, '');
+            const candidate = cleanRel.endsWith('.html')
+              ? path.resolve(__dirname, 'dist', cleanRel)
+              : path.resolve(__dirname, 'dist', cleanRel, 'index.html');
+
+            if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) {
+              res.statusCode = 200;
+              res.setHeader('Content-Type', 'text/html; charset=utf-8');
+              fs.createReadStream(candidate).pipe(res);
+              return;
+            }
+            return next();
+          });
+        },
+      },
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.

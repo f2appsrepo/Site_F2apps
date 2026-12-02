@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Termômetro de Humor Diário Privado e Offline | CaixaPrática</title>
+    <meta
+      name="description"
+      content="Registre seu humor em 1 clique por dia, acompanhe sua sequência (streak) e visualize a média móvel de 7 dias com privacidade total no navegador."
+    />
+    <link rel="canonical" href="https://f2apps.com/caixa-pratica/termometro-humor" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CaixaPrática — F2APPS" />
+    <meta property="og:title" content="Termômetro de Humor Diário Privado e Offline | CaixaPrática" />
+    <meta
+      property="og:description"
+      content="Acompanhe seu bem-estar diário em 1 clique com sequência de dias e gráfico dos últimos 30 dias salvo somente no seu dispositivo."
+    />
+    <meta property="og:url" content="https://f2apps.com/caixa-pratica/termometro-humor" />
+    <meta property="og:image" content="https://f2apps.com/og/caixa-pratica-humor.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Termômetro de Humor Diário Privado e Offline | CaixaPrática" />
+    <meta
+      name="twitter:description"
+      content="Check-in diário de humor em 1 clique com média móvel de 7 dias e gráfico de 30 dias sem cadastro."
+    />
+    <meta name="theme-color" content="#00C9A7" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="CaixaPrática" />
+    <link rel="manifest" href="/caixa-pratica/manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="/caixa-pratica/icon.svg" />
+    <link rel="stylesheet" href="/caixa-pratica/styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Termômetro de Humor Diário — CaixaPrática",
+            "url": "https://f2apps.com/caixa-pratica/termometro-humor",
+            "applicationCategory": "HealthApplication",
+            "operatingSystem": "All",
+            "browserRequirements": "Funciona offline no navegador.",
+            "inLanguage": "pt-BR",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "BRL"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Meus registros de humor ficam privados?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Sim. Seus check-ins emocionais nunca saem do seu celular ou computador. Não há login, nuvem nem envio de dados a terceiros."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Posso alterar o humor que registrei hoje?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Sim. Basta tocar em outro emoji no mesmo dia para atualizar o registro do dia atual automaticamente."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "F2APPS", "item": "https://f2apps.com/" },
+              { "@type": "ListItem", "position": 2, "name": "CaixaPrática", "item": "https://f2apps.com/caixa-pratica" },
+              { "@type": "ListItem", "position": 3, "name": "Termômetro de Humor", "item": "https://f2apps.com/caixa-pratica/termometro-humor" }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+
+  <body data-cp-page="mood">
+    <header class="cp-topbar">
+      <div class="cp-topbar-inner">
+        <div class="cp-topbar-left">
+          <a href="/caixa-pratica/" class="cp-back-btn" aria-label="Voltar para o hub CaixaPrática">← Voltar</a>
+          <a href="/caixa-pratica/" class="cp-brand-tag">CaixaPrática</a>
+        </div>
+        <div class="cp-topbar-right">
+          <span id="network-status" class="cp-status-indicator" data-online="true" aria-live="polite">Online</span>
+          <button id="btn-install-pwa" type="button" class="cp-install-btn" hidden>Instalar app</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="cp-container">
+      <nav aria-label="Breadcrumb" class="cp-breadcrumb">
+        <a href="/">F2APPS</a>
+        <span aria-hidden="true">›</span>
+        <a href="/caixa-pratica/">CaixaPrática</a>
+        <span aria-hidden="true">›</span>
+        <span aria-current="page">Termômetro de humor</span>
+      </nav>
+
+      <section class="cp-view cp-panel">
+        <div class="cp-panel-header">
+          <span class="cp-app-icon" aria-hidden="true">😊</span>
+          <div>
+            <h1>Termômetro de humor diário</h1>
+            <p id="mood-today-status">Toque em um emoji para registrar seu dia</p>
+          </div>
+        </div>
+
+        <div class="cp-mood-grid" role="group" aria-label="Escolha seu humor de hoje">
+          <button type="button" class="cp-mood-btn" data-score="1" data-emoji="😞" aria-label="Muito ruim (1)">😞</button>
+          <button type="button" class="cp-mood-btn" data-score="2" data-emoji="😕" aria-label="Ruim (2)">😕</button>
+          <button type="button" class="cp-mood-btn" data-score="3" data-emoji="😐" aria-label="Neutro (3)">😐</button>
+          <button type="button" class="cp-mood-btn" data-score="4" data-emoji="🙂" aria-label="Bom (4)">🙂</button>
+          <button type="button" class="cp-mood-btn" data-score="5" data-emoji="😄" aria-label="Excelente (5)">😄</button>
+        </div>
+
+        <div class="cp-metrics-grid" style="margin-top: 20px;">
+          <div class="cp-metric-card">
+            <span>Sequência atual (streak)</span>
+            <strong id="mood-streak">0 dias</strong>
+          </div>
+          <div class="cp-metric-card">
+            <span>Média móvel (7 dias)</span>
+            <strong id="mood-avg-7d">—</strong>
+          </div>
+        </div>
+
+        <div class="cp-mood-chart-wrap">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+            <span class="cp-label">Últimos 30 dias</span>
+            <span style="font-size: 0.75rem; color: var(--cp-muted);" id="mood-count-label">0 registros</span>
+          </div>
+          <svg
+            id="mood-chart-svg"
+            viewBox="0 0 600 130"
+            width="100%"
+            height="130"
+            role="img"
+            aria-label="Gráfico de humor dos últimos 30 dias"
+          ></svg>
+        </div>
+      </section>
+
+      <article class="cp-seo-section">
+        <h2>Por que acompanhar o humor diariamente em 1 clique</h2>
+        <p>
+          Fazer um registro rápido do seu estado emocional ao longo da semana ajuda a perceber
+          padrões de energia, estresse no trabalho e qualidade de descanso sem exigir longos diários.
+          Com apenas um toque por dia, o Termômetro de Humor cria um histórico visual claro dos
+          últimos 30 dias.
+        </p>
+
+        <h2>Como funciona a média móvel de 7 dias</h2>
+        <p>
+          A média móvel considera os seus últimos sete registros para suavizar oscilações pontuais
+          de um único dia ruim ou muito agitado, mostrando a tendência real do seu bem-estar na
+          semana em uma escala de 1 a 5.
+        </p>
+
+        <h2>Perguntas frequentes</h2>
+        <div class="cp-faq-list">
+          <details class="cp-faq-item">
+            <summary>Preciso criar conta para salvar meu histórico de humor?</summary>
+            <p>Não. Tudo é salvo diretamente no armazenamento local do seu navegador, garantindo sigilo completo.</p>
+          </details>
+          <details class="cp-faq-item">
+            <summary>O que acontece se eu mudar de humor durante o dia?</summary>
+            <p>Você pode tocar em outro emoji a qualquer momento do dia para atualizar a nota de hoje sem duplicar registros.</p>
+          </details>
+        </div>
+
+        <div class="cp-related-box">
+          <h2>Outras ferramentas do CaixaPrática</h2>
+          <div class="cp-related-grid">
+            <a href="/caixa-pratica/ultima-vez/" class="cp-related-link">
+              <strong>⏱️ Rastreador Última Vez</strong>
+              <span>Acompanhe hábitos e pausas saudáveis.</span>
+            </a>
+            <a href="/caixa-pratica/idade/" class="cp-related-link">
+              <strong>🎂 Calculadora de idade</strong>
+              <span>Veja quantos dias você já viveu até hoje.</span>
+            </a>
+            <a href="/caixa-pratica/" class="cp-related-link">
+              <strong>🧰 Ver todas as ferramentas</strong>
+              <span>Voltar ao hub CaixaPrática.</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <footer class="cp-footer">
+        <span>CaixaPrática · F2APPS</span>
+        <div class="cp-btn-row">
+          <a href="/caixa-pratica/">Hub CaixaPrática</a>
+          <a href="/">Site F2APPS</a>
+        </div>
+      </footer>
+    </main>
+
+    <div id="toast-stack" class="cp-toast-stack" aria-live="polite"></div>
+
+    <div id="ios-install-modal" class="cp-modal-backdrop" hidden>
+      <div class="cp-modal" role="dialog" aria-modal="true" aria-labelledby="ios-modal-title">
+        <h3 id="ios-modal-title" style="margin: 0 0 8px; font-size: 1.1rem;">Instalar no iPhone / iPad</h3>
+        <p style="margin: 0 0 14px; font-size: 0.9rem; color: var(--cp-muted);">
+          1. Toque no botão <strong>Compartilhar</strong> na barra do Safari.<br />
+          2. Role até <strong>Adicionar à Tela de Início</strong> e confirme.
+        </p>
+        <button id="ios-modal-close" type="button" class="cp-primary-btn" style="width: 100%;">Entendi</button>
+      </div>
+    </div>
+
+    <script type="module" src="/caixa-pratica/app.js"></script>
+  </body>
+</html>

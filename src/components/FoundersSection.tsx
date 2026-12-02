@@ -1,4 +1,5 @@
 import { ArrowDownRight, ArrowRight } from 'lucide-react';
+import { motion, useReducedMotion } from 'motion/react';
 import { InView } from './motion-primitives/in-view';
 import { SpotlightCard } from './motion-primitives/spotlight';
 import { BrandGeometricFrames } from './BrandGeometricFrames';
@@ -26,6 +27,8 @@ const FOUNDERS: Founder[] = [
 ];
 
 export function FoundersSection() {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
     <section
       id="fundadores"
@@ -45,20 +48,39 @@ export function FoundersSection() {
             O que é F2?
           </h2>
 
-          {/* Brand Manual Page 5 visual origin diagram */}
+          {/* Brand Manual Page 5 visual origin diagram with spring pop */}
           <div className="mt-8 flex flex-col items-center">
-            <div className="inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-[#7FC6A4]/20 font-[Poppins] text-2xl font-bold text-[#171A3B]">
+            <motion.div
+              initial={shouldReduceMotion ? false : { scale: 0.85, opacity: 0 }}
+              whileInView={{ scale: 1, opacity: 1 }}
+              viewport={{ once: true, amount: 0.4 }}
+              whileHover={shouldReduceMotion ? undefined : { scale: 1.08, rotate: -3 }}
+              transition={{ type: 'spring', stiffness: 260, damping: 18 }}
+              className="inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-[#7FC6A4]/20 font-[Poppins] text-2xl font-bold text-[#171A3B]"
+            >
               F2
-            </div>
+            </motion.div>
             <div className="mt-3 flex items-center justify-center gap-6 text-sm font-medium text-[#171A3B] sm:gap-12">
-              <span className="inline-flex items-center gap-1.5">
+              <motion.span
+                initial={shouldReduceMotion ? false : { opacity: 0, x: -12 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: 0.1 }}
+                className="inline-flex items-center gap-1.5"
+              >
                 <ArrowDownRight className="h-4 w-4 text-[#7FC6A4]" aria-hidden="true" />
                 Felipe <strong className="font-semibold text-[#171A3B]">F</strong>ortunato
-              </span>
-              <span className="inline-flex items-center gap-1.5">
+              </motion.span>
+              <motion.span
+                initial={shouldReduceMotion ? false : { opacity: 0, x: 12 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: 0.15 }}
+                className="inline-flex items-center gap-1.5"
+              >
                 <ArrowDownRight className="h-4 w-4 text-[#7FC6A4]" aria-hidden="true" />
                 André <strong className="font-semibold text-[#171A3B]">F</strong>ortunato
-              </span>
+              </motion.span>
             </div>
           </div>
 
@@ -70,31 +92,30 @@ export function FoundersSection() {
           </p>
         </InView>
 
-        {/* Spotlight Founder Cards with Brand-Framed Cutout Portraits */}
+        {/* Spotlight Founder Cards with Kinetic Brand-Framed Cutout Portraits */}
         <div className="mt-14 grid grid-cols-1 gap-8 md:grid-cols-2">
           {FOUNDERS.map((founder, idx) => (
             <InView
               key={founder.name}
               transition={{
                 duration: 0.45,
-                delay: idx * 0.1,
+                delay: idx * 0.12,
                 ease: [0.16, 1, 0.3, 1],
               }}
             >
               <SpotlightCard
-                spotlightColor="rgba(127, 198, 164, 0.16)"
+                spotlightColor="rgba(127, 198, 164, 0.18)"
                 borderGlowColor="rgba(23, 26, 59, 0.55)"
-                className="h-full rounded-2xl border border-[#171A3B]/12 bg-[#F5F5F4] p-7 sm:p-8"
+                className="group h-full rounded-2xl border border-[#171A3B]/12 bg-[#F5F5F4] p-7 transition-transform duration-200 hover:-translate-y-1 sm:p-8"
               >
                 <div className="flex h-full flex-col gap-6 sm:flex-row sm:items-start">
-                  {/* Brand Manual inspired portrait frame */}
+                  {/* Brand Manual inspired portrait frame with hover geometric rotation */}
                   <div className="relative mx-auto h-52 w-44 shrink-0 overflow-hidden rounded-xl border border-[#171A3B]/15 bg-[#171A3B] sm:mx-0">
-                    {/* Subtle Brand Manual layered geometric accent behind portrait */}
                     <svg
                       viewBox="0 0 180 210"
                       fill="none"
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 h-full w-full opacity-55"
+                      className="pointer-events-none absolute inset-0 h-full w-full opacity-60"
                     >
                       <rect
                         x="22"
@@ -103,6 +124,7 @@ export function FoundersSection() {
                         height="156"
                         stroke="#7FC6A4"
                         strokeWidth="1.5"
+                        className="origin-center transition-transform duration-500 ease-out group-hover:-rotate-3 group-hover:scale-105"
                       />
                       <rect
                         x="22"
@@ -112,12 +134,13 @@ export function FoundersSection() {
                         stroke="#F4DC4C"
                         strokeWidth="1.5"
                         transform="rotate(9 90 104)"
+                        className="origin-center transition-transform duration-500 ease-out group-hover:rotate-6 group-hover:scale-105"
                       />
                     </svg>
                     <img
                       src={founder.photo}
                       alt={`${founder.name} — ${founder.role}`}
-                      className="relative z-10 h-full w-full object-cover object-top pt-2"
+                      className="relative z-10 h-full w-full object-cover object-top pt-2 transition-transform duration-300 ease-out group-hover:scale-[1.03]"
                       referrerPolicy="no-referrer"
                     />
                   </div>
@@ -142,13 +165,16 @@ export function FoundersSection() {
         </div>
 
         <InView className="mt-12 flex justify-center">
-          <a
+          <motion.a
             href="#contato"
-            className="inline-flex min-h-[44px] items-center gap-2.5 rounded-lg bg-[#171A3B] px-6 py-3 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#10122B] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171A3B]"
+            whileHover={shouldReduceMotion ? undefined : { y: -2 }}
+            whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
+            transition={{ duration: 0.15 }}
+            className="group inline-flex min-h-[44px] items-center gap-2.5 rounded-lg bg-[#171A3B] px-6 py-3 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#10122B] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171A3B]"
           >
-            Tirar minhas dúvidas
-            <ArrowRight className="h-4 w-4 text-[#7FC6A4]" />
-          </a>
+            <span>Tirar minhas dúvidas</span>
+            <ArrowRight className="h-4 w-4 text-[#7FC6A4] transition-transform duration-200 group-hover:translate-x-1" />
+          </motion.a>
         </InView>
       </div>
     </section>

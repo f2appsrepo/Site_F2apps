@@ -1,0 +1,32 @@
+{
+  "id": "./",
+  "name": "CaixaPrática — F2APPS",
+  "short_name": "CaixaPrática",
+  "description": "Hub de micro-soluções offline-first para o dia a dia profissional, com salvamento local no navegador.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f1115",
+  "theme_color": "#00C9A7",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%230f1115'/%3E%3Crect x='24' y='24' width='144' height='144' rx='28' fill='none' stroke='%2300C9A7' stroke-width='10'/%3E%3Cpath d='M62 78h68v52a10 10 0 0 1-10 10H72a10 10 0 0 1-10-10V78zm18-20h32a8 8 0 0 1 8 8v12H72V66a8 8 0 0 1 8-8z' fill='%2300C9A7'/%3E%3Ccircle cx='96' cy='106' r='8' fill='%230f1115'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='104' fill='%230f1115'/%3E%3Crect x='56' y='56' width='400' height='400' rx='76' fill='none' stroke='%2300C9A7' stroke-width='22'/%3E%3Cpath d='M160 206h192v144a24 24 0 0 1-24 24H184a24 24 0 0 1-24-24V206zm48-56h96a20 20 0 0 1 20 20v36H188v-36a20 20 0 0 1 20-20z' fill='%2300C9A7'/%3E%3Ccircle cx='256' cy='284' r='22' fill='%230f1115'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%230f1115'/%3E%3Crect x='96' y='96' width='320' height='320' rx='64' fill='none' stroke='%2300C9A7' stroke-width='20'/%3E%3Cpath d='M178 220h156v118a18 18 0 0 1-18 18H196a18 18 0 0 1-18-18V220zm38-46h80a16 16 0 0 1 16 16v30H200v-30a16 16 0 0 1 16-16z' fill='%2300C9A7'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

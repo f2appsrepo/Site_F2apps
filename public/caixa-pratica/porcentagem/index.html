@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculadora de Porcentagem Online: Desconto e Aumento | CaixaPrática</title>
+    <meta
+      name="description"
+      content="Calcule X% de Y, descubra quanto % um valor representa e simule aumentos ou descontos na hora. Rápida, gratuita e funciona sem internet."
+    />
+    <link rel="canonical" href="https://f2apps.com/caixa-pratica/porcentagem" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CaixaPrática — F2APPS" />
+    <meta property="og:title" content="Calculadora de Porcentagem Online: Desconto e Aumento | CaixaPrática" />
+    <meta
+      property="og:description"
+      content="Calcule X% de Y, proporções entre valores, acréscimos e descontos instantaneamente no navegador, mesmo offline."
+    />
+    <meta property="og:url" content="https://f2apps.com/caixa-pratica/porcentagem" />
+    <meta property="og:image" content="https://f2apps.com/og/caixa-pratica-porcentagem.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Calculadora de Porcentagem Online: Desconto e Aumento | CaixaPrática" />
+    <meta
+      name="twitter:description"
+      content="Três modos em uma calculadora: X% de Y, proporção percentual e aumento ou desconto. Gratuita e offline."
+    />
+    <meta name="theme-color" content="#00C9A7" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="CaixaPrática" />
+    <link rel="manifest" href="/caixa-pratica/manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="/caixa-pratica/icon.svg" />
+    <link rel="stylesheet" href="/caixa-pratica/styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Calculadora de Porcentagem Online — CaixaPrática",
+            "url": "https://f2apps.com/caixa-pratica/porcentagem",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "All",
+            "browserRequirements": "Funciona offline no navegador.",
+            "inLanguage": "pt-BR",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "BRL"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Como calcular X% de um valor Y?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Multiplique o percentual X pelo valor Y e divida o resultado por 100. Por exemplo, 15% de 200 é igual a (15 × 200) / 100 = 30."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Como descobrir quantos por cento um valor representa de outro?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Selecione a aba 'X é quantos % de Y', informe a parte X e o total Y. A fórmula aplicada é (X / Y) × 100."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Como aplicar aumento ou desconto percentual?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Use a aba 'Aumento / Desconto', digite o percentual e o valor original e escolha '+ Aumento' ou '- Desconto' para ver o valor final e a diferença."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "F2APPS", "item": "https://f2apps.com/" },
+              { "@type": "ListItem", "position": 2, "name": "CaixaPrática", "item": "https://f2apps.com/caixa-pratica" },
+              { "@type": "ListItem", "position": 3, "name": "Calculadora de Porcentagem", "item": "https://f2apps.com/caixa-pratica/porcentagem" }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+
+  <body data-cp-page="porcentagem">
+    <header class="cp-topbar">
+      <div class="cp-topbar-inner">
+        <div class="cp-topbar-left">
+          <a href="/caixa-pratica/" class="cp-back-btn" aria-label="Voltar para o hub CaixaPrática">← Voltar</a>
+          <a href="/caixa-pratica/" class="cp-brand-tag">CaixaPrática</a>
+        </div>
+        <div class="cp-topbar-right">
+          <span id="network-status" class="cp-status-indicator" data-online="true" aria-live="polite">Online</span>
+          <button id="btn-install-pwa" type="button" class="cp-install-btn" hidden>Instalar app</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="cp-container">
+      <nav aria-label="Breadcrumb" class="cp-breadcrumb">
+        <a href="/">F2APPS</a>
+        <span aria-hidden="true">›</span>
+        <a href="/caixa-pratica/">CaixaPrática</a>
+        <span aria-hidden="true">›</span>
+        <span aria-current="page">Calculadora de porcentagem</span>
+      </nav>
+
+      <section class="cp-view cp-panel">
+        <div class="cp-panel-header">
+          <span class="cp-app-icon" aria-hidden="true">🔢</span>
+          <div>
+            <h1>Calculadora de porcentagem</h1>
+            <p>Três modos práticos para cálculos diários</p>
+          </div>
+        </div>
+
+        <div class="cp-tabs" role="tablist" aria-label="Modos de porcentagem">
+          <button type="button" class="cp-chip-btn active" role="tab" aria-selected="true" data-pct-tab="of">X% de Y</button>
+          <button type="button" class="cp-chip-btn" role="tab" aria-selected="false" data-pct-tab="is">X é quantos % de Y</button>
+          <button type="button" class="cp-chip-btn" role="tab" aria-selected="false" data-pct-tab="change">Aumento / Desconto</button>
+        </div>
+
+        <form id="pct-form" novalidate>
+          <div class="cp-form-grid cols-2">
+            <div class="cp-field">
+              <label id="pct-label-x" for="pct-x" class="cp-label">Porcentagem X (%)</label>
+              <input id="pct-x" type="number" step="any" value="15" class="cp-input" required />
+            </div>
+            <div class="cp-field">
+              <label id="pct-label-y" for="pct-y" class="cp-label">Valor Y</label>
+              <input id="pct-y" type="number" step="any" value="200" class="cp-input" required />
+            </div>
+          </div>
+
+          <div id="pct-change-mode-row" class="cp-btn-row" style="margin-top: 14px;" hidden>
+            <button type="button" class="cp-chip-btn active" data-pct-dir="up">+ Aumento</button>
+            <button type="button" class="cp-chip-btn" data-pct-dir="down">- Desconto</button>
+          </div>
+
+          <p id="pct-error" class="cp-error-msg" role="alert" hidden></p>
+
+          <div style="margin-top: 16px;">
+            <button type="submit" class="cp-primary-btn">Calcular</button>
+          </div>
+        </form>
+
+        <div id="pct-result-box" class="cp-result-box" hidden>
+          <span class="cp-result-main-label" id="pct-result-label">Resultado</span>
+          <p class="cp-result-main-value" id="pct-result-value">30</p>
+          <p id="pct-result-detail" style="margin: 6px 0 0; font-size: 0.875rem; color: var(--cp-muted);"></p>
+          <div style="margin-top: 14px;">
+            <button id="pct-save-btn" type="button" class="cp-primary-btn">Salvar no histórico</button>
+          </div>
+        </div>
+
+        <div class="cp-history-box">
+          <h2 class="cp-history-title">Histórico salvo</h2>
+          <div id="pct-history-list" class="cp-history-list"></div>
+        </div>
+      </section>
+
+      <article class="cp-seo-section">
+        <h2>Fórmulas rápidas de porcentagem</h2>
+        <p>
+          Seja para calcular um desconto à vista, estimar comissões de vendas, reajustar preços ou
+          conferir metas mensais, os três modos desta calculadora cobrem as contas mais usadas no dia a dia:
+        </p>
+        <ul>
+          <li><strong>X% de Y:</strong> <span class="cp-formula">(X / 100) × Y</span> — útil para calcular juros, taxas ou comissões.</li>
+          <li><strong>X é quantos % de Y:</strong> <span class="cp-formula">(X / Y) × 100</span> — ideal para descobrir participação ou progresso de meta.</li>
+          <li><strong>Aumento ou desconto:</strong> <span class="cp-formula">Y ± (Y × X / 100)</span> — mostra o preço final já com acréscimo ou abatimento.</li>
+        </ul>
+
+        <p style="margin-top: 14px;">
+          Quer aprender com exemplos passo a passo? Confira nosso
+          <a href="/caixa-pratica/guias/porcentagem/" style="color: var(--cp-accent); font-weight: 600;">Guia completo: Como calcular porcentagem</a>.
+        </p>
+
+        <h2>Perguntas frequentes</h2>
+        <div class="cp-faq-list">
+          <details class="cp-faq-item">
+            <summary>Posso usar valores decimais com vírgula ou centavos?</summary>
+            <p>Sim. Os campos aceitam qualquer número decimal positivo ou negativo, exibindo o resultado formatado no padrão brasileiro.</p>
+          </details>
+          <details class="cp-faq-item">
+            <summary>Os cálculos ficam salvos para consulta posterior?</summary>
+            <p>Sim. Ao clicar em <strong>Salvar no histórico</strong>, a conta fica registrada localmente no seu navegador.</p>
+          </details>
+        </div>
+
+        <div class="cp-related-box">
+          <h2>Ferramentas e guias relacionados</h2>
+          <div class="cp-related-grid">
+            <a href="/caixa-pratica/guias/porcentagem/" class="cp-related-link">
+              <strong>📘 Guia: Como calcular porcentagem</strong>
+              <span>Passo a passo, regras e exemplos práticos.</span>
+            </a>
+            <a href="/caixa-pratica/juros/" class="cp-related-link">
+              <strong>📈 Calculadora de juros</strong>
+              <span>Simule juros simples e compostos mês a mês.</span>
+            </a>
+            <a href="/caixa-pratica/rateio/" class="cp-related-link">
+              <strong>🤝 Calculadora de rateio</strong>
+              <span>Divida contas com gorjeta entre amigos.</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <footer class="cp-footer">
+        <span>CaixaPrática · F2APPS</span>
+        <div class="cp-btn-row">
+          <a href="/caixa-pratica/">Hub CaixaPrática</a>
+          <a href="/">Site F2APPS</a>
+        </div>
+      </footer>
+    </main>
+
+    <div id="toast-stack" class="cp-toast-stack" aria-live="polite"></div>
+
+    <div id="ios-install-modal" class="cp-modal-backdrop" hidden>
+      <div class="cp-modal" role="dialog" aria-modal="true" aria-labelledby="ios-modal-title">
+        <h3 id="ios-modal-title" style="margin: 0 0 8px; font-size: 1.1rem;">Instalar no iPhone / iPad</h3>
+        <p style="margin: 0 0 14px; font-size: 0.9rem; color: var(--cp-muted);">
+          1. Toque no botão <strong>Compartilhar</strong> na barra do Safari.<br />
+          2. Role até <strong>Adicionar à Tela de Início</strong> e confirme.
+        </p>
+        <button id="ios-modal-close" type="button" class="cp-primary-btn" style="width: 100%;">Entendi</button>
+      </div>
+    </div>
+
+    <script type="module" src="/caixa-pratica/app.js"></script>
+  </body>
+</html>

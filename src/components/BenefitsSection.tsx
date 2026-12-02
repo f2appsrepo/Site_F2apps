@@ -6,7 +6,9 @@ import {
   Target,
   Zap,
 } from 'lucide-react';
+import { motion, useReducedMotion } from 'motion/react';
 import { InView } from './motion-primitives/in-view';
+import { SpotlightCard } from './motion-primitives/spotlight';
 
 const BENEFITS = [
   {
@@ -14,18 +16,21 @@ const BENEFITS = [
     title: 'Economia de Tempo',
     description: 'Processos que antes levavam horas, agora são feitos em minutos.',
     icon: Clock,
+    iconHoverClass: 'group-hover:rotate-12 group-hover:scale-110',
   },
   {
     index: '02.',
     title: 'Mais Produtividade',
     description: 'Ferramentas pensadas para acelerar o dia a dia da sua equipe.',
     icon: Zap,
+    iconHoverClass: 'group-hover:-rotate-12 group-hover:scale-110',
   },
   {
     index: '03.',
     title: 'Segurança e Confiança',
     description: 'Dados protegidos com tecnologia moderna e confiável.',
     icon: ShieldCheck,
+    iconHoverClass: 'group-hover:-translate-y-0.5 group-hover:scale-110',
   },
   {
     index: '04.',
@@ -33,6 +38,7 @@ const BENEFITS = [
     description:
       'Interfaces simples e intuitivas que qualquer pessoa domina rapidamente.',
     icon: MousePointerClick,
+    iconHoverClass: 'group-hover:translate-x-0.5 group-hover:translate-y-0.5 group-hover:scale-105',
   },
   {
     index: '05.',
@@ -40,16 +46,20 @@ const BENEFITS = [
     description:
       'Soluções focadas em resolver problemas reais de maneira simples e prática.',
     icon: Target,
+    iconHoverClass: 'group-hover:scale-115',
   },
   {
     index: '06.',
     title: 'Organização Total',
     description: 'Tudo no lugar certo, ao alcance de poucos cliques.',
     icon: FolderKanban,
+    iconHoverClass: 'group-hover:rotate-6 group-hover:scale-110',
   },
 ];
 
 export function BenefitsSection() {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
     <section
       id="beneficios"
@@ -76,31 +86,44 @@ export function BenefitsSection() {
               <InView
                 key={benefit.title}
                 transition={{
-                  duration: 0.4,
-                  delay: idx * 0.06,
+                  duration: 0.42,
+                  delay: idx * 0.07,
                   ease: [0.16, 1, 0.3, 1],
                 }}
               >
-                <article className="flex h-full flex-col justify-between rounded-2xl border border-[#171A3B]/12 bg-white p-7 transition-colors duration-200 hover:border-[#171A3B]/30">
-                  <div>
-                    <div className="flex items-center justify-between gap-3">
-                      <span className="font-[Poppins] text-xs font-semibold tabular-nums text-[#4E556B]">
-                        {benefit.index}
-                      </span>
-                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F5F5F4] text-[#171A3B]">
-                        <Icon className="h-5 w-5" aria-hidden="true" />
+                <motion.article
+                  whileHover={shouldReduceMotion ? undefined : { y: -4 }}
+                  transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+                  className="group h-full"
+                >
+                  <SpotlightCard
+                    spotlightColor="rgba(127, 198, 164, 0.16)"
+                    borderGlowColor="rgba(23, 26, 59, 0.45)"
+                    className="flex h-full flex-col justify-between rounded-2xl border border-[#171A3B]/12 bg-white p-7"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-3">
+                        <span className="font-[Poppins] text-xs font-semibold tabular-nums text-[#4E556B]">
+                          {benefit.index}
+                        </span>
+                        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F5F5F4] text-[#171A3B] transition-colors duration-200 group-hover:bg-[#171A3B] group-hover:text-[#7FC6A4]">
+                          <Icon
+                            className={`h-5 w-5 transition-transform duration-300 ease-out ${benefit.iconHoverClass}`}
+                            aria-hidden="true"
+                          />
+                        </div>
                       </div>
+
+                      <h3 className="mt-5 font-[Poppins] text-xl font-bold text-[#171A3B]">
+                        {benefit.title}
+                      </h3>
+
+                      <p className="mt-2.5 text-base leading-[1.65] text-[#4E556B]">
+                        {benefit.description}
+                      </p>
                     </div>
-
-                    <h3 className="mt-5 font-[Poppins] text-xl font-bold text-[#171A3B]">
-                      {benefit.title}
-                    </h3>
-
-                    <p className="mt-2.5 text-base leading-[1.65] text-[#4E556B]">
-                      {benefit.description}
-                    </p>
-                  </div>
-                </article>
+                  </SpotlightCard>
+                </motion.article>
               </InView>
             );
           })}

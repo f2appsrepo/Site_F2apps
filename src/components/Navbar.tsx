@@ -1,17 +1,23 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, motion, useScroll, useSpring } from 'motion/react';
 
 const NAV_LINKS = [
   { label: 'Sobre', href: '#sobre' },
   { label: 'Fundadores', href: '#fundadores' },
   { label: 'Soluções', href: '#solucoes' },
   { label: 'Produtos', href: '#produtos' },
-  { label: 'Benefícios', href: '#beneficios' },
+  { label: 'CaixaPrática', href: '/caixa-pratica/' },
 ];
 
 export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 240,
+    damping: 32,
+    restDelta: 0.001,
+  });
 
   const handleLinkClick = () => {
     setMobileMenuOpen(false);
@@ -19,6 +25,11 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 h-16 border-b border-white/10 bg-[#171A3B]/95 backdrop-blur-md">
+      <motion.div
+        aria-hidden="true"
+        style={{ scaleX }}
+        className="pointer-events-none absolute bottom-0 left-0 right-0 h-[2px] origin-left bg-gradient-to-r from-[#7FC6A4] via-[#F4DC4C] to-[#7FC6A4]"
+      />
       <div className="mx-auto flex h-full max-w-[1200px] items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
         {/* Zone 1: Brand Mark */}
         <a

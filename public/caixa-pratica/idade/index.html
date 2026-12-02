@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculadora de Idade Exata, Dias Vividos e Signo | CaixaPrática</title>
+    <meta
+      name="description"
+      content="Descubra sua idade exata em anos, meses e dias, total de dias vividos, contagem regressiva do próximo aniversário, dia da semana e signo."
+    />
+    <link rel="canonical" href="https://f2apps.com/caixa-pratica/idade" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CaixaPrática — F2APPS" />
+    <meta property="og:title" content="Calculadora de Idade Exata, Dias Vividos e Signo | CaixaPrática" />
+    <meta
+      property="og:description"
+      content="Calcule anos, meses e dias exatos desde o nascimento, dias vividos, dia da semana, próximo aniversário e signo no navegador."
+    />
+    <meta property="og:url" content="https://f2apps.com/caixa-pratica/idade" />
+    <meta property="og:image" content="https://f2apps.com/og/caixa-pratica-idade.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Calculadora de Idade Exata, Dias Vividos e Signo | CaixaPrática" />
+    <meta
+      name="twitter:description"
+      content="Idade exata em anos, meses e dias, dias vividos, dia da semana do nascimento e signo. Grátis e offline."
+    />
+    <meta name="theme-color" content="#00C9A7" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="CaixaPrática" />
+    <link rel="manifest" href="/caixa-pratica/manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="/caixa-pratica/icon.svg" />
+    <link rel="stylesheet" href="/caixa-pratica/styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Calculadora de Idade Exata — CaixaPrática",
+            "url": "https://f2apps.com/caixa-pratica/idade",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "All",
+            "browserRequirements": "Funciona offline no navegador.",
+            "inLanguage": "pt-BR",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "BRL"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "A calculadora considera anos bissextos e meses de 28, 30 e 31 dias?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Sim. O algoritmo utiliza o calendário real, contabilizando anos bissextos no total de dias vividos e ajustando o comprimento exato do mês anterior na contagem de dias."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Como descobrir em que dia da semana eu nasci?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Basta selecionar sua data de nascimento e clicar em Calcular idade. O resultado exibe automaticamente o dia da semana, o total de dias vividos, a contagem regressiva do próximo aniversário e o signo."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "F2APPS", "item": "https://f2apps.com/" },
+              { "@type": "ListItem", "position": 2, "name": "CaixaPrática", "item": "https://f2apps.com/caixa-pratica" },
+              { "@type": "ListItem", "position": 3, "name": "Calculadora de Idade", "item": "https://f2apps.com/caixa-pratica/idade" }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+
+  <body data-cp-page="idade">
+    <header class="cp-topbar">
+      <div class="cp-topbar-inner">
+        <div class="cp-topbar-left">
+          <a href="/caixa-pratica/" class="cp-back-btn" aria-label="Voltar para o hub CaixaPrática">← Voltar</a>
+          <a href="/caixa-pratica/" class="cp-brand-tag">CaixaPrática</a>
+        </div>
+        <div class="cp-topbar-right">
+          <span id="network-status" class="cp-status-indicator" data-online="true" aria-live="polite">Online</span>
+          <button id="btn-install-pwa" type="button" class="cp-install-btn" hidden>Instalar app</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="cp-container">
+      <nav aria-label="Breadcrumb" class="cp-breadcrumb">
+        <a href="/">F2APPS</a>
+        <span aria-hidden="true">›</span>
+        <a href="/caixa-pratica/">CaixaPrática</a>
+        <span aria-hidden="true">›</span>
+        <span aria-current="page">Calculadora de idade</span>
+      </nav>
+
+      <section class="cp-view cp-panel">
+        <div class="cp-panel-header">
+          <span class="cp-app-icon" aria-hidden="true">🎂</span>
+          <div>
+            <h1>Calculadora de idade exata</h1>
+            <p>Idade exata, dias vividos, próximo aniversário e signo</p>
+          </div>
+        </div>
+
+        <form id="idade-form" class="cp-form-grid cols-2" novalidate>
+          <div class="cp-field">
+            <label for="idade-dob" class="cp-label">Data de nascimento</label>
+            <input id="idade-dob" type="date" class="cp-input" required />
+          </div>
+          <div class="cp-field" style="justify-content: flex-end;">
+            <button type="submit" class="cp-primary-btn">Calcular idade</button>
+          </div>
+        </form>
+
+        <p id="idade-error" class="cp-error-msg" role="alert" hidden></p>
+
+        <div id="idade-result-box" class="cp-result-box" hidden>
+          <span class="cp-result-main-label">Idade exata</span>
+          <p class="cp-result-main-value" id="idade-exact">—</p>
+
+          <div class="cp-metrics-grid">
+            <div class="cp-metric-card">
+              <span>Total de dias vividos</span>
+              <strong id="idade-days-lived">—</strong>
+            </div>
+            <div class="cp-metric-card">
+              <span>Próximo aniversário</span>
+              <strong id="idade-next-bday">—</strong>
+            </div>
+            <div class="cp-metric-card">
+              <span>Dia da semana que nasceu</span>
+              <strong id="idade-weekday">—</strong>
+            </div>
+            <div class="cp-metric-card">
+              <span>Signo</span>
+              <strong id="idade-zodiac">—</strong>
+            </div>
+          </div>
+
+          <div style="margin-top: 16px;">
+            <button id="idade-save-btn" type="button" class="cp-primary-btn">Salvar no histórico</button>
+          </div>
+        </div>
+
+        <div class="cp-history-box">
+          <h2 class="cp-history-title">Histórico salvo</h2>
+          <div id="idade-history-list" class="cp-history-list"></div>
+        </div>
+      </section>
+
+      <article class="cp-seo-section">
+        <h2>Como é calculada a idade exata</h2>
+        <p>
+          Ao contrário de estimativas simples que apenas subtraem os anos, a Calculadora de Idade
+          Exata considera o número real de dias de cada mês (28, 29, 30 ou 31) e os anos bissextos
+          entre a data de nascimento e o dia de hoje, exibindo anos, meses e dias precisos.
+        </p>
+
+        <p style="margin-top: 14px;">
+          Quer ver o passo a passo manual do cálculo? Confira o
+          <a href="/caixa-pratica/guias/idade-exata/" style="color: var(--cp-accent); font-weight: 600;">Guia completo: Como calcular idade exata</a>.
+        </p>
+
+        <h2>Perguntas frequentes</h2>
+        <div class="cp-faq-list">
+          <details class="cp-faq-item">
+            <summary>Posso calcular a idade de outras pessoas ou datas históricas?</summary>
+            <p>Sim. Você pode inserir qualquer data de nascimento no passado e salvar várias datas no histórico local para consulta rápida.</p>
+          </details>
+          <details class="cp-faq-item">
+            <summary>A data informada fica visível para terceiros?</summary>
+            <p>Não. O cálculo acontece inteiramente no seu navegador sem enviar informações pela rede.</p>
+          </details>
+        </div>
+
+        <div class="cp-related-box">
+          <h2>Ferramentas e guias relacionados</h2>
+          <div class="cp-related-grid">
+            <a href="/caixa-pratica/guias/idade-exata/" class="cp-related-link">
+              <strong>📘 Guia: Como calcular idade exata</strong>
+              <span>Regra dos meses curtos e anos bissextos.</span>
+            </a>
+            <a href="/caixa-pratica/ultima-vez/" class="cp-related-link">
+              <strong>⏱️ Rastreador Última Vez</strong>
+              <span>Conte quantos dias se passaram desde um evento.</span>
+            </a>
+            <a href="/caixa-pratica/" class="cp-related-link">
+              <strong>🧰 Ver todas as ferramentas</strong>
+              <span>Voltar ao hub CaixaPrática.</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <footer class="cp-footer">
+        <span>CaixaPrática · F2APPS</span>
+        <div class="cp-btn-row">
+          <a href="/caixa-pratica/">Hub CaixaPrática</a>
+          <a href="/">Site F2APPS</a>
+        </div>
+      </footer>
+    </main>
+
+    <div id="toast-stack" class="cp-toast-stack" aria-live="polite"></div>
+
+    <div id="ios-install-modal" class="cp-modal-backdrop" hidden>
+      <div class="cp-modal" role="dialog" aria-modal="true" aria-labelledby="ios-modal-title">
+        <h3 id="ios-modal-title" style="margin: 0 0 8px; font-size: 1.1rem;">Instalar no iPhone / iPad</h3>
+        <p style="margin: 0 0 14px; font-size: 0.9rem; color: var(--cp-muted);">
+          1. Toque no botão <strong>Compartilhar</strong> na barra do Safari.<br />
+          2. Role até <strong>Adicionar à Tela de Início</strong> e confirme.
+        </p>
+        <button id="ios-modal-close" type="button" class="cp-primary-btn" style="width: 100%;">Entendi</button>
+      </div>
+    </div>
+
+    <script type="module" src="/caixa-pratica/app.js"></script>
+  </body>
+</html>

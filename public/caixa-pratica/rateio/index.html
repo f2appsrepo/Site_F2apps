@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculadora de Rateio de Conta Online Grátis | CaixaPrática</title>
+    <meta
+      name="description"
+      content="Divida a conta de restaurante, bar ou viagem com gorjeta de 10% e ajuste justo para quem pediu mais caro. Grátis, instantâneo e funciona offline."
+    />
+    <link rel="canonical" href="https://f2apps.com/caixa-pratica/rateio" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CaixaPrática — F2APPS" />
+    <meta property="og:title" content="Calculadora de Rateio de Conta Online Grátis | CaixaPrática" />
+    <meta
+      property="og:description"
+      content="Divida a conta de restaurante ou viagem entre amigos com gorjeta e peso proporcional opcional, sem cadastro e offline."
+    />
+    <meta property="og:url" content="https://f2apps.com/caixa-pratica/rateio" />
+    <meta property="og:image" content="https://f2apps.com/og/caixa-pratica-rateio.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Calculadora de Rateio de Conta Online Grátis | CaixaPrática" />
+    <meta
+      name="twitter:description"
+      content="Divida a conta com gorjeta de 10% e ajuste proporcional para quem pediu mais caro. Grátis e offline."
+    />
+    <meta name="theme-color" content="#00C9A7" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="CaixaPrática" />
+    <link rel="manifest" href="/caixa-pratica/manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="/caixa-pratica/icon.svg" />
+    <link rel="stylesheet" href="/caixa-pratica/styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Calculadora de Rateio de Conta — CaixaPrática",
+            "url": "https://f2apps.com/caixa-pratica/rateio",
+            "applicationCategory": "FinanceApplication",
+            "operatingSystem": "All",
+            "browserRequirements": "Funciona offline no navegador.",
+            "inLanguage": "pt-BR",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "BRL"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Como dividir uma conta de restaurante com 10% de gorjeta?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Digite o valor total da conta, escolha o número de pessoas e mantenha a gorjeta de 10% ativada. O CaixaPrática soma a taxa de serviço e mostra o valor exato por pessoa."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Como calcular quando alguém pediu um prato ou bebida mais caro?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Ative a opção 'Alguém pediu mais caro' e ajuste o percentual extra entre 10% e 50%. A ferramenta recalcula proporcionalmente para manter o total exato da conta sem sobras ou faltas."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Os cálculos salvos ficam disponíveis sem internet?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Sim. Todos os rateios salvos no histórico permanecem armazenados localmente no seu navegador e funcionam mesmo sem conexão."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "F2APPS", "item": "https://f2apps.com/" },
+              { "@type": "ListItem", "position": 2, "name": "CaixaPrática", "item": "https://f2apps.com/caixa-pratica" },
+              { "@type": "ListItem", "position": 3, "name": "Calculadora de Rateio", "item": "https://f2apps.com/caixa-pratica/rateio" }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+
+  <body data-cp-page="rateio">
+    <header class="cp-topbar">
+      <div class="cp-topbar-inner">
+        <div class="cp-topbar-left">
+          <a href="/caixa-pratica/" class="cp-back-btn" aria-label="Voltar para o hub CaixaPrática">← Voltar</a>
+          <a href="/caixa-pratica/" class="cp-brand-tag">CaixaPrática</a>
+        </div>
+        <div class="cp-topbar-right">
+          <span id="network-status" class="cp-status-indicator" data-online="true" aria-live="polite">Online</span>
+          <button id="btn-install-pwa" type="button" class="cp-install-btn" hidden>Instalar app</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="cp-container">
+      <nav aria-label="Breadcrumb" class="cp-breadcrumb">
+        <a href="/">F2APPS</a>
+        <span aria-hidden="true">›</span>
+        <a href="/caixa-pratica/">CaixaPrática</a>
+        <span aria-hidden="true">›</span>
+        <span aria-current="page">Calculadora de rateio</span>
+      </nav>
+
+      <section class="cp-view cp-panel">
+        <div class="cp-panel-header">
+          <span class="cp-app-icon" aria-hidden="true">🤝</span>
+          <div>
+            <h1>Calculadora de rateio de conta</h1>
+            <p>Divisão justa da conta com gorjeta e ajuste opcional</p>
+          </div>
+        </div>
+
+        <div class="cp-form-grid cols-2">
+          <div class="cp-field">
+            <label for="rateio-total" class="cp-label">Total da conta (R$)</label>
+            <input
+              id="rateio-total"
+              type="number"
+              min="0.01"
+              step="0.01"
+              inputmode="decimal"
+              value="180"
+              class="cp-input"
+            />
+          </div>
+
+          <div class="cp-field">
+            <label for="rateio-pessoas" class="cp-label">Número de pessoas (2 a 20)</label>
+            <input
+              id="rateio-pessoas"
+              type="number"
+              min="2"
+              max="20"
+              step="1"
+              inputmode="numeric"
+              value="4"
+              class="cp-input"
+            />
+          </div>
+        </div>
+
+        <div class="cp-form-grid" style="margin-top: 16px;">
+          <div class="cp-toggle-row">
+            <div>
+              <strong class="cp-label">Adicionar gorjeta (%)</strong>
+            </div>
+            <label class="cp-switch" aria-label="Ativar gorjeta">
+              <input id="rateio-tip-toggle" type="checkbox" checked />
+              <span class="cp-slider"></span>
+            </label>
+          </div>
+
+          <div id="rateio-tip-options" class="cp-field">
+            <div class="cp-btn-row">
+              <button type="button" class="cp-chip-btn" data-tip="0">0%</button>
+              <button type="button" class="cp-chip-btn active" data-tip="10">10%</button>
+              <button type="button" class="cp-chip-btn" data-tip="15">15%</button>
+              <button type="button" class="cp-chip-btn" data-tip="20">20%</button>
+              <input
+                id="rateio-tip-custom"
+                type="number"
+                min="0"
+                max="100"
+                step="0.5"
+                value="10"
+                aria-label="Gorjeta personalizada em porcentagem"
+                class="cp-input"
+                style="width: 110px; min-height: 40px;"
+              />
+            </div>
+          </div>
+
+          <div class="cp-toggle-row">
+            <div>
+              <strong class="cp-label">Alguém pediu mais caro</strong>
+              <div style="font-size: 0.78rem; color: var(--cp-muted);">
+                Marca 1 pessoa pagando percentual extra proporcional
+              </div>
+            </div>
+            <label class="cp-switch" aria-label="Ativar acréscimo para quem pediu mais caro">
+              <input id="rateio-extra-toggle" type="checkbox" />
+              <span class="cp-slider"></span>
+            </label>
+          </div>
+
+          <div id="rateio-extra-box" class="cp-field" hidden>
+            <label for="rateio-extra-slider" class="cp-label">
+              Percentual extra para 1 pessoa: <span id="rateio-extra-label">25%</span>
+            </label>
+            <input
+              id="rateio-extra-slider"
+              type="range"
+              min="10"
+              max="50"
+              step="5"
+              value="25"
+              style="accent-color: var(--cp-accent); width: 100%;"
+            />
+          </div>
+        </div>
+
+        <p id="rateio-error" class="cp-error-msg" role="alert" hidden></p>
+
+        <div class="cp-result-box" id="rateio-result">
+          <span class="cp-result-main-label" id="rateio-main-label">Valor por pessoa</span>
+          <p class="cp-result-main-value" id="rateio-per-person">R$ 49,50</p>
+
+          <div class="cp-metrics-grid">
+            <div class="cp-metric-card">
+              <span>Gorjeta total</span>
+              <strong id="rateio-tip-value">R$ 18,00</strong>
+            </div>
+            <div class="cp-metric-card">
+              <span>Total com gorjeta</span>
+              <strong id="rateio-grand-total">R$ 198,00</strong>
+            </div>
+            <div class="cp-metric-card" id="rateio-diff-card" hidden>
+              <span>Pessoa que pediu mais caro</span>
+              <strong id="rateio-extra-person">R$ 0,00</strong>
+            </div>
+            <div class="cp-metric-card" id="rateio-diff-delta-card" hidden>
+              <span>Diferença para as demais</span>
+              <strong id="rateio-diff-value">R$ 0,00</strong>
+            </div>
+          </div>
+
+          <div style="margin-top: 16px;">
+            <button id="rateio-save-btn" type="button" class="cp-primary-btn">Salvar no histórico</button>
+          </div>
+        </div>
+
+        <div class="cp-history-box">
+          <h2 class="cp-history-title">Histórico salvo</h2>
+          <div id="rateio-history-list" class="cp-history-list"></div>
+        </div>
+      </section>
+
+      <article class="cp-seo-section">
+        <h2>Como dividir uma conta de forma justa</h2>
+        <p>
+          Na hora de fechar a conta em restaurantes, bares, churrascos ou viagens em grupo,
+          pequenas diferenças no cálculo da taxa de serviço (10%, 12% ou 15%) costumam gerar
+          confusão. A Calculadora de Rateio do CaixaPrática aplica a gorjeta sobre o subtotal e
+          divide o valor automaticamente entre todos os participantes.
+        </p>
+        <h3>Divisão com peso proporcional</h3>
+        <p>
+          Quando uma pessoa pediu um prato ou bebida significativamente mais cara, você pode
+          ativar a opção <strong>Alguém pediu mais caro</strong> e definir um peso extra entre
+          10% e 50%. Assim, a soma das partes continua fechando exatamente em 100% da conta.
+        </p>
+
+        <h2>Perguntas frequentes sobre rateio</h2>
+        <div class="cp-faq-list">
+          <details class="cp-faq-item">
+            <summary>Posso usar sem gorjeta ou com taxa personalizada?</summary>
+            <p>Sim. Basta desativar o botão de gorjeta para dividir apenas o valor seco ou digitar qualquer percentual personalizado no campo ao lado dos atalhos.</p>
+          </details>
+          <details class="cp-faq-item">
+            <summary>Funciona em locais sem sinal de internet?</summary>
+            <p>Sim. Após o primeiro acesso ou instalação como aplicativo, a calculadora funciona 100% offline direto no seu celular ou computador.</p>
+          </details>
+          <details class="cp-faq-item">
+            <summary>Quem vê os valores que eu salvo no histórico?</summary>
+            <p>Apenas você. Nenhum dado é enviado para servidores externos; todo o histórico fica salvo localmente no seu navegador.</p>
+          </details>
+        </div>
+
+        <div class="cp-related-box">
+          <h2>Outras ferramentas úteis</h2>
+          <div class="cp-related-grid">
+            <a href="/caixa-pratica/porcentagem/" class="cp-related-link">
+              <strong>🔢 Calculadora de porcentagem</strong>
+              <span>Calcule descontos, gorjetas e proporções exatas.</span>
+            </a>
+            <a href="/caixa-pratica/juros/" class="cp-related-link">
+              <strong>📈 Calculadora de juros</strong>
+              <span>Simule parcelas e rendimentos mês a mês.</span>
+            </a>
+            <a href="/caixa-pratica/" class="cp-related-link">
+              <strong>🧰 Ver todas as ferramentas</strong>
+              <span>Voltar ao hub completo do CaixaPrática.</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <footer class="cp-footer">
+        <span>CaixaPrática · F2APPS</span>
+        <div class="cp-btn-row">
+          <a href="/caixa-pratica/">Hub CaixaPrática</a>
+          <a href="/">Site F2APPS</a>
+        </div>
+      </footer>
+    </main>
+
+    <div id="toast-stack" class="cp-toast-stack" aria-live="polite"></div>
+
+    <div id="ios-install-modal" class="cp-modal-backdrop" hidden>
+      <div class="cp-modal" role="dialog" aria-modal="true" aria-labelledby="ios-modal-title">
+        <h3 id="ios-modal-title" style="margin: 0 0 8px; font-size: 1.1rem;">Instalar no iPhone / iPad</h3>
+        <p style="margin: 0 0 14px; font-size: 0.9rem; color: var(--cp-muted);">
+          1. Toque no botão <strong>Compartilhar</strong> na barra do Safari.<br />
+          2. Role até <strong>Adicionar à Tela de Início</strong> e confirme.
+        </p>
+        <button id="ios-modal-close" type="button" class="cp-primary-btn" style="width: 100%;">Entendi</button>
+      </div>
+    </div>
+
+    <script type="module" src="/caixa-pratica/app.js"></script>
+  </body>
+</html>

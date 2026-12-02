@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CaixaPrática — Ferramentas Rápidas Grátis | F2APPS</title>
+    <meta
+      name="description"
+      content="Ferramentas rápidas para o dia a dia: rateio de conta, humor, última vez, porcentagem, juros e idade. Grátis, offline e sem cadastro."
+    />
+    <link rel="canonical" href="https://f2apps.com/caixa-pratica" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CaixaPrática — F2APPS" />
+    <meta property="og:title" content="CaixaPrática — Ferramentas Rápidas Grátis | F2APPS" />
+    <meta
+      property="og:description"
+      content="Hub de micro-apps gratuitos que funcionam offline no navegador: calculadoras de rateio, porcentagem, juros, idade, humor e última vez."
+    />
+    <meta property="og:url" content="https://f2apps.com/caixa-pratica" />
+    <meta property="og:image" content="https://f2apps.com/og/caixa-pratica.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CaixaPrática — Ferramentas Rápidas Grátis | F2APPS" />
+    <meta
+      name="twitter:description"
+      content="Hub de micro-apps gratuitos e offline-first no navegador: rateio, humor, última vez, porcentagem, juros e idade."
+    />
+    <meta name="theme-color" content="#00C9A7" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="CaixaPrática" />
+    <link rel="manifest" href="/caixa-pratica/manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="/caixa-pratica/icon.svg" />
+    <link rel="stylesheet" href="/caixa-pratica/styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "CollectionPage",
+            "name": "CaixaPrática — F2APPS",
+            "url": "https://f2apps.com/caixa-pratica",
+            "description": "Hub de ferramentas práticas e calculadoras gratuitas offline-first no navegador.",
+            "inLanguage": "pt-BR"
+          },
+          {
+            "@type": "WebApplication",
+            "name": "CaixaPrática — F2APPS",
+            "url": "https://f2apps.com/caixa-pratica",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "All",
+            "browserRequirements": "Requer JavaScript. Funciona offline.",
+            "inLanguage": "pt-BR",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "BRL"
+            }
+          },
+          {
+            "@type": "ItemList",
+            "name": "Ferramentas do CaixaPrática",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Calculadora de rateio", "url": "https://f2apps.com/caixa-pratica/rateio" },
+              { "@type": "ListItem", "position": 2, "name": "Termômetro de humor", "url": "https://f2apps.com/caixa-pratica/termometro-humor" },
+              { "@type": "ListItem", "position": 3, "name": "Última vez", "url": "https://f2apps.com/caixa-pratica/ultima-vez" },
+              { "@type": "ListItem", "position": 4, "name": "Calculadora de porcentagem", "url": "https://f2apps.com/caixa-pratica/porcentagem" },
+              { "@type": "ListItem", "position": 5, "name": "Calculadora de juros", "url": "https://f2apps.com/caixa-pratica/juros" },
+              { "@type": "ListItem", "position": 6, "name": "Calculadora de idade", "url": "https://f2apps.com/caixa-pratica/idade" }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "F2APPS", "item": "https://f2apps.com/" },
+              { "@type": "ListItem", "position": 2, "name": "CaixaPrática", "item": "https://f2apps.com/caixa-pratica" }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+
+  <body data-cp-page="hub">
+    <header class="cp-topbar">
+      <div class="cp-topbar-inner">
+        <div class="cp-topbar-left">
+          <a href="/" class="cp-back-btn" aria-label="Voltar ao site F2APPS">← F2APPS</a>
+          <a href="/caixa-pratica/" class="cp-brand-tag">CaixaPrática</a>
+        </div>
+        <div class="cp-topbar-right">
+          <span id="network-status" class="cp-status-indicator" data-online="true" aria-live="polite">Online</span>
+          <button id="btn-install-pwa" type="button" class="cp-install-btn" hidden>Instalar app</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="cp-container">
+      <nav aria-label="Breadcrumb" class="cp-breadcrumb">
+        <a href="/">F2APPS</a>
+        <span aria-hidden="true">›</span>
+        <span aria-current="page">CaixaPrática</span>
+      </nav>
+
+      <section class="cp-view" aria-labelledby="hub-title">
+        <div class="cp-hero">
+          <p class="cp-kicker">F2APPS · Hub Offline-First</p>
+          <h1 id="hub-title" class="cp-title">CaixaPrática</h1>
+          <p class="cp-subtitle">Ferramentas rápidas para o dia a dia</p>
+          <p class="cp-privacy-note">
+            100% local no seu navegador. Sem cadastro, sem anúncios e nenhum dado sai do seu dispositivo.
+          </p>
+        </div>
+
+        <div class="cp-apps-grid" role="list">
+          <a href="/caixa-pratica/rateio/" class="cp-app-card" role="listitem">
+            <div class="cp-app-card-top">
+              <span class="cp-app-icon" aria-hidden="true">🤝</span>
+              <span class="cp-micro-badge">MICROAPP</span>
+            </div>
+            <div>
+              <h2 class="cp-app-title">Calculadora de rateio</h2>
+              <p class="cp-app-desc">Divida a conta com gorjeta e peso extra para quem pediu mais caro.</p>
+            </div>
+          </a>
+
+          <a href="/caixa-pratica/termometro-humor/" class="cp-app-card" role="listitem">
+            <div class="cp-app-card-top">
+              <span class="cp-app-icon" aria-hidden="true">😊</span>
+              <span class="cp-micro-badge">MICROAPP</span>
+            </div>
+            <div>
+              <h2 class="cp-app-title">Termômetro de humor</h2>
+              <p class="cp-app-desc">Registre seu humor em 1 clique e acompanhe média móvel de 7 dias.</p>
+            </div>
+          </a>
+
+          <a href="/caixa-pratica/ultima-vez/" class="cp-app-card" role="listitem">
+            <div class="cp-app-card-top">
+              <span class="cp-app-icon" aria-hidden="true">⏱️</span>
+              <span class="cp-micro-badge">MICROAPP</span>
+            </div>
+            <div>
+              <h2 class="cp-app-title">Última vez</h2>
+              <p class="cp-app-desc">Controle há quantos dias realizou tarefas e hábitos recorrentes.</p>
+            </div>
+          </a>
+
+          <a href="/caixa-pratica/porcentagem/" class="cp-app-card" role="listitem">
+            <div class="cp-app-card-top">
+              <span class="cp-app-icon" aria-hidden="true">🔢</span>
+              <span class="cp-micro-badge">MICROAPP</span>
+            </div>
+            <div>
+              <h2 class="cp-app-title">Calculadora de porcentagem</h2>
+              <p class="cp-app-desc">Calcule X% de Y, proporções, aumentos e descontos em segundos.</p>
+            </div>
+          </a>
+
+          <a href="/caixa-pratica/juros/" class="cp-app-card" role="listitem">
+            <div class="cp-app-card-top">
+              <span class="cp-app-icon" aria-hidden="true">📈</span>
+              <span class="cp-micro-badge">MICROAPP</span>
+            </div>
+            <div>
+              <h2 class="cp-app-title">Calculadora de juros</h2>
+              <p class="cp-app-desc">Simule juros simples e compostos com evolução mês a mês.</p>
+            </div>
+          </a>
+
+          <a href="/caixa-pratica/idade/" class="cp-app-card" role="listitem">
+            <div class="cp-app-card-top">
+              <span class="cp-app-icon" aria-hidden="true">🎂</span>
+              <span class="cp-micro-badge">MICROAPP</span>
+            </div>
+            <div>
+              <h2 class="cp-app-title">Calculadora de idade</h2>
+              <p class="cp-app-desc">Veja anos, meses, dias vividos, próximo aniversário e signo.</p>
+            </div>
+          </a>
+        </div>
+
+        <section class="cp-section-divider" aria-labelledby="guides-heading">
+          <h2 id="guides-heading" class="cp-section-heading">Guias e explicações</h2>
+          <div class="cp-guides-list">
+            <a href="/caixa-pratica/guias/porcentagem/" class="cp-guide-link-card">
+              <div>
+                <strong>→ Como calcular porcentagem?</strong>
+                <p>Fórmulas rápidas para X% de Y, descontos, aumentos e proporções com exemplos.</p>
+              </div>
+              <span class="cp-guide-cta-text">Ler guia completo →</span>
+            </a>
+
+            <a href="/caixa-pratica/guias/juros-compostos/" class="cp-guide-link-card">
+              <div>
+                <strong>→ Como funcionam juros compostos?</strong>
+                <p>Entenda a fórmula M = C × (1 + i)^t e compare com juros simples na prática.</p>
+              </div>
+              <span class="cp-guide-cta-text">Ler guia completo →</span>
+            </a>
+
+            <a href="/caixa-pratica/guias/idade-exata/" class="cp-guide-link-card">
+              <div>
+                <strong>→ Como calcular sua idade exata?</strong>
+                <p>Aprenda a contar anos, meses e dias reais considerando meses curtos e bissextos.</p>
+              </div>
+              <span class="cp-guide-cta-text">Ler guia completo →</span>
+            </a>
+          </div>
+        </section>
+      </section>
+
+      <footer class="cp-footer">
+        <span>CaixaPrática · F2APPS</span>
+        <div class="cp-btn-row">
+          <a href="/">Site F2APPS</a>
+          <a href="/caixa-pratica/porcentagem/">Porcentagem</a>
+          <a href="/caixa-pratica/juros/">Juros</a>
+          <a href="/caixa-pratica/rateio/">Rateio</a>
+        </div>
+      </footer>
+    </main>
+
+    <div id="toast-stack" class="cp-toast-stack" aria-live="polite"></div>
+
+    <div id="ios-install-modal" class="cp-modal-backdrop" hidden>
+      <div class="cp-modal" role="dialog" aria-modal="true" aria-labelledby="ios-modal-title">
+        <h3 id="ios-modal-title" style="margin: 0 0 8px; font-size: 1.1rem;">Instalar no iPhone / iPad</h3>
+        <p style="margin: 0 0 14px; font-size: 0.9rem; color: var(--cp-muted);">
+          1. Toque no botão <strong>Compartilhar</strong> na barra do Safari.<br />
+          2. Role até <strong>Adicionar à Tela de Início</strong> e confirme.
+        </p>
+        <button id="ios-modal-close" type="button" class="cp-primary-btn" style="width: 100%;">Entendi</button>
+      </div>
+    </div>
+
+    <script type="module" src="/caixa-pratica/app.js"></script>
+  </body>
+</html>

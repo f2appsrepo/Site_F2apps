@@ -31,10 +31,27 @@ export function BrandGeometricFrames({
           height="216"
           stroke="#7FC6A4"
           strokeWidth="2.5"
+          style={{ originX: '160px', originY: '160px' }}
           initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.94 }}
-          whileInView={{ opacity: 0.9, scale: 1 }}
+          whileInView={
+            shouldReduceMotion
+              ? { opacity: 0.9, scale: 1 }
+              : {
+                  opacity: 0.9,
+                  scale: 1,
+                  rotate: [0, 360],
+                }
+          }
           viewport={{ once: true }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          transition={
+            shouldReduceMotion
+              ? { duration: 0.4 }
+              : {
+                  opacity: { duration: 0.7 },
+                  scale: { duration: 0.7, ease: [0.16, 1, 0.3, 1] },
+                  rotate: { duration: 54, repeat: Infinity, ease: 'linear' },
+                }
+          }
         />
 
         {/* Amarelo Suave rotated square */}
@@ -45,11 +62,25 @@ export function BrandGeometricFrames({
           height="216"
           stroke="#F4DC4C"
           strokeWidth="2.5"
-          transform="rotate(14 160 160)"
-          initial={shouldReduceMotion ? false : { opacity: 0, rotate: 6 }}
-          whileInView={{ opacity: 0.9, rotate: 0 }}
+          style={{ originX: '160px', originY: '160px' }}
+          initial={shouldReduceMotion ? { rotate: 14 } : { opacity: 0, rotate: 14 }}
+          whileInView={
+            shouldReduceMotion
+              ? { opacity: 0.9, rotate: 14 }
+              : {
+                  opacity: 0.9,
+                  rotate: [14, -346],
+                }
+          }
           viewport={{ once: true }}
-          transition={{ duration: 0.85, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+          transition={
+            shouldReduceMotion
+              ? { duration: 0.4 }
+              : {
+                  opacity: { duration: 0.85, delay: 0.1 },
+                  rotate: { duration: 68, repeat: Infinity, ease: 'linear' },
+                }
+          }
         />
 
         {/* Azul Escuro / Branco rotated square */}
@@ -60,11 +91,25 @@ export function BrandGeometricFrames({
           height="216"
           stroke={primaryStroke}
           strokeWidth="2.5"
-          transform="rotate(29 160 160)"
-          initial={shouldReduceMotion ? false : { opacity: 0, rotate: -6 }}
-          whileInView={{ opacity: variant === 'dark' ? 0.85 : 1, rotate: 0 }}
+          style={{ originX: '160px', originY: '160px' }}
+          initial={shouldReduceMotion ? { rotate: 29 } : { opacity: 0, rotate: 29 }}
+          whileInView={
+            shouldReduceMotion
+              ? { opacity: variant === 'dark' ? 0.85 : 1, rotate: 29 }
+              : {
+                  opacity: variant === 'dark' ? 0.85 : 1,
+                  rotate: [29, 389],
+                }
+          }
           viewport={{ once: true }}
-          transition={{ duration: 1, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
+          transition={
+            shouldReduceMotion
+              ? { duration: 0.4 }
+              : {
+                  opacity: { duration: 1, delay: 0.18 },
+                  rotate: { duration: 82, repeat: Infinity, ease: 'linear' },
+                }
+          }
         />
       </svg>
     </div>

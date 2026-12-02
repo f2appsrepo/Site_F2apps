@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Como Funcionam os Juros Compostos: Fórmula e Exemplos | CaixaPrática</title>
+    <meta
+      name="description"
+      content="Entenda o que são juros compostos, veja a fórmula M = C × (1 + i)^t, compare com juros simples e simule rendimentos e dívidas passo a passo."
+    />
+    <link rel="canonical" href="https://f2apps.com/caixa-pratica/guias/juros-compostos" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="CaixaPrática — F2APPS" />
+    <meta property="og:title" content="Como Funcionam os Juros Compostos: Fórmula e Exemplos | CaixaPrática" />
+    <meta
+      property="og:description"
+      content="Entenda os juros sobre juros, compare cenários simples vs compostos em 12, 24 e 60 meses e simule gratuitamente."
+    />
+    <meta property="og:url" content="https://f2apps.com/caixa-pratica/guias/juros-compostos" />
+    <meta property="og:image" content="https://f2apps.com/og/caixa-pratica-juros.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Como Funcionam os Juros Compostos: Fórmula e Exemplos | CaixaPrática" />
+    <meta
+      name="twitter:description"
+      content="Fórmula M = C × (1 + i)^t explicada com exemplos práticos e comparativo."
+    />
+    <meta name="theme-color" content="#00C9A7" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="CaixaPrática" />
+    <link rel="manifest" href="/caixa-pratica/manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="/caixa-pratica/icon.svg" />
+    <link rel="stylesheet" href="/caixa-pratica/styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "Como funcionam os juros compostos: fórmula e comparação com juros simples",
+            "description": "Explicação clara da fórmula dos juros compostos M = C × (1 + i)^t com exemplos práticos em meses.",
+            "inLanguage": "pt-BR",
+            "mainEntityOfPage": "https://f2apps.com/caixa-pratica/guias/juros-compostos",
+            "author": {
+              "@type": "Organization",
+              "name": "F2 APPS"
+            },
+            "publisher": {
+              "@type": "Organization",
+              "name": "F2 APPS",
+              "url": "https://f2apps.com/"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "F2APPS", "item": "https://f2apps.com/" },
+              { "@type": "ListItem", "position": 2, "name": "CaixaPrática", "item": "https://f2apps.com/caixa-pratica" },
+              { "@type": "ListItem", "position": 3, "name": "Guias", "item": "https://f2apps.com/caixa-pratica" },
+              { "@type": "ListItem", "position": 4, "name": "Como funcionam juros compostos", "item": "https://f2apps.com/caixa-pratica/guias/juros-compostos" }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+
+  <body data-cp-page="guide">
+    <header class="cp-topbar">
+      <div class="cp-topbar-inner">
+        <div class="cp-topbar-left">
+          <a href="/caixa-pratica/" class="cp-back-btn" aria-label="Voltar para o hub CaixaPrática">← Voltar</a>
+          <a href="/caixa-pratica/" class="cp-brand-tag">CaixaPrática</a>
+        </div>
+        <div class="cp-topbar-right">
+          <span id="network-status" class="cp-status-indicator" data-online="true" aria-live="polite">Online</span>
+          <button id="btn-install-pwa" type="button" class="cp-install-btn" hidden>Instalar app</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="cp-container">
+      <nav aria-label="Breadcrumb" class="cp-breadcrumb">
+        <a href="/">F2APPS</a>
+        <span aria-hidden="true">›</span>
+        <a href="/caixa-pratica/">CaixaPrática</a>
+        <span aria-hidden="true">›</span>
+        <span aria-current="page">Guia: Juros compostos</span>
+      </nav>
+
+      <article class="cp-seo-section" style="margin-top: 0;">
+        <p class="cp-kicker">Guia Prático · Educação Financeira</p>
+        <h1 class="cp-title" style="margin-bottom: 12px;">Como funcionam os juros compostos</h1>
+        <p>
+          Nos <strong>juros simples</strong> (<span class="cp-formula">M = C × (1 + i × t)</span>),
+          a taxa incide apenas sobre o capital inicial. Já nos <strong>juros compostos</strong>
+          (<span class="cp-formula">M = C × (1 + i)^t</span>), os juros acumulados em cada período
+          somam-se ao capital e passam a render juros nos períodos seguintes — efeito conhecido como
+          "juros sobre juros".
+        </p>
+
+        <h2>Comparação prática: R$ 1.000,00 a 1% ao mês</h2>
+        <div class="cp-table-scroll">
+          <table class="cp-table" aria-label="Comparação entre juros simples e compostos">
+            <thead>
+              <tr>
+                <th>Prazo</th>
+                <th>Juros Simples</th>
+                <th>Juros Compostos</th>
+                <th>Diferença</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>12 meses</td>
+                <td>R$ 1.120,00</td>
+                <td>R$ 1.126,83</td>
+                <td>+ R$ 6,83</td>
+              </tr>
+              <tr>
+                <td>24 meses</td>
+                <td>R$ 1.240,00</td>
+                <td>R$ 1.269,73</td>
+                <td>+ R$ 29,73</td>
+              </tr>
+              <tr>
+                <td>60 meses</td>
+                <td>R$ 1.600,00</td>
+                <td>R$ 1.816,70</td>
+                <td>+ R$ 216,70</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Cuidado com a unidade de tempo</h2>
+        <p>
+          A taxa <strong>i</strong> e o tempo <strong>t</strong> precisam estar sempre na mesma unidade:
+          se o prazo está em meses, converta a taxa anual usando a fórmula de equivalência
+          <span class="cp-formula">(1 + i_anual)^(1/12) - 1</span>.
+        </p>
+
+        <div style="margin-top: 24px;">
+          <a href="/caixa-pratica/juros/" class="cp-primary-btn">Abrir Calculadora de Juros →</a>
+        </div>
+
+        <div class="cp-related-box">
+          <h2>Continue explorando</h2>
+          <div class="cp-related-grid">
+            <a href="/caixa-pratica/juros/" class="cp-related-link">
+              <strong>📈 Simulador de juros</strong>
+              <span>Veja a tabela completa mês a mês.</span>
+            </a>
+            <a href="/caixa-pratica/porcentagem/" class="cp-related-link">
+              <strong>🔢 Calculadora de porcentagem</strong>
+              <span>Calcule descontos e reajustes rápidos.</span>
+            </a>
+            <a href="/caixa-pratica/guias/porcentagem/" class="cp-related-link">
+              <strong>📘 Guia: Porcentagem</strong>
+              <span>Domine as 3 fórmulas essenciais.</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <footer class="cp-footer">
+        <span>CaixaPrática · F2APPS</span>
+        <div class="cp-btn-row">
+          <a href="/caixa-pratica/">Hub CaixaPrática</a>
+          <a href="/">Site F2APPS</a>
+        </div>
+      </footer>
+    </main>
+
+    <div id="toast-stack" class="cp-toast-stack" aria-live="polite"></div>
+
+    <div id="ios-install-modal" class="cp-modal-backdrop" hidden>
+      <div class="cp-modal" role="dialog" aria-modal="true" aria-labelledby="ios-modal-title">
+        <h3 id="ios-modal-title" style="margin: 0 0 8px; font-size: 1.1rem;">Instalar no iPhone / iPad</h3>
+        <p style="margin: 0 0 14px; font-size: 0.9rem; color: var(--cp-muted);">
+          1. Toque no botão <strong>Compartilhar</strong> na barra do Safari.<br />
+          2. Role até <strong>Adicionar à Tela de Início</strong> e confirme.
+        </p>
+        <button id="ios-modal-close" type="button" class="cp-primary-btn" style="width: 100%;">Entendi</button>
+      </div>
+    </div>
+
+    <script type="module" src="/caixa-pratica/app.js"></script>
+  </body>
+</html>

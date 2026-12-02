@@ -1,0 +1,32 @@
+{
+  "id": "/caixa-pratica/",
+  "name": "CaixaPrática — F2APPS",
+  "short_name": "CaixaPrática",
+  "description": "Hub de micro-soluções offline-first para o dia a dia, com salvamento local no navegador.",
+  "start_url": "/caixa-pratica/",
+  "scope": "/caixa-pratica/",
+  "display": "standalone",
+  "background_color": "#0f1115",
+  "theme_color": "#00C9A7",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "/caixa-pratica/icon.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/caixa-pratica/icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/caixa-pratica/icon-maskable.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
