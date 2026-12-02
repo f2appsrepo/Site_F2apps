@@ -108,7 +108,7 @@
       "destination": "/caixa-pratica/guias/idade-exata/index.html"
     },
     {
-      "source": "/((?!caixa-pratica|assets|sitemap\\.xml|robots\\.txt).*)",
+      "source": "/((?!caixa-pratica|assets|sitemap\\.xml|robots\\.txt|favicon\\.ico|favicon-.*\\.png|apple-touch-icon\\.png).*)",
       "destination": "/index.html"
     }
   ]

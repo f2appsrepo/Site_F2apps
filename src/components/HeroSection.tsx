@@ -168,7 +168,7 @@ export function HeroSection() {
               preset="fade-in-blur"
               className="max-w-2xl text-balance font-[Poppins] text-[clamp(2.15rem,4vw,3.5rem)] font-bold leading-[1.12] tracking-tight text-white"
             >
-              Micro e Macro soluções para o dia a dia profissional
+              Micro e Macro soluções para o dia a dia
             </TextEffect>
 
             <motion.p

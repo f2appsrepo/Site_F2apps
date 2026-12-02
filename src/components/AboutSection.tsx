@@ -42,7 +42,7 @@ export function AboutSection() {
               Quem é a F2 APPS
             </h2>
 
-            {/* Official Logo Frame with interactive Spotlight & expanding Brand Manual corners */}
+            {/* Official Logo Frame with interactive Spotlight */}
             <motion.div
               whileHover={shouldReduceMotion ? undefined : { y: -3 }}
               transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
@@ -53,14 +53,6 @@ export function AboutSection() {
                 borderGlowColor="rgba(23, 26, 59, 0.5)"
                 className="relative flex items-center justify-center rounded-2xl border border-[#171A3B]/12 bg-white p-10 sm:p-12"
               >
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute left-4 top-4 h-4 w-4 border-l-2 border-t-2 border-[#7FC6A4] transition-transform duration-200 group-hover:-translate-x-1 group-hover:-translate-y-1"
-                />
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute bottom-4 right-4 h-4 w-4 border-b-2 border-r-2 border-[#F4DC4C] transition-transform duration-200 group-hover:translate-x-1 group-hover:translate-y-1"
-                />
                 <img
                   src="/assets/aistudio/Azul_escuro_c92354d2.png"
                   alt="Logotipo F2 APPS — Soluções para Negócios"
