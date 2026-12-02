@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gerador de Orçamento em PDF Online Grátis | CaixaPrática</title>
+    <meta
+      name="description"
+      content="Gere orçamentos profissionais em PDF A4 direto no navegador com itens, desconto, pagamento e validade. Sem cadastro, sem servidor e funciona offline."
+    />
+    <link rel="canonical" href="https://f2apps.com/caixa-pratica/gerador-orcamento" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CaixaPrática — F2APPS" />
+    <meta property="og:title" content="Gerador de Orçamento em PDF Online Grátis | CaixaPrática" />
+    <meta
+      property="og:description"
+      content="Crie e baixe orçamentos em PDF prontos para enviar no WhatsApp em segundos. 100% no seu navegador, sem enviar dados para servidores."
+    />
+    <meta property="og:url" content="https://f2apps.com/caixa-pratica/gerador-orcamento" />
+    <meta property="og:image" content="https://f2apps.com/og/caixa-pratica-gerador-orcamento.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Gerador de Orçamento em PDF Online Grátis | CaixaPrática" />
+    <meta
+      name="twitter:description"
+      content="Monte orçamentos em PDF A4 para autônomos e prestadores de serviço. Grátis e offline no navegador."
+    />
+    <meta name="theme-color" content="#00C9A7" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="CaixaPrática" />
+    <link rel="manifest" href="/caixa-pratica/manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="/caixa-pratica/icon.svg" />
+    <link rel="stylesheet" href="/caixa-pratica/styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Gerador de Orçamento em PDF — CaixaPrática",
+            "url": "https://f2apps.com/caixa-pratica/gerador-orcamento",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "All",
+            "browserRequirements": "Gera PDF localmente no navegador. Funciona offline após a primeira carga.",
+            "inLanguage": "pt-BR",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "BRL"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Como gerar um orçamento em PDF sem instalar programas?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Preencha seus dados, os dados do cliente, os itens do serviço e clique em 'Gerar Orçamento PDF'. O documento A4 é montado localmente no navegador e baixado na hora."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Os dados dos meus clientes e valores ficam salvos?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Não. Nenhuma informação do orçamento é enviada para servidores ou gravada em histórico. Ao fechar a aba, todos os campos são limpos."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Posso usar o gerador de PDF sem internet?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Sim. Após carregar a página conectado uma primeira vez para baixar o motor de PDF em cache, você pode gerar novos orçamentos totalmente offline."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "F2APPS", "item": "https://f2apps.com/" },
+              { "@type": "ListItem", "position": 2, "name": "CaixaPrática", "item": "https://f2apps.com/caixa-pratica" },
+              { "@type": "ListItem", "position": 3, "name": "Gerador de Orçamento em PDF", "item": "https://f2apps.com/caixa-pratica/gerador-orcamento" }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+
+  <body data-cp-page="gerador-orcamento">
+    <header class="cp-topbar">
+      <div class="cp-topbar-inner">
+        <div class="cp-topbar-left">
+          <a href="/caixa-pratica/" class="cp-back-btn" aria-label="Voltar para o hub CaixaPrática">← Voltar</a>
+          <a href="/caixa-pratica/" class="cp-brand-tag">CaixaPrática</a>
+        </div>
+        <div class="cp-topbar-right">
+          <span id="network-status" class="cp-status-indicator" data-online="true" aria-live="polite">Online</span>
+          <button id="btn-install-pwa" type="button" class="cp-install-btn" hidden>Instalar app</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="cp-container">
+      <nav aria-label="Breadcrumb" class="cp-breadcrumb">
+        <a href="/">F2APPS</a>
+        <span aria-hidden="true">›</span>
+        <a href="/caixa-pratica/">CaixaPrática</a>
+        <span aria-hidden="true">›</span>
+        <span aria-current="page">Gerador de orçamento em PDF</span>
+      </nav>
+
+      <section class="cp-view cp-panel">
+        <div class="cp-privacy-banner" role="note">
+          <span>🔒 Este app não salva nada. Seus dados existem só enquanto esta tela estiver aberta.</span>
+          <span class="cp-privacy-seal">🔒 100% local — nenhum dado sai do seu dispositivo</span>
+        </div>
+
+        <div class="cp-panel-header">
+          <span class="cp-app-icon" aria-hidden="true">📄</span>
+          <div>
+            <h1>Gerador de orçamento em PDF</h1>
+            <p>Documento A4 pronto para enviar por WhatsApp, gerado direto no navegador</p>
+          </div>
+        </div>
+
+        <!-- Barra de Versão Grátis / Pro (sem backend) -->
+        <div class="cp-orcamento-modebar">
+          <div>
+            <strong id="orc-plan-badge" style="font-size: 0.92rem; color: var(--cp-accent);">
+              Versão Grátis · Marca F2APPS inclusa
+            </strong>
+            <div style="font-size: 0.78rem; color: var(--cp-muted);">
+              Uso gratuito completo. A versão Pro libera logotipo próprio, cores personalizadas e remoção do rodapé.
+            </div>
+          </div>
+          <div class="cp-btn-row">
+            <button id="orc-unlock-open-btn" type="button" class="cp-secondary-btn" style="min-height: 38px; padding: 6px 12px; font-size: 0.82rem;">
+              🔑 Desbloquear Pro
+            </button>
+            <button id="orc-lock-reset-btn" type="button" class="cp-secondary-btn" hidden style="min-height: 38px; padding: 6px 12px; font-size: 0.82rem;">
+              Remover licença
+            </button>
+          </div>
+        </div>
+
+        <!-- Personalização Pro (apenas em memória para logo e cores) -->
+        <div id="orc-pro-panel" class="cp-orcamento-pro-panel" data-locked="true">
+          <div class="cp-orcamento-block-title" style="margin-bottom: 10px;">
+            <span>🎨 Personalização da Marca (Versão Pro)</span>
+            <span id="orc-pro-status-pill" class="cp-micro-badge">BLOQUEADO NO GRÁTIS</span>
+          </div>
+
+          <div class="cp-form-grid cols-2">
+            <div class="cp-field">
+              <label for="orc-logo-input" class="cp-label">Seu logotipo (apenas no PDF atual)</label>
+              <input
+                id="orc-logo-input"
+                type="file"
+                accept="image/png,image/jpeg,image/webp"
+                class="cp-input"
+                disabled
+                style="padding: 8px 10px;"
+              />
+              <div class="cp-btn-row" style="align-items: center; margin-top: 6px;">
+                <img id="orc-logo-preview" class="cp-logo-preview" alt="Pré-visualização do logotipo" hidden />
+                <button id="orc-logo-clear-btn" type="button" class="cp-secondary-btn" hidden style="min-height: 34px; padding: 4px 10px; font-size: 0.78rem;">
+                  Remover logo
+                </button>
+              </div>
+            </div>
+
+            <div class="cp-field">
+              <span class="cp-label">Cores personalizadas do PDF</span>
+              <div class="cp-btn-row" style="align-items: center;">
+                <label class="cp-btn-row" style="align-items: center; font-size: 0.82rem;">
+                  <span>Primária</span>
+                  <input id="orc-color-primary" type="color" value="#00C9A7" class="cp-color-input" disabled />
+                </label>
+                <label class="cp-btn-row" style="align-items: center; font-size: 0.82rem;">
+                  <span>Secundária</span>
+                  <input id="orc-color-secondary" type="color" value="#7C3AED" class="cp-color-input" disabled />
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <form id="orc-form" novalidate>
+          <!-- 1. Dados do profissional -->
+          <div class="cp-orcamento-block">
+            <h2 class="cp-orcamento-block-title">1. Dados do profissional</h2>
+            <div class="cp-form-grid cols-2">
+              <div class="cp-field">
+                <label for="orc-prof-name" class="cp-label">Nome ou empresa *</label>
+                <input id="orc-prof-name" type="text" placeholder="Ex.: Carlos Elétrica & Manutenção" class="cp-input" required />
+                <p id="orc-prof-name-err" class="cp-field-error" hidden></p>
+              </div>
+              <div class="cp-field">
+                <label for="orc-prof-phone" class="cp-label">Telefone / WhatsApp</label>
+                <input id="orc-prof-phone" type="tel" placeholder="(11) 99999-9999" class="cp-input" />
+              </div>
+              <div class="cp-field">
+                <label for="orc-prof-email" class="cp-label">E-mail (opcional)</label>
+                <input id="orc-prof-email" type="email" placeholder="contato@seunegocio.com.br" class="cp-input" />
+              </div>
+              <div class="cp-field">
+                <label for="orc-prof-city" class="cp-label">Cidade (opcional)</label>
+                <input id="orc-prof-city" type="text" placeholder="São Paulo - SP" class="cp-input" />
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Dados do cliente -->
+          <div class="cp-orcamento-block">
+            <h2 class="cp-orcamento-block-title">2. Dados do cliente</h2>
+            <div class="cp-form-grid cols-2">
+              <div class="cp-field">
+                <label for="orc-client-name" class="cp-label">Nome do cliente</label>
+                <input id="orc-client-name" type="text" placeholder="Ex.: João Pereira" class="cp-input" />
+              </div>
+              <div class="cp-field">
+                <label for="orc-client-contact" class="cp-label">Telefone / E-mail (opcional)</label>
+                <input id="orc-client-contact" type="text" placeholder="(11) 98888-7777" class="cp-input" />
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Dados do orçamento -->
+          <div class="cp-orcamento-block">
+            <h2 class="cp-orcamento-block-title">3. Dados do orçamento</h2>
+            <div class="cp-form-grid cols-3">
+              <div class="cp-field">
+                <label for="orc-number" class="cp-label">Número do orçamento</label>
+                <input id="orc-number" type="text" class="cp-input" />
+              </div>
+              <div class="cp-field">
+                <label for="orc-date" class="cp-label">Data de emissão</label>
+                <input id="orc-date" type="date" class="cp-input" />
+              </div>
+              <div class="cp-field">
+                <label for="orc-validity" class="cp-label">Validade (dias)</label>
+                <input id="orc-validity" type="number" min="1" max="365" value="15" class="cp-input" />
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Itens do serviço -->
+          <div class="cp-orcamento-block">
+            <div class="cp-orcamento-block-title">
+              <h2 style="margin: 0; font-size: inherit;">4. Itens do serviço *</h2>
+              <button id="orc-add-item-btn" type="button" class="cp-secondary-btn" style="min-height: 36px; padding: 6px 12px; font-size: 0.82rem;">
+                ➕ Adicionar item
+              </button>
+            </div>
+            <div id="orc-items-list" class="cp-orcamento-items"></div>
+            <p id="orc-items-err" class="cp-field-error" hidden></p>
+          </div>
+
+          <!-- 5. Extras e Pagamento -->
+          <div class="cp-orcamento-block">
+            <h2 class="cp-orcamento-block-title">5. Desconto, pagamento e observações</h2>
+            <div class="cp-form-grid cols-2">
+              <div class="cp-field">
+                <span class="cp-label">Desconto</span>
+                <div class="cp-btn-row" style="align-items: center;">
+                  <button type="button" class="cp-chip-btn active" data-orc-discount-type="percent" aria-pressed="true">%</button>
+                  <button type="button" class="cp-chip-btn" data-orc-discount-type="fixed" aria-pressed="false">R$</button>
+                  <input
+                    id="orc-discount-value"
+                    type="number"
+                    min="0"
+                    step="any"
+                    value="0"
+                    aria-label="Valor do desconto"
+                    class="cp-input"
+                    style="flex: 1; min-width: 110px;"
+                  />
+                </div>
+              </div>
+
+              <div class="cp-field">
+                <label for="orc-payment-method" class="cp-label">Forma de pagamento</label>
+                <select id="orc-payment-method" class="cp-select">
+                  <option value="Pix">Pix</option>
+                  <option value="Dinheiro">Dinheiro</option>
+                  <option value="Cartão">Cartão</option>
+                  <option value="Parcelado">Parcelado</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="cp-field" style="margin-top: 14px;">
+              <label for="orc-notes" class="cp-label">Observações / condições de pagamento</label>
+              <textarea
+                id="orc-notes"
+                class="cp-textarea"
+                placeholder="Ex.: Sinal de 50% na aprovação e 50% na entrega. Garantia de 90 dias sobre a mão de obra."
+              ></textarea>
+            </div>
+          </div>
+
+          <!-- 6. Rodapé e Resumo -->
+          <div class="cp-toggle-row" style="margin-top: 16px;">
+            <div>
+              <label for="orc-include-brand" class="cp-label" style="cursor: pointer;">Incluir marca F2APPS no rodapé</label>
+              <div id="orc-brand-help" style="font-size: 0.78rem; color: var(--cp-muted);">
+                Obrigatório na versão grátis (desmarcável na versão Pro).
+              </div>
+            </div>
+            <label class="cp-switch" aria-label="Incluir marca F2APPS no rodapé">
+              <input id="orc-include-brand" type="checkbox" checked disabled />
+              <span class="cp-slider"></span>
+            </label>
+          </div>
+
+          <div class="cp-orcamento-summary" aria-live="polite">
+            <div class="cp-orcamento-summary-row">
+              <span>Subtotal dos itens</span>
+              <strong id="orc-subtotal-display">R$ 0,00</strong>
+            </div>
+            <div class="cp-orcamento-summary-row">
+              <span>Desconto aplicado</span>
+              <strong id="orc-discount-display">- R$ 0,00</strong>
+            </div>
+            <div class="cp-orcamento-summary-row cp-orcamento-summary-total">
+              <span>TOTAL DO ORÇAMENTO</span>
+              <strong id="orc-total-display">R$ 0,00</strong>
+            </div>
+          </div>
+
+          <div id="orc-offline-warn" class="cp-warn-banner" role="alert" hidden>
+            Conecte-se à internet uma vez para baixar o gerador de PDF. Depois disso, funciona offline.
+          </div>
+
+          <div class="cp-btn-row" style="margin-top: 20px;">
+            <button id="orc-generate-btn" type="submit" class="cp-gradient-btn" style="flex: 1; min-width: 220px;">
+              📄 Gerar Orçamento PDF
+            </button>
+            <button id="orc-reset-btn" type="button" class="cp-secondary-btn">
+              🔄 Novo orçamento
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <article class="cp-seo-section">
+        <h2>Orçamento profissional pronto em segundos no celular</h2>
+        <p>
+          Eletricistas, designers, pedreiros, técnicos de TI, freelancers e prestadores de serviço
+          precisam responder rápido quando um cliente pede preço no WhatsApp. Com o Gerador de
+          Orçamento em PDF do CaixaPrática, você preenche os itens, aplica desconto opcional e baixa um
+          arquivo A4 limpo com texto selecionável e numeração automática de páginas.
+        </p>
+
+        <h2>Perguntas frequentes</h2>
+        <div class="cp-faq-list">
+          <details class="cp-faq-item">
+            <summary>Qual a diferença entre a versão Grátis e a versão Pro?</summary>
+            <p>Na versão Grátis, todos os recursos de cálculo e geração de PDF A4 funcionam sem limite, com a assinatura F2APPS no cabeçalho e rodapé. Na versão Pro (desbloqueada localmente via chave assinada), você adiciona sua própria logo, escolhe as cores e pode ocultar a marca F2APPS.</p>
+          </details>
+          <details class="cp-faq-item">
+            <summary>Minha logomarca ou os dados do orçamento vão para algum servidor?</summary>
+            <p>Nunca. A imagem da logo é convertida em memória no próprio navegador para entrar no PDF e desaparece assim que a tela é fechada. Apenas o código de licença Pro é salvo localmente no dispositivo.</p>
+          </details>
+        </div>
+
+        <div class="cp-related-box">
+          <h2>Outras ferramentas do CaixaPrática</h2>
+          <div class="cp-related-grid">
+            <a href="/caixa-pratica/porcentagem/" class="cp-related-link">
+              <strong>🔢 Calculadora de porcentagem</strong>
+              <span>Calcule margens, acréscimos e descontos comerciais.</span>
+            </a>
+            <a href="/caixa-pratica/juros/" class="cp-related-link">
+              <strong>📈 Calculadora de juros</strong>
+              <span>Simule parcelamentos com juros simples ou compostos.</span>
+            </a>
+            <a href="/caixa-pratica/" class="cp-related-link">
+              <strong>🧰 Ver todas as ferramentas</strong>
+              <span>Voltar ao hub completo do CaixaPrática.</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <footer class="cp-footer">
+        <span>CaixaPrática · F2APPS</span>
+        <div class="cp-btn-row">
+          <a href="/caixa-pratica/">Hub CaixaPrática</a>
+          <a href="/">Site F2APPS</a>
+        </div>
+      </footer>
+    </main>
+
+    <!-- Modal de Licença Pro -->
+    <div id="orc-license-modal" class="cp-modal-backdrop" hidden>
+      <div class="cp-modal" role="dialog" aria-modal="true" aria-labelledby="orc-lic-title">
+        <h3 id="orc-lic-title" style="margin: 0 0 8px; font-size: 1.1rem;">Desbloquear Versão Pro</h3>
+        <p style="margin: 0 0 12px; font-size: 0.85rem; color: var(--cp-muted);">
+          Cole sua chave assinada F2APPS (formato <code>F2PRO.xxx.yyy</code>). A verificação ocorre 100% offline no navegador via assinatura digital e libera logotipo próprio, cores personalizadas e remoção do rodapé.
+        </p>
+        <div class="cp-field">
+          <label for="orc-license-input" class="cp-label">Chave de licença</label>
+          <input id="orc-license-input" type="text" placeholder="F2PRO...." class="cp-input" autocomplete="off" />
+          <p id="orc-license-error" class="cp-field-error" hidden></p>
+        </div>
+        <div class="cp-btn-row" style="margin-top: 14px;">
+          <button id="orc-license-submit" type="button" class="cp-gradient-btn" style="flex: 1;">Validar e ativar</button>
+          <button id="orc-license-cancel" type="button" class="cp-secondary-btn">Cancelar</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast-stack" class="cp-toast-stack" aria-live="polite"></div>
+
+    <div id="ios-install-modal" class="cp-modal-backdrop" hidden>
+      <div class="cp-modal" role="dialog" aria-modal="true" aria-labelledby="ios-modal-title">
+        <h3 id="ios-modal-title" style="margin: 0 0 8px; font-size: 1.1rem;">Instalar no iPhone / iPad</h3>
+        <p style="margin: 0 0 14px; font-size: 0.9rem; color: var(--cp-muted);">
+          1. Toque no botão <strong>Compartilhar</strong> na barra do Safari.<br />
+          2. Role até <strong>Adicionar à Tela de Início</strong> e confirme.
+        </p>
+        <button id="ios-modal-close" type="button" class="cp-primary-btn" style="width: 100%;">Entendi</button>
+      </div>
+    </div>
+
+    <script type="module" src="/caixa-pratica/app.js"></script>
+  </body>
+</html>

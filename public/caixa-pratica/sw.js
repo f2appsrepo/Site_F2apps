@@ -1,11 +1,12 @@
 // CaixaPrática — Service Worker (Offline-first multi-page PWA)
-const CACHE_NAME = 'caixapratica-v3';
+const CACHE_NAME = 'caixapratica-v4';
 
 const APP_SHELL_URLS = [
   '/caixa-pratica/',
   '/caixa-pratica/index.html',
   '/caixa-pratica/styles.css',
   '/caixa-pratica/app.js',
+  '/caixa-pratica/license-validator.js',
   '/caixa-pratica/icon.svg',
   '/caixa-pratica/icon-maskable.svg',
   '/caixa-pratica/manifest.webmanifest',
@@ -15,15 +16,21 @@ const APP_SHELL_URLS = [
   '/caixa-pratica/porcentagem/',
   '/caixa-pratica/juros/',
   '/caixa-pratica/idade/',
+  '/caixa-pratica/gerador-times/',
+  '/caixa-pratica/gerador-orcamento/',
+  '/caixa-pratica/calculadora-imc/',
   '/caixa-pratica/guias/porcentagem/',
   '/caixa-pratica/guias/juros-compostos/',
   '/caixa-pratica/guias/idade-exata/',
 ];
 
-const PGLITE_CDN_URLS = [
+const CDN_PRECACHE_URLS = [
   'https://cdn.jsdelivr.net/npm/@electric-sql/pglite/dist/index.js',
   'https://cdn.jsdelivr.net/npm/@electric-sql/pglite/dist/pglite.wasm',
   'https://cdn.jsdelivr.net/npm/@electric-sql/pglite/dist/pglite.data',
+  'https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js',
+  'https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js',
+  'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js',
 ];
 
 self.addEventListener('install', (event) => {
@@ -40,7 +47,7 @@ self.addEventListener('install', (event) => {
       );
 
       await Promise.allSettled(
-        PGLITE_CDN_URLS.map(async (url) => {
+        CDN_PRECACHE_URLS.map(async (url) => {
           const response = await fetch(url, { mode: 'cors' });
           if (response.ok) {
             await cache.put(url, response);
@@ -73,11 +80,14 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(request.url);
   const isSameOrigin = url.origin === self.location.origin;
-  const isJsDelivrPglite =
+  const isAllowedJsDelivr =
     url.origin === 'https://cdn.jsdelivr.net' &&
-    url.pathname.includes('@electric-sql/pglite');
+    (url.pathname.includes('@electric-sql/pglite') ||
+      url.pathname.includes('/npm/jspdf@') ||
+      url.pathname.includes('/npm/html2canvas@') ||
+      url.pathname.includes('/npm/qrcode-generator@'));
 
-  if (!isSameOrigin && !isJsDelivrPglite) return;
+  if (!isSameOrigin && !isAllowedJsDelivr) return;
 
   if (request.mode === 'navigate' || url.pathname.endsWith('.html')) {
     event.respondWith(

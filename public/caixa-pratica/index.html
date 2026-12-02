@@ -6,7 +6,7 @@
     <title>CaixaPrática — Ferramentas Rápidas Grátis | F2APPS</title>
     <meta
       name="description"
-      content="Ferramentas rápidas para o dia a dia: rateio de conta, humor, última vez, porcentagem, juros e idade. Grátis, offline e sem cadastro."
+      content="Ferramentas rápidas para o dia a dia: rateio, humor, última vez, porcentagem, juros, idade, gerador de times, orçamento em PDF e IMC. Grátis e offline."
     />
     <link rel="canonical" href="https://f2apps.com/caixa-pratica" />
     <meta property="og:locale" content="pt_BR" />
@@ -15,7 +15,7 @@
     <meta property="og:title" content="CaixaPrática — Ferramentas Rápidas Grátis | F2APPS" />
     <meta
       property="og:description"
-      content="Hub de micro-apps gratuitos que funcionam offline no navegador: calculadoras de rateio, porcentagem, juros, idade, humor e última vez."
+      content="Hub de 9 micro-apps gratuitos que funcionam offline no navegador: rateio, humor, última vez, porcentagem, juros, idade, times, orçamento em PDF e IMC."
     />
     <meta property="og:url" content="https://f2apps.com/caixa-pratica" />
     <meta property="og:image" content="https://f2apps.com/og/caixa-pratica.png" />
@@ -23,7 +23,7 @@
     <meta name="twitter:title" content="CaixaPrática — Ferramentas Rápidas Grátis | F2APPS" />
     <meta
       name="twitter:description"
-      content="Hub de micro-apps gratuitos e offline-first no navegador: rateio, humor, última vez, porcentagem, juros e idade."
+      content="Hub de 9 micro-apps gratuitos e offline-first: rateio, humor, última vez, porcentagem, juros, idade, times aleatórios, orçamento PDF e IMC."
     />
     <meta name="theme-color" content="#00C9A7" />
     <meta name="mobile-web-app-capable" content="yes" />
@@ -67,7 +67,10 @@
               { "@type": "ListItem", "position": 3, "name": "Última vez", "url": "https://f2apps.com/caixa-pratica/ultima-vez" },
               { "@type": "ListItem", "position": 4, "name": "Calculadora de porcentagem", "url": "https://f2apps.com/caixa-pratica/porcentagem" },
               { "@type": "ListItem", "position": 5, "name": "Calculadora de juros", "url": "https://f2apps.com/caixa-pratica/juros" },
-              { "@type": "ListItem", "position": 6, "name": "Calculadora de idade", "url": "https://f2apps.com/caixa-pratica/idade" }
+              { "@type": "ListItem", "position": 6, "name": "Calculadora de idade", "url": "https://f2apps.com/caixa-pratica/idade" },
+              { "@type": "ListItem", "position": 7, "name": "Gerador de times aleatório", "url": "https://f2apps.com/caixa-pratica/gerador-times" },
+              { "@type": "ListItem", "position": 8, "name": "Gerador de orçamento em PDF", "url": "https://f2apps.com/caixa-pratica/gerador-orcamento" },
+              { "@type": "ListItem", "position": 9, "name": "Calculadora de IMC", "url": "https://f2apps.com/caixa-pratica/calculadora-imc" }
             ]
           },
           {
@@ -179,6 +182,39 @@
               <p class="cp-app-desc">Veja anos, meses, dias vividos, próximo aniversário e signo.</p>
             </div>
           </a>
+
+          <a href="/caixa-pratica/gerador-times/" class="cp-app-card" role="listitem">
+            <div class="cp-app-card-top">
+              <span class="cp-app-icon" aria-hidden="true">🎲</span>
+              <span class="cp-micro-badge">MICROAPP</span>
+            </div>
+            <div>
+              <h2 class="cp-app-title">Gerador de times aleatório</h2>
+              <p class="cp-app-desc">Sorteie 2 a 4 equipes justas com balanceamento opcional por nível.</p>
+            </div>
+          </a>
+
+          <a href="/caixa-pratica/gerador-orcamento/" class="cp-app-card" role="listitem">
+            <div class="cp-app-card-top">
+              <span class="cp-app-icon" aria-hidden="true">📄</span>
+              <span class="cp-micro-badge">MICROAPP</span>
+            </div>
+            <div>
+              <h2 class="cp-app-title">Gerador de orçamento em PDF</h2>
+              <p class="cp-app-desc">Monte orçamentos profissionais em PDF A4 direto no navegador.</p>
+            </div>
+          </a>
+
+          <a href="/caixa-pratica/calculadora-imc/" class="cp-app-card" role="listitem">
+            <div class="cp-app-card-top">
+              <span class="cp-app-icon" aria-hidden="true">⚖️</span>
+              <span class="cp-micro-badge">MICROAPP</span>
+            </div>
+            <div>
+              <h2 class="cp-app-title">Calculadora de IMC</h2>
+              <p class="cp-app-desc">Consulte seu IMC, faixa saudável e tabela oficial da OMS.</p>
+            </div>
+          </a>
         </div>
 
         <section class="cp-section-divider" aria-labelledby="guides-heading">
@@ -215,8 +251,9 @@
         <span>CaixaPrática · F2APPS</span>
         <div class="cp-btn-row">
           <a href="/">Site F2APPS</a>
-          <a href="/caixa-pratica/porcentagem/">Porcentagem</a>
-          <a href="/caixa-pratica/juros/">Juros</a>
+          <a href="/caixa-pratica/gerador-orcamento/">Orçamento PDF</a>
+          <a href="/caixa-pratica/gerador-times/">Times</a>
+          <a href="/caixa-pratica/calculadora-imc/">IMC</a>
           <a href="/caixa-pratica/rateio/">Rateio</a>
         </div>
       </footer>

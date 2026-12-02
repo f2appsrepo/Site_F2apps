@@ -993,6 +993,1472 @@ function setupIdade() {
 }
 
 /* ------------------------------------------------------------
+   CARREGADOR DINÂMICO DE BIBLIOTECAS EXTERNAS (SOB DEMANDA)
+   ------------------------------------------------------------ */
+const loadedScriptPromises = new Map();
+
+function loadExternalScript(src) {
+  if (loadedScriptPromises.has(src)) {
+    return loadedScriptPromises.get(src);
+  }
+  const existing = document.querySelector(`script[src="${src}"]`);
+  if (existing && existing.dataset.loaded === 'true') {
+    return Promise.resolve();
+  }
+
+  const promise = new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = src;
+    script.async = true;
+    script.crossOrigin = 'anonymous';
+    script.onload = () => {
+      script.dataset.loaded = 'true';
+      resolve();
+    };
+    script.onerror = () => {
+      loadedScriptPromises.delete(src);
+      script.remove();
+      reject(new Error(`Falha ao carregar script: ${src}`));
+    };
+    document.head.appendChild(script);
+  });
+
+  loadedScriptPromises.set(src, promise);
+  return promise;
+}
+
+/* ------------------------------------------------------------
+   MICRO-APP 7: GERADOR DE TIMES ALEATÓRIO (APENAS EM MEMÓRIA)
+   ------------------------------------------------------------ */
+function setupGeradorTimes() {
+  const singleInput = document.getElementById('times-single-input');
+  const singleAddBtn = document.getElementById('times-single-add');
+  const batchInput = document.getElementById('times-batch-input');
+  const batchAddBtn = document.getElementById('times-batch-add');
+  const counterEl = document.getElementById('times-counter');
+  const clearBtn = document.getElementById('times-clear-btn');
+  const dupWarnEl = document.getElementById('times-dup-warn');
+  const playersListEl = document.getElementById('times-players-list');
+  const balanceToggle = document.getElementById('times-balance-toggle');
+  const errorEl = document.getElementById('times-error');
+  const drawBtn = document.getElementById('times-draw-btn');
+  const drawingStateEl = document.getElementById('times-drawing-state');
+  const resultBox = document.getElementById('times-result-box');
+  const gridEl = document.getElementById('times-grid');
+  const redrawBtn = document.getElementById('times-redraw-btn');
+  const copyBtn = document.getElementById('times-copy-btn');
+  const imgBtn = document.getElementById('times-img-btn');
+  if (!singleInput || !drawBtn) return;
+
+  // Todo estado vive exclusivamente na memória desta aba
+  let players = [];
+  let nextPlayerId = 1;
+  let teamCount = 2;
+  let balanceByLevel = false;
+  let lastDrawnTeams = [];
+
+  const LOWER_WORDS = new Set(['da', 'de', 'do', 'das', 'dos', 'e']);
+
+  function normalizeName(raw) {
+    const cleaned = raw.trim().replace(/\s+/g, ' ');
+    if (!cleaned) return '';
+    return cleaned
+      .split(' ')
+      .map((word, idx) => {
+        const low = word.toLocaleLowerCase('pt-BR');
+        if (idx > 0 && LOWER_WORDS.has(low)) {
+          return low;
+        }
+        return low.charAt(0).toLocaleUpperCase('pt-BR') + low.slice(1);
+      })
+      .join(' ');
+  }
+
+  function fisherYatesShuffle(arr) {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function renderPlayersList() {
+    const count = players.length;
+    counterEl.textContent =
+      count === 1 ? '1 nome adicionado' : `${count} nomes adicionados`;
+
+    const nameCounts = new Map();
+    for (const p of players) {
+      const key = p.name.toLocaleLowerCase('pt-BR');
+      nameCounts.set(key, (nameCounts.get(key) || 0) + 1);
+    }
+
+    let hasDuplicates = false;
+    for (const freq of nameCounts.values()) {
+      if (freq > 1) {
+        hasDuplicates = true;
+        break;
+      }
+    }
+    dupWarnEl.hidden = !hasDuplicates;
+
+    playersListEl.innerHTML = '';
+    for (const player of players) {
+      const chip = document.createElement('div');
+      const isDup = (nameCounts.get(player.name.toLocaleLowerCase('pt-BR')) || 0) > 1;
+      chip.className = `cp-times-player-chip${isDup ? ' is-dup' : ''}`;
+
+      const nameSpan = document.createElement('span');
+      nameSpan.textContent = player.name;
+      chip.appendChild(nameSpan);
+
+      if (balanceByLevel) {
+        const levelGroup = document.createElement('div');
+        levelGroup.className = 'cp-times-level-group';
+        levelGroup.setAttribute('aria-label', `Nível de ${player.name}`);
+        for (const lvl of [1, 2, 3]) {
+          const lvlBtn = document.createElement('button');
+          lvlBtn.type = 'button';
+          lvlBtn.className = 'cp-times-level-btn';
+          lvlBtn.textContent = String(lvl);
+          lvlBtn.title = `Nível ${lvl}`;
+          lvlBtn.setAttribute('aria-pressed', String(player.level === lvl));
+          lvlBtn.addEventListener('click', () => {
+            player.level = lvl;
+            renderPlayersList();
+          });
+          levelGroup.appendChild(lvlBtn);
+        }
+        chip.appendChild(levelGroup);
+      }
+
+      const removeBtn = document.createElement('button');
+      removeBtn.type = 'button';
+      removeBtn.className = 'cp-times-remove-btn';
+      removeBtn.textContent = '✕';
+      removeBtn.setAttribute('aria-label', `Remover ${player.name}`);
+      removeBtn.addEventListener('click', () => {
+        players = players.filter((item) => item.id !== player.id);
+        errorEl.hidden = true;
+        renderPlayersList();
+      });
+      chip.appendChild(removeBtn);
+
+      playersListEl.appendChild(chip);
+    }
+  }
+
+  function addNames(rawNames) {
+    let added = 0;
+    for (const raw of rawNames) {
+      const formatted = normalizeName(raw);
+      if (!formatted) continue;
+      players.push({
+        id: nextPlayerId++,
+        name: formatted,
+        level: 2,
+      });
+      added += 1;
+    }
+    if (added > 0) {
+      errorEl.hidden = true;
+      renderPlayersList();
+    }
+    return added;
+  }
+
+  singleAddBtn.addEventListener('click', () => {
+    const added = addNames([singleInput.value]);
+    if (added > 0) {
+      singleInput.value = '';
+      singleInput.focus();
+    } else {
+      showToast('Digite um nome antes de adicionar.', 'error');
+    }
+  });
+
+  singleInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      singleAddBtn.click();
+    }
+  });
+
+  batchAddBtn.addEventListener('click', () => {
+    const lines = batchInput.value.split(/\r?\n/);
+    const added = addNames(lines);
+    if (added > 0) {
+      batchInput.value = '';
+      showToast(`${added} ${added === 1 ? 'nome importado' : 'nomes importados'}!`);
+    } else {
+      showToast('Nenhum nome válido encontrado nas linhas.', 'error');
+    }
+  });
+
+  clearBtn.addEventListener('click', () => {
+    players = [];
+    lastDrawnTeams = [];
+    singleInput.value = '';
+    batchInput.value = '';
+    errorEl.hidden = true;
+    resultBox.hidden = true;
+    drawingStateEl.hidden = true;
+    gridEl.innerHTML = '';
+    renderPlayersList();
+  });
+
+  document.querySelectorAll('[data-times-count]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      teamCount = parseInt(btn.dataset.timesCount, 10) || 2;
+      document.querySelectorAll('[data-times-count]').forEach((b) => {
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed', 'false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-pressed', 'true');
+      errorEl.hidden = true;
+    });
+  });
+
+  balanceToggle.addEventListener('change', () => {
+    balanceByLevel = balanceToggle.checked;
+    renderPlayersList();
+  });
+
+  function computeTeams() {
+    const teams = Array.from({ length: teamCount }, () => []);
+
+    if (!balanceByLevel) {
+      const shuffled = fisherYatesShuffle(players);
+      shuffled.forEach((player, idx) => {
+        teams[idx % teamCount].push(player);
+      });
+      return teams;
+    }
+
+    // Balanceamento por nível: distribui nível 1, depois nível 2, depois nível 3 em round-robin contínuo
+    let cursor = 0;
+    for (const lvl of [1, 2, 3]) {
+      const group = fisherYatesShuffle(players.filter((p) => p.level === lvl));
+      for (const player of group) {
+        teams[cursor % teamCount].push(player);
+        cursor += 1;
+      }
+    }
+    return teams;
+  }
+
+  function renderTeams(teams) {
+    const teamLetters = ['A', 'B', 'C', 'D'];
+    gridEl.innerHTML = '';
+
+    teams.forEach((members, idx) => {
+      const card = document.createElement('article');
+      card.className = 'cp-times-card';
+      card.dataset.team = String(idx);
+
+      const head = document.createElement('div');
+      head.className = 'cp-times-card-head';
+
+      const title = document.createElement('span');
+      title.textContent = `Time ${teamLetters[idx] || idx + 1}`;
+
+      const badge = document.createElement('span');
+      badge.style.fontSize = '0.78rem';
+      badge.style.opacity = '0.92';
+      badge.textContent =
+        members.length === 1 ? '1 participante' : `${members.length} participantes`;
+
+      head.append(title, badge);
+
+      const ul = document.createElement('ul');
+      ul.className = 'cp-times-card-list';
+      for (const member of members) {
+        const li = document.createElement('li');
+        const nameSpan = document.createElement('span');
+        nameSpan.textContent = member.name;
+        li.appendChild(nameSpan);
+
+        if (balanceByLevel) {
+          const lvlPill = document.createElement('span');
+          lvlPill.className = 'cp-times-level-pill';
+          lvlPill.textContent = `Nível ${member.level}`;
+          li.appendChild(lvlPill);
+        }
+        ul.appendChild(li);
+      }
+
+      card.append(head, ul);
+      gridEl.appendChild(card);
+    });
+  }
+
+  function executeDraw() {
+    if (players.length < 2) {
+      errorEl.textContent = 'Adicione pelo menos 2 nomes para sortear os times.';
+      errorEl.hidden = false;
+      return;
+    }
+    if (players.length < teamCount) {
+      errorEl.textContent = `Adicione pelo menos ${teamCount} nomes para dividir em ${teamCount} times.`;
+      errorEl.hidden = false;
+      return;
+    }
+
+    errorEl.hidden = true;
+    drawBtn.disabled = true;
+    redrawBtn.disabled = true;
+    resultBox.hidden = true;
+    drawingStateEl.hidden = false;
+
+    setTimeout(() => {
+      lastDrawnTeams = computeTeams();
+      renderTeams(lastDrawnTeams);
+      drawingStateEl.hidden = true;
+      resultBox.hidden = false;
+      drawBtn.disabled = false;
+      redrawBtn.disabled = false;
+    }, 300);
+  }
+
+  drawBtn.addEventListener('click', executeDraw);
+  redrawBtn.addEventListener('click', executeDraw);
+
+  copyBtn.addEventListener('click', async () => {
+    if (lastDrawnTeams.length === 0) return;
+    const teamLetters = ['A', 'B', 'C', 'D'];
+    const lines = lastDrawnTeams.map((members, idx) => {
+      const header = `🎲 Time ${teamLetters[idx] || idx + 1} (${members.length})`;
+      const namesList = members
+        .map((m) => (balanceByLevel ? `- ${m.name} (Nível ${m.level})` : `- ${m.name}`))
+        .join('\n');
+      return `${header}\n${namesList}`;
+    });
+    const text = `${lines.join('\n\n')}\n\nSorteado com CaixaPrática (F2APPS)`;
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast('Resultado copiado!');
+    } catch {
+      showToast('Não foi possível acessar a área de transferência.', 'error');
+    }
+  });
+
+  imgBtn.addEventListener('click', async () => {
+    if (lastDrawnTeams.length === 0) return;
+    imgBtn.disabled = true;
+    try {
+      await loadExternalScript(
+        'https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js'
+      );
+      if (typeof window.html2canvas !== 'function') {
+        throw new Error('html2canvas indisponível.');
+      }
+      const canvas = await window.html2canvas(gridEl, {
+        backgroundColor: '#0f1115',
+        scale: 2,
+      });
+      canvas.toBlob((blob) => {
+        if (!blob) {
+          showToast('Falha ao gerar imagem dos times.', 'error');
+          imgBtn.disabled = false;
+          return;
+        }
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'times-sorteados-caixapratica.png';
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('Imagem baixada!');
+        imgBtn.disabled = false;
+      }, 'image/png');
+    } catch {
+      showToast('Conecte-se uma vez à internet para baixar o exportador de imagem.', 'error');
+      imgBtn.disabled = false;
+    }
+  });
+
+  renderPlayersList();
+}
+
+/* ------------------------------------------------------------
+   MICRO-APP 8: GERADOR DE ORÇAMENTO EM PDF (APENAS EM MEMÓRIA)
+   ------------------------------------------------------------ */
+function setupGeradorOrcamento() {
+  const form = document.getElementById('orc-form');
+  if (!form) return;
+
+  const profNameInput = document.getElementById('orc-prof-name');
+  const profNameErr = document.getElementById('orc-prof-name-err');
+  const profPhoneInput = document.getElementById('orc-prof-phone');
+  const profEmailInput = document.getElementById('orc-prof-email');
+  const profCityInput = document.getElementById('orc-prof-city');
+  const clientNameInput = document.getElementById('orc-client-name');
+  const clientContactInput = document.getElementById('orc-client-contact');
+  const numberInput = document.getElementById('orc-number');
+  const dateInput = document.getElementById('orc-date');
+  const validityInput = document.getElementById('orc-validity');
+  const itemsListEl = document.getElementById('orc-items-list');
+  const addItemBtn = document.getElementById('orc-add-item-btn');
+  const itemsErrEl = document.getElementById('orc-items-err');
+  const discountValInput = document.getElementById('orc-discount-value');
+  const paymentSelect = document.getElementById('orc-payment-method');
+  const notesInput = document.getElementById('orc-notes');
+  const includeBrandCheckbox = document.getElementById('orc-include-brand');
+  const brandHelpEl = document.getElementById('orc-brand-help');
+  const subtotalDisplay = document.getElementById('orc-subtotal-display');
+  const discountDisplay = document.getElementById('orc-discount-display');
+  const totalDisplay = document.getElementById('orc-total-display');
+  const offlineWarnEl = document.getElementById('orc-offline-warn');
+  const generateBtn = document.getElementById('orc-generate-btn');
+  const resetBtn = document.getElementById('orc-reset-btn');
+
+  // Controles de Versão Grátis / Pro
+  const planBadgeEl = document.getElementById('orc-plan-badge');
+  const unlockOpenBtn = document.getElementById('orc-unlock-open-btn');
+  const lockResetBtn = document.getElementById('orc-lock-reset-btn');
+  const proPanelEl = document.getElementById('orc-pro-panel');
+  const proStatusPill = document.getElementById('orc-pro-status-pill');
+  const logoInput = document.getElementById('orc-logo-input');
+  const logoPreview = document.getElementById('orc-logo-preview');
+  const logoClearBtn = document.getElementById('orc-logo-clear-btn');
+  const colorPrimaryInput = document.getElementById('orc-color-primary');
+  const colorSecondaryInput = document.getElementById('orc-color-secondary');
+
+  // Modal de licença
+  const licenseModal = document.getElementById('orc-license-modal');
+  const licenseInput = document.getElementById('orc-license-input');
+  const licenseErr = document.getElementById('orc-license-error');
+  const licenseSubmitBtn = document.getElementById('orc-license-submit');
+  const licenseCancelBtn = document.getElementById('orc-license-cancel');
+
+  // Estado em memória (nunca salvo em PGlite / localStorage / banco)
+  let items = [];
+  let nextItemId = 1;
+  let discountType = 'percent'; // 'percent' | 'fixed'
+  let isPro = false;
+  let customLogo = null; // { dataUrl, format, width, height } apenas em memória
+  let licenseApiPromise = null;
+
+  function getLicenseApi() {
+    if (!licenseApiPromise) {
+      licenseApiPromise = import('/caixa-pratica/license-validator.js');
+    }
+    return licenseApiPromise;
+  }
+
+  function generateQuoteNumber() {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    const rand = String(Math.floor(1000 + Math.random() * 9000));
+    return `ORC-${y}${m}${day}-${rand}`;
+  }
+
+  function hexToRgb(hex) {
+    const clean = (hex || '#00C9A7').replace('#', '');
+    const full = clean.length === 3 ? clean.split('').map((c) => c + c).join('') : clean;
+    const num = parseInt(full, 16);
+    if (!Number.isFinite(num)) return [0, 201, 167];
+    return [(num >> 16) & 255, (num >> 8) & 255, num & 255];
+  }
+
+  function formatBrDate(isoDate) {
+    if (!isoDate || !isoDate.includes('-')) return new Date().toLocaleDateString('pt-BR');
+    const [y, m, d] = isoDate.split('-').map(Number);
+    return new Date(y, m - 1, d).toLocaleDateString('pt-BR');
+  }
+
+  function computeValidUntilDate(isoDate, days) {
+    const base = isoDate && isoDate.includes('-')
+      ? (() => {
+          const [y, m, d] = isoDate.split('-').map(Number);
+          return new Date(y, m - 1, d);
+        })()
+      : new Date();
+    const safeDays = Math.max(1, parseInt(days, 10) || 15);
+    base.setDate(base.getDate() + safeDays);
+    return base.toLocaleDateString('pt-BR');
+  }
+
+  function slugify(str, fallback = 'cliente') {
+    const clean = (str || '')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '');
+    return clean || fallback;
+  }
+
+  function applyPlanUI(activeLicense) {
+    isPro = Boolean(activeLicense);
+    if (isPro) {
+      planBadgeEl.textContent = `Versão Pro Ativa (${activeLicense.displayId}) · Marca personalizada liberada`;
+      unlockOpenBtn.hidden = true;
+      lockResetBtn.hidden = false;
+      proPanelEl.dataset.locked = 'false';
+      proStatusPill.textContent = 'ATIVO';
+      logoInput.disabled = false;
+      colorPrimaryInput.disabled = false;
+      colorSecondaryInput.disabled = false;
+      includeBrandCheckbox.disabled = false;
+      brandHelpEl.textContent = 'Versão Pro ativa: você pode desmarcar para gerar PDF sem marca F2APPS.';
+    } else {
+      planBadgeEl.textContent = 'Versão Grátis · Marca F2APPS inclusa';
+      unlockOpenBtn.hidden = false;
+      lockResetBtn.hidden = true;
+      proPanelEl.dataset.locked = 'true';
+      proStatusPill.textContent = 'BLOQUEADO NO GRÁTIS';
+      logoInput.disabled = true;
+      colorPrimaryInput.disabled = true;
+      colorSecondaryInput.disabled = true;
+      colorPrimaryInput.value = '#00C9A7';
+      colorSecondaryInput.value = '#7C3AED';
+      customLogo = null;
+      logoPreview.hidden = true;
+      logoPreview.removeAttribute('src');
+      logoClearBtn.hidden = true;
+      logoInput.value = '';
+      includeBrandCheckbox.checked = true;
+      includeBrandCheckbox.disabled = true;
+      brandHelpEl.textContent = 'Obrigatório na versão grátis (desmarcável na versão Pro).';
+    }
+  }
+
+  function computeTotals() {
+    let subtotal = 0;
+    for (const item of items) {
+      const q = parseFloat(item.qty);
+      const u = parseFloat(item.unit);
+      if (Number.isFinite(q) && q > 0 && Number.isFinite(u) && u > 0) {
+        subtotal += q * u;
+      }
+    }
+
+    const rawDiscount = Math.max(0, parseFloat(discountValInput.value) || 0);
+    let discountAmount = 0;
+    if (discountType === 'percent') {
+      const pct = Math.min(100, rawDiscount);
+      discountAmount = subtotal * (pct / 100);
+    } else {
+      discountAmount = Math.min(subtotal, rawDiscount);
+    }
+
+    const total = Math.max(0, subtotal - discountAmount);
+    subtotalDisplay.textContent = brlFormatter.format(subtotal);
+    discountDisplay.textContent = `- ${brlFormatter.format(discountAmount)}`;
+    totalDisplay.textContent = brlFormatter.format(total);
+
+    return { subtotal, discountAmount, total };
+  }
+
+  function renderItems() {
+    itemsListEl.innerHTML = '';
+    for (const item of items) {
+      const row = document.createElement('div');
+      row.className = 'cp-orcamento-item-row';
+      row.dataset.itemId = String(item.id);
+
+      // Descrição
+      const descField = document.createElement('div');
+      descField.className = 'cp-field';
+      const descLabel = document.createElement('label');
+      descLabel.className = 'cp-label';
+      descLabel.htmlFor = `orc-item-desc-${item.id}`;
+      descLabel.textContent = 'Descrição do serviço/produto';
+      const descInput = document.createElement('input');
+      descInput.id = `orc-item-desc-${item.id}`;
+      descInput.type = 'text';
+      descInput.className = 'cp-input';
+      descInput.placeholder = 'Ex.: Instalação de quadro elétrico';
+      descInput.value = item.desc;
+      descField.append(descLabel, descInput);
+
+      // Quantidade
+      const qtyField = document.createElement('div');
+      qtyField.className = 'cp-field';
+      const qtyLabel = document.createElement('label');
+      qtyLabel.className = 'cp-label';
+      qtyLabel.htmlFor = `orc-item-qty-${item.id}`;
+      qtyLabel.textContent = 'Qtd';
+      const qtyInput = document.createElement('input');
+      qtyInput.id = `orc-item-qty-${item.id}`;
+      qtyInput.type = 'number';
+      qtyInput.min = '0.01';
+      qtyInput.step = 'any';
+      qtyInput.inputMode = 'decimal';
+      qtyInput.className = 'cp-input';
+      qtyInput.value = String(item.qty);
+      qtyField.append(qtyLabel, qtyInput);
+
+      // Unitário
+      const unitField = document.createElement('div');
+      unitField.className = 'cp-field';
+      const unitLabel = document.createElement('label');
+      unitLabel.className = 'cp-label';
+      unitLabel.htmlFor = `orc-item-unit-${item.id}`;
+      unitLabel.textContent = 'Unitário (R$)';
+      const unitInput = document.createElement('input');
+      unitInput.id = `orc-item-unit-${item.id}`;
+      unitInput.type = 'number';
+      unitInput.min = '0.01';
+      unitInput.step = '0.01';
+      unitInput.inputMode = 'decimal';
+      unitInput.placeholder = '0,00';
+      unitInput.className = 'cp-input';
+      unitInput.value = item.unit;
+      unitField.append(unitLabel, unitInput);
+
+      // Subtotal linha
+      const subField = document.createElement('div');
+      subField.className = 'cp-field';
+      const subLabel = document.createElement('span');
+      subLabel.className = 'cp-label';
+      subLabel.textContent = 'Subtotal';
+      const subVal = document.createElement('div');
+      subVal.className = 'cp-orcamento-line-sub';
+      const qNum = parseFloat(item.qty);
+      const uNum = parseFloat(item.unit);
+      subVal.textContent = brlFormatter.format(
+        Number.isFinite(qNum) && qNum > 0 && Number.isFinite(uNum) && uNum > 0 ? qNum * uNum : 0
+      );
+      subField.append(subLabel, subVal);
+
+      // Remover
+      const removeBtn = document.createElement('button');
+      removeBtn.type = 'button';
+      removeBtn.className = 'cp-secondary-btn';
+      removeBtn.style.minHeight = '44px';
+      removeBtn.style.padding = '8px 12px';
+      removeBtn.textContent = '🗑️ Remover';
+      removeBtn.setAttribute('aria-label', 'Remover item');
+
+      descInput.addEventListener('input', () => {
+        item.desc = descInput.value;
+        descInput.classList.remove('cp-input-error');
+        itemsErrEl.hidden = true;
+      });
+
+      const refreshLine = () => {
+        const q = parseFloat(qtyInput.value);
+        const u = parseFloat(unitInput.value);
+        subVal.textContent = brlFormatter.format(
+          Number.isFinite(q) && q > 0 && Number.isFinite(u) && u > 0 ? q * u : 0
+        );
+        computeTotals();
+      };
+
+      qtyInput.addEventListener('input', () => {
+        item.qty = qtyInput.value;
+        qtyInput.classList.remove('cp-input-error');
+        itemsErrEl.hidden = true;
+        refreshLine();
+      });
+
+      unitInput.addEventListener('input', () => {
+        item.unit = unitInput.value;
+        unitInput.classList.remove('cp-input-error');
+        itemsErrEl.hidden = true;
+        refreshLine();
+      });
+
+      removeBtn.addEventListener('click', () => {
+        if (items.length <= 1) {
+          itemsErrEl.textContent = 'O orçamento precisa ter pelo menos 1 item.';
+          itemsErrEl.hidden = false;
+          return;
+        }
+        items = items.filter((entry) => entry.id !== item.id);
+        itemsErrEl.hidden = true;
+        renderItems();
+        computeTotals();
+      });
+
+      row.append(descField, qtyField, unitField, subField, removeBtn);
+      itemsListEl.appendChild(row);
+    }
+  }
+
+  function addEmptyItem() {
+    items.push({ id: nextItemId++, desc: '', qty: '1', unit: '' });
+    renderItems();
+    computeTotals();
+  }
+
+  function resetQuoteForm() {
+    form.reset();
+    profNameInput.classList.remove('cp-input-error');
+    profNameErr.hidden = true;
+    itemsErrEl.hidden = true;
+    offlineWarnEl.hidden = true;
+
+    numberInput.value = generateQuoteNumber();
+    dateInput.value = getLocalDateKey();
+    validityInput.value = '15';
+    discountType = 'percent';
+    document.querySelectorAll('[data-orc-discount-type]').forEach((b) => {
+      const active = b.dataset.orcDiscountType === 'percent';
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-pressed', String(active));
+    });
+    discountValInput.value = '0';
+
+    customLogo = null;
+    logoPreview.hidden = true;
+    logoPreview.removeAttribute('src');
+    logoClearBtn.hidden = true;
+    logoInput.value = '';
+    if (!isPro) {
+      includeBrandCheckbox.checked = true;
+    }
+
+    items = [{ id: nextItemId++, desc: '', qty: '1', unit: '' }];
+    renderItems();
+    computeTotals();
+  }
+
+  // Eventos de UI
+  addItemBtn.addEventListener('click', addEmptyItem);
+  resetBtn.addEventListener('click', () => {
+    resetQuoteForm();
+    showToast('Formulário limpo em memória.');
+  });
+
+  profNameInput.addEventListener('input', () => {
+    profNameInput.classList.remove('cp-input-error');
+    profNameErr.hidden = true;
+  });
+
+  document.querySelectorAll('[data-orc-discount-type]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      discountType = btn.dataset.orcDiscountType === 'fixed' ? 'fixed' : 'percent';
+      document.querySelectorAll('[data-orc-discount-type]').forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      computeTotals();
+    });
+  });
+
+  discountValInput.addEventListener('input', computeTotals);
+
+  // Upload de logo (apenas em memória via FileReader, nunca enviado nem persistido)
+  logoInput.addEventListener('change', () => {
+    if (!isPro) return;
+    const file = logoInput.files?.[0];
+    if (!file) return;
+    if (!file.type.startsWith('image/')) {
+      showToast('Selecione um arquivo de imagem válido (PNG, JPG ou WebP).', 'error');
+      logoInput.value = '';
+      return;
+    }
+    if (file.size > 2 * 1024 * 1024) {
+      showToast('A logo deve ter no máximo 2 MB.', 'error');
+      logoInput.value = '';
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = () => {
+      const dataUrl = String(reader.result || '');
+      const probe = new Image();
+      probe.onload = () => {
+        const isJpeg = file.type === 'image/jpeg';
+        // Se for WebP, converte para PNG em canvas para compatibilidade garantida no jsPDF
+        if (file.type === 'image/webp') {
+          const cv = document.createElement('canvas');
+          cv.width = probe.naturalWidth;
+          cv.height = probe.naturalHeight;
+          const ctx = cv.getContext('2d');
+          ctx.drawImage(probe, 0, 0);
+          customLogo = {
+            dataUrl: cv.toDataURL('image/png'),
+            format: 'PNG',
+            width: probe.naturalWidth,
+            height: probe.naturalHeight,
+          };
+        } else {
+          customLogo = {
+            dataUrl,
+            format: isJpeg ? 'JPEG' : 'PNG',
+            width: probe.naturalWidth,
+            height: probe.naturalHeight,
+          };
+        }
+        logoPreview.src = customLogo.dataUrl;
+        logoPreview.hidden = false;
+        logoClearBtn.hidden = false;
+      };
+      probe.src = dataUrl;
+    };
+    reader.readAsDataURL(file);
+  });
+
+  logoClearBtn.addEventListener('click', () => {
+    customLogo = null;
+    logoPreview.hidden = true;
+    logoPreview.removeAttribute('src');
+    logoClearBtn.hidden = true;
+    logoInput.value = '';
+  });
+
+  // Fluxo do Modal de Licença Pro
+  unlockOpenBtn.addEventListener('click', () => {
+    licenseErr.hidden = true;
+    licenseInput.value = '';
+    licenseModal.hidden = false;
+    licenseInput.focus();
+  });
+
+  licenseCancelBtn.addEventListener('click', () => {
+    licenseModal.hidden = true;
+  });
+
+  licenseSubmitBtn.addEventListener('click', async () => {
+    licenseErr.hidden = true;
+    licenseSubmitBtn.disabled = true;
+    try {
+      const api = await getLicenseApi();
+      const res = await api.activateLicense(licenseInput.value);
+      if (!res.valid) {
+        licenseErr.textContent = res.reason || 'Chave inválida.';
+        licenseErr.hidden = false;
+        return;
+      }
+      applyPlanUI({ ...res.record, displayId: res.displayId });
+      licenseModal.hidden = true;
+      showToast('Versão Pro desbloqueada neste navegador!');
+    } finally {
+      licenseSubmitBtn.disabled = false;
+    }
+  });
+
+  lockResetBtn.addEventListener('click', async () => {
+    const api = await getLicenseApi();
+    await api.deactivateLicense();
+    applyPlanUI(null);
+    showToast('Licença removida deste dispositivo.');
+  });
+
+  function validateQuoteForm() {
+    let valid = true;
+
+    if (!profNameInput.value.trim()) {
+      profNameInput.classList.add('cp-input-error');
+      profNameErr.textContent = 'Informe o nome do profissional ou empresa.';
+      profNameErr.hidden = false;
+      valid = false;
+    } else {
+      profNameInput.classList.remove('cp-input-error');
+      profNameErr.hidden = true;
+    }
+
+    if (items.length === 0) {
+      itemsErrEl.textContent = 'Adicione pelo menos 1 item ao orçamento.';
+      itemsErrEl.hidden = false;
+      valid = false;
+    } else {
+      let itemIssue = '';
+      for (const item of items) {
+        const descEl = document.getElementById(`orc-item-desc-${item.id}`);
+        const qtyEl = document.getElementById(`orc-item-qty-${item.id}`);
+        const unitEl = document.getElementById(`orc-item-unit-${item.id}`);
+        const q = parseFloat(item.qty);
+        const u = parseFloat(item.unit);
+
+        if (!item.desc.trim()) {
+          descEl?.classList.add('cp-input-error');
+          itemIssue = 'Preencha a descrição de todos os itens.';
+          valid = false;
+        }
+        if (!Number.isFinite(q) || q <= 0) {
+          qtyEl?.classList.add('cp-input-error');
+          itemIssue = itemIssue || 'Quantidade e valor unitário devem ser maiores que zero.';
+          valid = false;
+        }
+        if (!Number.isFinite(u) || u <= 0) {
+          unitEl?.classList.add('cp-input-error');
+          itemIssue = itemIssue || 'Quantidade e valor unitário devem ser maiores que zero.';
+          valid = false;
+        }
+      }
+      if (itemIssue) {
+        itemsErrEl.textContent = itemIssue;
+        itemsErrEl.hidden = false;
+      } else {
+        itemsErrEl.hidden = true;
+      }
+    }
+
+    return valid;
+  }
+
+  function createLocalQrDataUrl(targetUrl) {
+    if (typeof window.qrcode !== 'function') return null;
+    try {
+      const qr = window.qrcode(0, 'M');
+      qr.addData(targetUrl);
+      qr.make();
+      return qr.createDataURL(3, 1);
+    } catch {
+      return null;
+    }
+  }
+
+  function drawHeaderBand(doc, primaryRgb, secondaryRgb) {
+    const steps = 42;
+    const bandW = 210;
+    const bandH = 26;
+    const sliceW = bandW / steps;
+
+    for (let i = 0; i < steps; i += 1) {
+      const t = i / (steps - 1);
+      const r = Math.round(primaryRgb[0] + (secondaryRgb[0] - primaryRgb[0]) * t);
+      const g = Math.round(primaryRgb[1] + (secondaryRgb[1] - primaryRgb[1]) * t);
+      const b = Math.round(primaryRgb[2] + (secondaryRgb[2] - primaryRgb[2]) * t);
+      doc.setFillColor(r, g, b);
+      doc.rect(i * sliceW, 0, sliceW + 0.35, bandH, 'F');
+    }
+
+    if (isPro && customLogo) {
+      const maxLogoW = 34;
+      const maxLogoH = 16;
+      const ratio = Math.min(maxLogoW / customLogo.width, maxLogoH / customLogo.height);
+      const drawW = customLogo.width * ratio;
+      const drawH = customLogo.height * ratio;
+      doc.setFillColor(255, 255, 255);
+      doc.roundedRect(20, 4, drawW + 4, 18, 2, 2, 'F');
+      doc.addImage(
+        customLogo.dataUrl,
+        customLogo.format,
+        22,
+        4 + (18 - drawH) / 2,
+        drawW,
+        drawH
+      );
+
+      doc.setTextColor(255, 255, 255);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(14);
+      doc.text(profNameInput.value.trim(), 20 + drawW + 10, 14);
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(9);
+      doc.text('Proposta Comercial / Orçamento', 20 + drawW + 10, 19.5);
+    } else if (isPro) {
+      doc.setTextColor(255, 255, 255);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(17);
+      doc.text(profNameInput.value.trim(), 20, 14);
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(9.5);
+      doc.text('Orçamento Comercial', 20, 20);
+    } else {
+      doc.setTextColor(255, 255, 255);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(18);
+      doc.text('F2APPS', 20, 14);
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(9.5);
+      doc.text('Orçamento gerado com CaixaPrática', 20, 20.5);
+    }
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!validateQuoteForm()) {
+      showToast('Verifique os campos obrigatórios destacados.', 'error');
+      return;
+    }
+
+    offlineWarnEl.hidden = true;
+    generateBtn.disabled = true;
+    const originalBtnLabel = generateBtn.textContent;
+    generateBtn.textContent = '⏳ Gerando PDF...';
+
+    const includeF2Footer = isPro ? includeBrandCheckbox.checked : true;
+
+    try {
+      await loadExternalScript(
+        'https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js'
+      );
+      if (includeF2Footer) {
+        await loadExternalScript(
+          'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js'
+        ).catch(() => null); // QR é opcional caso falhe
+      }
+
+      if (!window.jspdf || typeof window.jspdf.jsPDF !== 'function') {
+        throw new Error('jsPDF indisponível.');
+      }
+
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' });
+
+      const primaryRgb = isPro ? hexToRgb(colorPrimaryInput.value) : [0, 201, 167];
+      const secondaryRgb = isPro ? hexToRgb(colorSecondaryInput.value) : [124, 58, 237];
+      const darkRgb = [23, 26, 59];
+      const mutedRgb = [90, 98, 118];
+
+      drawHeaderBand(doc, primaryRgb, secondaryRgb);
+
+      // Bloco ORÇAMENTO Nº XXXX
+      const quoteNumber = (numberInput.value || generateQuoteNumber()).trim();
+      const emissionBr = formatBrDate(dateInput.value);
+      const validDays = Math.max(1, parseInt(validityInput.value, 10) || 15);
+      const validUntilBr = computeValidUntilDate(dateInput.value, validDays);
+
+      let y = 34;
+      doc.setFillColor(244, 246, 250);
+      doc.setDrawColor(220, 224, 232);
+      doc.roundedRect(20, y, 170, 17, 2.5, 2.5, 'FD');
+
+      doc.setTextColor(...darkRgb);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(13);
+      doc.text(`ORÇAMENTO Nº ${quoteNumber}`, 25, y + 7.5);
+
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(9.5);
+      doc.setTextColor(...mutedRgb);
+      doc.text(`Emissão: ${emissionBr}   |   Validade: ${validDays} dias (até ${validUntilBr})`, 25, y + 13.5);
+
+      y += 24;
+
+      // Coluna esquerda: Profissional | Coluna direita: Cliente
+      const profLines = [profNameInput.value.trim()];
+      if (profPhoneInput.value.trim()) profLines.push(`Tel/WhatsApp: ${profPhoneInput.value.trim()}`);
+      if (profEmailInput.value.trim()) profLines.push(`E-mail: ${profEmailInput.value.trim()}`);
+      if (profCityInput.value.trim()) profLines.push(`Cidade: ${profCityInput.value.trim()}`);
+
+      const clientLines = [clientNameInput.value.trim() || 'Cliente não informado'];
+      if (clientContactInput.value.trim()) clientLines.push(`Contato: ${clientContactInput.value.trim()}`);
+
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(8.5);
+      doc.setTextColor(...primaryRgb);
+      doc.text('DE (PROFISSIONAL)', 20, y);
+      doc.text('PARA (CLIENTE)', 110, y);
+
+      y += 4.5;
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(9.5);
+      doc.setTextColor(...darkRgb);
+
+      let profY = y;
+      for (const line of profLines) {
+        const wrapped = doc.splitTextToSize(line, 80);
+        doc.text(wrapped, 20, profY);
+        profY += wrapped.length * 4.5;
+      }
+
+      let clientY = y;
+      for (const line of clientLines) {
+        const wrapped = doc.splitTextToSize(line, 80);
+        doc.text(wrapped, 110, clientY);
+        clientY += wrapped.length * 4.5;
+      }
+
+      y = Math.max(profY, clientY) + 7;
+
+      // Cabeçalho da Tabela de Itens
+      function drawTableHeader(posY) {
+        doc.setFillColor(...darkRgb);
+        doc.rect(20, posY, 170, 8.5, 'F');
+        doc.setTextColor(255, 255, 255);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(8.8);
+        doc.text('#', 23, posY + 5.7);
+        doc.text('Descrição', 32, posY + 5.7);
+        doc.text('Qtd', 124, posY + 5.7, { align: 'right' });
+        doc.text('Unit.', 154, posY + 5.7, { align: 'right' });
+        doc.text('Subtotal', 187, posY + 5.7, { align: 'right' });
+        return posY + 8.5;
+      }
+
+      y = drawTableHeader(y);
+
+      // Linhas da tabela
+      items.forEach((item, index) => {
+        const descLines = doc.splitTextToSize(item.desc.trim(), 78);
+        const rowH = Math.max(8, descLines.length * 4.5 + 3.5);
+
+        if (y + rowH > 258) {
+          doc.addPage();
+          y = 20;
+          y = drawTableHeader(y);
+        }
+
+        if (index % 2 === 1) {
+          doc.setFillColor(248, 250, 252);
+          doc.rect(20, y, 170, rowH, 'F');
+        }
+        doc.setDrawColor(230, 234, 240);
+        doc.line(20, y + rowH, 190, y + rowH);
+
+        const q = parseFloat(item.qty);
+        const u = parseFloat(item.unit);
+        const lineSub = q * u;
+
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(9);
+        doc.setTextColor(...darkRgb);
+        doc.text(String(index + 1), 23, y + 5.2);
+        doc.text(descLines, 32, y + 5.2);
+        doc.text(numFormatter.format(q), 124, y + 5.2, { align: 'right' });
+        doc.text(brlFormatter.format(u), 154, y + 5.2, { align: 'right' });
+        doc.setFont('helvetica', 'bold');
+        doc.text(brlFormatter.format(lineSub), 187, y + 5.2, { align: 'right' });
+
+        y += rowH;
+      });
+
+      y += 8;
+
+      // Verifica espaço para Bloco de Totais e Observações
+      const { subtotal, discountAmount, total } = computeTotals();
+      const notesText = notesInput.value.trim();
+      const wrappedNotes = notesText ? doc.splitTextToSize(notesText, 162) : [];
+      const neededHeight = 36 + (wrappedNotes.length > 0 ? wrappedNotes.length * 4.5 + 16 : 16);
+
+      if (y + neededHeight > 266) {
+        doc.addPage();
+        y = 24;
+      }
+
+      // Bloco de Totais alinhado à direita
+      doc.setFillColor(244, 246, 250);
+      doc.setDrawColor(220, 224, 232);
+      const totalsH = discountAmount > 0 ? 27 : 20;
+      doc.roundedRect(114, y, 76, totalsH, 2, 2, 'FD');
+
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(9.5);
+      doc.setTextColor(...mutedRgb);
+      doc.text('Subtotal:', 118, y + 6.5);
+      doc.setTextColor(...darkRgb);
+      doc.text(brlFormatter.format(subtotal), 186, y + 6.5, { align: 'right' });
+
+      let totalRowY = y + 14.5;
+      if (discountAmount > 0) {
+        const rawDiscVal = parseFloat(discountValInput.value) || 0;
+        const discLabel =
+          discountType === 'percent' ? `Desconto (${numFormatter.format(rawDiscVal)}%):` : 'Desconto:';
+        doc.setTextColor(...mutedRgb);
+        doc.text(discLabel, 118, y + 12.5);
+        doc.setTextColor(185, 28, 28);
+        doc.text(`- ${brlFormatter.format(discountAmount)}`, 186, y + 12.5, { align: 'right' });
+        totalRowY = y + 21.5;
+      }
+
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(11.5);
+      doc.setTextColor(...darkRgb);
+      doc.text('TOTAL:', 118, totalRowY);
+      doc.setTextColor(...primaryRgb);
+      doc.text(brlFormatter.format(total), 186, totalRowY, { align: 'right' });
+
+      y += totalsH + 9;
+
+      // Condições de pagamento e observações
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(9.5);
+      doc.setTextColor(...darkRgb);
+      doc.text(`Forma de pagamento: ${paymentSelect.value}`, 20, y);
+
+      if (wrappedNotes.length > 0) {
+        y += 6.5;
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(9);
+        doc.setTextColor(...mutedRgb);
+        doc.text('Observações / condições:', 20, y);
+        y += 4.5;
+        doc.setFont('helvetica', 'normal');
+        doc.setTextColor(...darkRgb);
+        doc.text(wrappedNotes, 20, y);
+      }
+
+      // Rodapé e numeração de páginas
+      const totalPages = doc.getNumberOfPages();
+      const qrDataUrl = includeF2Footer ? createLocalQrDataUrl('https://f2apps.com') : null;
+
+      for (let pageIdx = 1; pageIdx <= totalPages; pageIdx += 1) {
+        doc.setPage(pageIdx);
+        doc.setDrawColor(220, 224, 232);
+        doc.line(20, 275, 190, 275);
+
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(8.2);
+        doc.setTextColor(...mutedRgb);
+
+        if (includeF2Footer) {
+          doc.text('Gerado por F2APPS — f2apps.com | CaixaPrática', 20, 281.5);
+          doc.text(`Orçamento válido até ${validUntilBr}`, 20, 286);
+          if (qrDataUrl) {
+            doc.addImage(qrDataUrl, 'GIF', 176, 276.5, 13, 13);
+          }
+          if (totalPages > 1) {
+            doc.text(`Página ${pageIdx} de ${totalPages}`, qrDataUrl ? 172 : 190, 281.5, {
+              align: 'right',
+            });
+          }
+        } else {
+          const footerPro = [profNameInput.value.trim(), profPhoneInput.value.trim()]
+            .filter(Boolean)
+            .join(' · ');
+          doc.text(footerPro, 20, 281.5);
+          doc.text(`Orçamento válido até ${validUntilBr}`, 20, 286);
+          if (totalPages > 1) {
+            doc.text(`Página ${pageIdx} de ${totalPages}`, 190, 281.5, { align: 'right' });
+          }
+        }
+      }
+
+      const fileNumSlug = slugify(quoteNumber, 'orcamento');
+      const clientSlug = slugify(clientNameInput.value, 'cliente');
+      doc.save(`orcamento-${fileNumSlug}-${clientSlug}.pdf`);
+      showToast('PDF gerado! Nenhum dado foi enviado.');
+    } catch (err) {
+      console.error('Erro ao gerar PDF:', err);
+      offlineWarnEl.hidden = false;
+      showToast('Conecte-se à internet uma vez para baixar o gerador de PDF.', 'error');
+    } finally {
+      generateBtn.disabled = false;
+      generateBtn.textContent = originalBtnLabel;
+    }
+  });
+
+  // Inicialização do estado em memória + verificação apenas do status de licença
+  resetQuoteForm();
+  getLicenseApi()
+    .then((api) => api.getActiveLicense())
+    .then((active) => applyPlanUI(active))
+    .catch(() => applyPlanUI(null));
+
+  // Pré-carrega o gerador de PDF em segundo plano quando online para o SW cachear para uso offline
+  if (navigator.onLine) {
+    const idleFn = window.requestIdleCallback || ((cb) => setTimeout(cb, 800));
+    idleFn(() => {
+      loadExternalScript('https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js').catch(
+        () => {}
+      );
+      loadExternalScript(
+        'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js'
+      ).catch(() => {});
+    });
+  }
+}
+
+/* ------------------------------------------------------------
+   MICRO-APP 9: CALCULADORA DE IMC (APENAS EM MEMÓRIA)
+   ------------------------------------------------------------ */
+function setupCalculadoraImc() {
+  const form = document.getElementById('imc-form');
+  if (!form) return;
+
+  const weightInput = document.getElementById('imc-weight');
+  const heightInput = document.getElementById('imc-height');
+  const heightLabel = document.getElementById('imc-height-label');
+  const weightErr = document.getElementById('imc-weight-err');
+  const heightErr = document.getElementById('imc-height-err');
+  const ageInput = document.getElementById('imc-age');
+  const sexSelect = document.getElementById('imc-sex');
+  const resultCard = document.getElementById('imc-result-card');
+  const imcValueEl = document.getElementById('imc-value');
+  const categoryBadge = document.getElementById('imc-category-badge');
+  const healthyRangeEl = document.getElementById('imc-healthy-range');
+  const formulaDisplayEl = document.getElementById('imc-formula-display');
+  const contextNoteEl = document.getElementById('imc-context-note');
+  const markerPin = document.getElementById('imc-marker-pin');
+  const copyBtn = document.getElementById('imc-copy-btn');
+
+  let heightUnit = 'cm'; // 'cm' | 'm'
+  let lastImcSummary = '';
+
+  const oneDecFormatter = new Intl.NumberFormat('pt-BR', {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1,
+  });
+
+  function classifyImc(imc) {
+    if (imc < 18.5) {
+      return {
+        level: 'under',
+        label: 'Abaixo do peso',
+        badgeBg: 'rgba(56, 189, 248, 0.2)',
+        badgeColor: '#7dd3fc',
+      };
+    }
+    if (imc < 25) {
+      return {
+        level: 'normal',
+        label: 'Peso normal',
+        badgeBg: 'rgba(16, 185, 129, 0.2)',
+        badgeColor: '#6ee7b7',
+      };
+    }
+    if (imc < 30) {
+      return {
+        level: 'over',
+        label: 'Sobrepeso',
+        badgeBg: 'rgba(234, 179, 8, 0.2)',
+        badgeColor: '#fde047',
+      };
+    }
+    if (imc < 35) {
+      return {
+        level: 'ob1',
+        label: 'Obesidade Grau I',
+        badgeBg: 'rgba(249, 115, 22, 0.22)',
+        badgeColor: '#fdba74',
+      };
+    }
+    if (imc < 40) {
+      return {
+        level: 'ob2',
+        label: 'Obesidade Grau II',
+        badgeBg: 'rgba(239, 68, 68, 0.22)',
+        badgeColor: '#fca5a5',
+      };
+    }
+    return {
+      level: 'ob3',
+      label: 'Obesidade Grau III',
+      badgeBg: 'rgba(220, 38, 38, 0.28)',
+      badgeColor: '#fecaca',
+    };
+  }
+
+  function computeScalePercent(imc) {
+    if (imc <= 12) return 0;
+    if (imc < 18.5) return ((imc - 12) / 6.5) * 19.7;
+    if (imc < 25) return 19.7 + ((imc - 18.5) / 6.5) * 19.7;
+    if (imc < 30) return 39.4 + ((imc - 25) / 5) * 15.15;
+    if (imc < 35) return 54.55 + ((imc - 30) / 5) * 15.15;
+    if (imc < 40) return 69.7 + ((imc - 35) / 5) * 15.15;
+    return 84.85 + Math.min(1, (imc - 40) / 5) * 15.15;
+  }
+
+  document.querySelectorAll('[data-imc-unit]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const nextUnit = btn.dataset.imcUnit === 'm' ? 'm' : 'cm';
+      if (nextUnit === heightUnit) return;
+
+      const currentVal = parseFloat(heightInput.value);
+      if (Number.isFinite(currentVal) && currentVal > 0) {
+        if (nextUnit === 'm' && currentVal > 3) {
+          heightInput.value = (currentVal / 100).toFixed(2);
+        } else if (nextUnit === 'cm' && currentVal <= 3) {
+          heightInput.value = String(Math.round(currentVal * 100));
+        }
+      }
+
+      heightUnit = nextUnit;
+      heightLabel.textContent = heightUnit === 'cm' ? 'Altura (cm)' : 'Altura (m)';
+      heightInput.placeholder = heightUnit === 'cm' ? 'Ex.: 175' : 'Ex.: 1.75';
+
+      document.querySelectorAll('[data-imc-unit]').forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      heightErr.hidden = true;
+      heightInput.classList.remove('cp-input-error');
+    });
+  });
+
+  weightInput.addEventListener('input', () => {
+    weightInput.classList.remove('cp-input-error');
+    weightErr.hidden = true;
+  });
+
+  heightInput.addEventListener('input', () => {
+    heightInput.classList.remove('cp-input-error');
+    heightErr.hidden = true;
+  });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const weight = parseFloat(weightInput.value);
+    const rawHeight = parseFloat(heightInput.value);
+
+    let hasError = false;
+    if (!Number.isFinite(weight) || weight <= 0 || weight > 500) {
+      weightInput.classList.add('cp-input-error');
+      weightErr.textContent = 'Informe um peso válido em kg (ex.: 72).';
+      weightErr.hidden = false;
+      hasError = true;
+    }
+
+    const heightM = heightUnit === 'cm' ? rawHeight / 100 : rawHeight;
+    if (!Number.isFinite(heightM) || heightM < 0.4 || heightM > 2.6) {
+      heightInput.classList.add('cp-input-error');
+      heightErr.textContent =
+        heightUnit === 'cm'
+          ? 'Informe uma altura válida em centímetros (ex.: 175).'
+          : 'Informe uma altura válida em metros (ex.: 1.75).';
+      heightErr.hidden = false;
+      hasError = true;
+    }
+
+    if (hasError) return;
+
+    const imc = weight / (heightM * heightM);
+    const info = classifyImc(imc);
+    const minKg = 18.5 * heightM * heightM;
+    const maxKg = 24.9 * heightM * heightM;
+
+    resultCard.dataset.level = info.level;
+    imcValueEl.textContent = oneDecFormatter.format(imc);
+    categoryBadge.textContent = info.label;
+    categoryBadge.style.background = info.badgeBg;
+    categoryBadge.style.color = info.badgeColor;
+
+    healthyRangeEl.textContent = `${oneDecFormatter.format(minKg)} kg – ${oneDecFormatter.format(maxKg)} kg`;
+    formulaDisplayEl.textContent = `${oneDecFormatter.format(weight)} ÷ ${numFormatter.format(heightM)}²`;
+    markerPin.style.left = `${computeScalePercent(imc).toFixed(2)}%`;
+
+    const age = parseInt(ageInput.value, 10);
+    const sex = sexSelect.value;
+    const notes = [];
+    if (Number.isInteger(age) && age > 0) {
+      if (age < 18) {
+        notes.push('Para menores de 18 anos, a avaliação ideal usa curvas de percentil pediátricas por idade e sexo.');
+      } else if (age >= 60) {
+        notes.push('Para pessoas com 60 anos ou mais, alguns protocolos clínicos adotam faixa eutrófica entre 22 e 27 kg/m².');
+      }
+    }
+    if (sex) {
+      notes.push(`Contexto informado: ${sex}. O cálculo considera massa total sem diferenciar músculo e gordura.`);
+    }
+
+    if (notes.length > 0) {
+      contextNoteEl.textContent = notes.join(' ');
+      contextNoteEl.hidden = false;
+    } else {
+      contextNoteEl.hidden = true;
+    }
+
+    lastImcSummary = `IMC: ${oneDecFormatter.format(imc)} (${info.label}) | Peso: ${oneDecFormatter.format(weight)} kg | Altura: ${numFormatter.format(heightM)} m | Faixa saudável: ${oneDecFormatter.format(minKg)} kg a ${oneDecFormatter.format(maxKg)} kg`;
+
+    resultCard.hidden = false;
+  });
+
+  copyBtn.addEventListener('click', async () => {
+    if (!lastImcSummary) return;
+    try {
+      await navigator.clipboard.writeText(lastImcSummary);
+      showToast('Resultado do IMC copiado!');
+    } catch {
+      showToast('Não foi possível acessar a área de transferência.', 'error');
+    }
+  });
+}
+
+/* ------------------------------------------------------------
    BOOTSTRAP POR PÁGINA
    ------------------------------------------------------------ */
 initConnectivityBadge();
@@ -1006,11 +2472,28 @@ if (page === 'lasttime') setupLastTime();
 if (page === 'porcentagem') setupPorcentagem();
 if (page === 'juros') setupJuros();
 if (page === 'idade') setupIdade();
+if (page === 'gerador-times') setupGeradorTimes();
+if (page === 'gerador-orcamento') setupGeradorOrcamento();
+if (page === 'calculadora-imc') setupCalculadoraImc();
 
-const scheduleIdle = window.requestIdleCallback
-  ? (cb) => window.requestIdleCallback(cb, { timeout: 1500 })
-  : (cb) => setTimeout(cb, 150);
+// Os 3 novos apps são 100% em memória e NÃO inicializam nem gravam no PGlite.
+const PGLITE_PAGES = new Set([
+  'hub',
+  'rateio',
+  'mood',
+  'lasttime',
+  'porcentagem',
+  'juros',
+  'idade',
+]);
 
-scheduleIdle(() => {
-  initDatabase();
-});
+if (PGLITE_PAGES.has(page)) {
+  const scheduleIdle = window.requestIdleCallback
+    ? (cb) => window.requestIdleCallback(cb, { timeout: 1500 })
+    : (cb) => setTimeout(cb, 150);
+
+  scheduleIdle(() => {
+    initDatabase();
+  });
+}
+

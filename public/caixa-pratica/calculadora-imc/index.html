@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculadora de IMC Online (Tabela OMS) Grátis | CaixaPrática</title>
+    <meta
+      name="description"
+      content="Calcule seu IMC com precisão, veja sua classificação pela OMS, descubra a faixa de peso saudável e visualize na escala. 100% privado e offline."
+    />
+    <link rel="canonical" href="https://f2apps.com/caixa-pratica/calculadora-imc" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CaixaPrática — F2APPS" />
+    <meta property="og:title" content="Calculadora de IMC Online (Tabela OMS) Grátis | CaixaPrática" />
+    <meta
+      property="og:description"
+      content="Descubra seu Índice de Massa Corporal, faixa saudável em kg e tabela da OMS em segundos, sem cadastro e sem salvar seus dados."
+    />
+    <meta property="og:url" content="https://f2apps.com/caixa-pratica/calculadora-imc" />
+    <meta property="og:image" content="https://f2apps.com/og/caixa-pratica-calculadora-imc.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Calculadora de IMC Online (Tabela OMS) Grátis | CaixaPrática" />
+    <meta
+      name="twitter:description"
+      content="Calculadora de IMC gratuita com barra visual da OMS e faixa de peso ideal. Privacidade total e funcionamento offline."
+    />
+    <meta name="theme-color" content="#00C9A7" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="CaixaPrática" />
+    <link rel="manifest" href="/caixa-pratica/manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="/caixa-pratica/icon.svg" />
+    <link rel="stylesheet" href="/caixa-pratica/styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Calculadora de IMC Online — CaixaPrática",
+            "url": "https://f2apps.com/caixa-pratica/calculadora-imc",
+            "applicationCategory": "HealthApplication",
+            "operatingSystem": "All",
+            "browserRequirements": "Funciona offline no navegador sem gravar dados pessoais.",
+            "inLanguage": "pt-BR",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "BRL"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Como é calculado o IMC?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "O Índice de Massa Corporal é obtido dividindo o peso em quilogramas pela altura em metros elevada ao quadrado: IMC = peso / (altura × altura)."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Qual é a faixa de IMC considerada normal pela OMS?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Para adultos, a Organização Mundial da Saúde classifica o IMC entre 18,5 e 24,9 kg/m² como peso normal."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Meus dados de peso e altura ficam armazenados?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Não. A Calculadora de IMC do CaixaPrática processa tudo apenas na memória temporária da página aberta e apaga ao fechar ou atualizar."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "F2APPS", "item": "https://f2apps.com/" },
+              { "@type": "ListItem", "position": 2, "name": "CaixaPrática", "item": "https://f2apps.com/caixa-pratica" },
+              { "@type": "ListItem", "position": 3, "name": "Calculadora de IMC", "item": "https://f2apps.com/caixa-pratica/calculadora-imc" }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+
+  <body data-cp-page="calculadora-imc">
+    <header class="cp-topbar">
+      <div class="cp-topbar-inner">
+        <div class="cp-topbar-left">
+          <a href="/caixa-pratica/" class="cp-back-btn" aria-label="Voltar para o hub CaixaPrática">← Voltar</a>
+          <a href="/caixa-pratica/" class="cp-brand-tag">CaixaPrática</a>
+        </div>
+        <div class="cp-topbar-right">
+          <span id="network-status" class="cp-status-indicator" data-online="true" aria-live="polite">Online</span>
+          <button id="btn-install-pwa" type="button" class="cp-install-btn" hidden>Instalar app</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="cp-container">
+      <nav aria-label="Breadcrumb" class="cp-breadcrumb">
+        <a href="/">F2APPS</a>
+        <span aria-hidden="true">›</span>
+        <a href="/caixa-pratica/">CaixaPrática</a>
+        <span aria-hidden="true">›</span>
+        <span aria-current="page">Calculadora de IMC</span>
+      </nav>
+
+      <section class="cp-view cp-panel">
+        <div class="cp-privacy-banner" role="note">
+          <span>🔒 Este app não salva nada. Seus dados existem só enquanto esta tela estiver aberta.</span>
+          <span class="cp-privacy-seal">🔒 100% local — nenhum dado sai do seu dispositivo</span>
+        </div>
+
+        <div class="cp-panel-header">
+          <span class="cp-app-icon" aria-hidden="true">⚖️</span>
+          <div>
+            <h1>Calculadora de IMC</h1>
+            <p>Índice de Massa Corporal segundo classificação da OMS</p>
+          </div>
+        </div>
+
+        <form id="imc-form" novalidate>
+          <div class="cp-form-grid cols-2">
+            <div class="cp-field">
+              <label for="imc-weight" class="cp-label">Peso (kg)</label>
+              <input
+                id="imc-weight"
+                type="number"
+                min="1"
+                max="400"
+                step="0.1"
+                inputmode="decimal"
+                placeholder="Ex.: 72.5"
+                value="72"
+                class="cp-input"
+                required
+              />
+              <p id="imc-weight-err" class="cp-field-error" hidden></p>
+            </div>
+
+            <div class="cp-field">
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+                <label id="imc-height-label" for="imc-height" class="cp-label">Altura (cm)</label>
+                <div class="cp-btn-row" role="group" aria-label="Unidade de altura">
+                  <button type="button" class="cp-chip-btn active" data-imc-unit="cm" aria-pressed="true" style="min-height: 28px; padding: 2px 10px; font-size: 0.78rem;">cm</button>
+                  <button type="button" class="cp-chip-btn" data-imc-unit="m" aria-pressed="false" style="min-height: 28px; padding: 2px 10px; font-size: 0.78rem;">m</button>
+                </div>
+              </div>
+              <input
+                id="imc-height"
+                type="number"
+                min="0.4"
+                max="260"
+                step="any"
+                inputmode="decimal"
+                placeholder="Ex.: 175"
+                value="175"
+                class="cp-input"
+                required
+              />
+              <p id="imc-height-err" class="cp-field-error" hidden></p>
+            </div>
+
+            <div class="cp-field">
+              <label for="imc-age" class="cp-label">Idade (opcional, anos)</label>
+              <input id="imc-age" type="number" min="2" max="120" step="1" inputmode="numeric" placeholder="Ex.: 32" class="cp-input" />
+            </div>
+
+            <div class="cp-field">
+              <label for="imc-sex" class="cp-label">Sexo (opcional, contexto)</label>
+              <select id="imc-sex" class="cp-select">
+                <option value="">Não informar</option>
+                <option value="feminino">Feminino</option>
+                <option value="masculino">Masculino</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="margin-top: 20px;">
+            <button id="imc-calc-btn" type="submit" class="cp-gradient-btn" style="width: 100%;">
+              ⚖️ Calcular IMC
+            </button>
+          </div>
+        </form>
+
+        <!-- Resultado dinâmico -->
+        <div id="imc-result-card" class="cp-imc-result-card" data-level="normal" aria-live="polite" hidden>
+          <span class="cp-result-main-label">Seu Índice de Massa Corporal</span>
+          <p class="cp-result-main-value" id="imc-value">23,5</p>
+          <span id="imc-category-badge" class="cp-imc-badge">Peso normal</span>
+
+          <div class="cp-metrics-grid" style="margin-top: 16px;">
+            <div class="cp-metric-card">
+              <span>Faixa de peso saudável (OMS)</span>
+              <strong id="imc-healthy-range">56,7 kg – 76,3 kg</strong>
+            </div>
+            <div class="cp-metric-card">
+              <span>Fórmula aplicada</span>
+              <strong id="imc-formula-display">72 ÷ 1,75²</strong>
+            </div>
+          </div>
+
+          <p id="imc-context-note" style="margin: 12px 0 0; font-size: 0.84rem; color: var(--cp-muted);" hidden></p>
+
+          <!-- Barra visual horizontal -->
+          <div class="cp-imc-scale-wrap" aria-label="Posição do IMC na escala da OMS">
+            <div class="cp-imc-scale-bar">
+              <div class="cp-imc-seg-under" title="Abaixo do peso (&lt; 18,5)"></div>
+              <div class="cp-imc-seg-normal" title="Peso normal (18,5 – 24,9)"></div>
+              <div class="cp-imc-seg-over" title="Sobrepeso (25,0 – 29,9)"></div>
+              <div class="cp-imc-seg-ob1" title="Obesidade Grau I (30,0 – 34,9)"></div>
+              <div class="cp-imc-seg-ob2" title="Obesidade Grau II (35,0 – 39,9)"></div>
+              <div class="cp-imc-seg-ob3" title="Obesidade Grau III (&ge; 40,0)"></div>
+            </div>
+            <div class="cp-imc-marker">
+              <div id="imc-marker-pin" class="cp-imc-marker-pin" style="left: 35%;"></div>
+            </div>
+            <div class="cp-imc-scale-labels">
+              <span>12</span>
+              <span>18,5</span>
+              <span>25</span>
+              <span>30</span>
+              <span>35</span>
+              <span>40+</span>
+            </div>
+          </div>
+
+          <div style="margin-top: 18px;">
+            <button id="imc-copy-btn" type="button" class="cp-secondary-btn">📋 Copiar resultado</button>
+          </div>
+
+          <p class="cp-imc-disclaimer">
+            ⚠️ O IMC é um indicador geral e não substitui avaliação médica. Consulte um profissional de saúde.
+          </p>
+        </div>
+
+        <!-- Accordion Tabela OMS -->
+        <div style="margin-top: 22px;">
+          <details class="cp-faq-item">
+            <summary>📊 Ver tabela completa de classificação OMS (Adultos)</summary>
+            <div class="cp-table-scroll" style="margin-top: 12px;">
+              <table class="cp-table" style="min-width: 340px;">
+                <thead>
+                  <tr>
+                    <th>Faixa de IMC (kg/m²)</th>
+                    <th>Classificação OMS</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Menor que 18,5</td>
+                    <td>Abaixo do peso</td>
+                  </tr>
+                  <tr>
+                    <td>18,5 a 24,9</td>
+                    <td>Peso normal</td>
+                  </tr>
+                  <tr>
+                    <td>25,0 a 29,9</td>
+                    <td>Sobrepeso</td>
+                  </tr>
+                  <tr>
+                    <td>30,0 a 34,9</td>
+                    <td>Obesidade Grau I</td>
+                  </tr>
+                  <tr>
+                    <td>35,0 a 39,9</td>
+                    <td>Obesidade Grau II</td>
+                  </tr>
+                  <tr>
+                    <td>40,0 ou mais</td>
+                    <td>Obesidade Grau III</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <article class="cp-seo-section">
+        <h2>O que o IMC mostra e como interpretar</h2>
+        <p>
+          O <strong>Índice de Massa Corporal (IMC)</strong> relaciona peso e altura por meio da fórmula
+          <span class="cp-formula">IMC = peso (kg) ÷ altura² (m)</span>. É um método de triagem
+          populacional adotado pela Organização Mundial da Saúde (OMS) para adultos entre 18 e 59 anos.
+        </p>
+        <h3>Limitações importantes</h3>
+        <p>
+          O cálculo não diferencia massa muscular de gordura corporal e não avalia distribuição de
+          gordura abdominal. Atletas com alta massa magra, gestantes, crianças, adolescentes e idosos
+          podem precisar de parâmetros específicos avaliados por médicos ou nutricionistas.
+        </p>
+
+        <div class="cp-related-box">
+          <h2>Outras ferramentas do CaixaPrática</h2>
+          <div class="cp-related-grid">
+            <a href="/caixa-pratica/idade/" class="cp-related-link">
+              <strong>🎂 Calculadora de idade</strong>
+              <span>Descubra sua idade exata em anos, meses e dias.</span>
+            </a>
+            <a href="/caixa-pratica/ultima-vez/" class="cp-related-link">
+              <strong>⏱️ Última vez</strong>
+              <span>Acompanhe hábitos de saúde e rotina offline.</span>
+            </a>
+            <a href="/caixa-pratica/" class="cp-related-link">
+              <strong>🧰 Ver todas as ferramentas</strong>
+              <span>Voltar ao hub completo do CaixaPrática.</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <footer class="cp-footer">
+        <span>CaixaPrática · F2APPS</span>
+        <div class="cp-btn-row">
+          <a href="/caixa-pratica/">Hub CaixaPrática</a>
+          <a href="/">Site F2APPS</a>
+        </div>
+      </footer>
+    </main>
+
+    <div id="toast-stack" class="cp-toast-stack" aria-live="polite"></div>
+
+    <div id="ios-install-modal" class="cp-modal-backdrop" hidden>
+      <div class="cp-modal" role="dialog" aria-modal="true" aria-labelledby="ios-modal-title">
+        <h3 id="ios-modal-title" style="margin: 0 0 8px; font-size: 1.1rem;">Instalar no iPhone / iPad</h3>
+        <p style="margin: 0 0 14px; font-size: 0.9rem; color: var(--cp-muted);">
+          1. Toque no botão <strong>Compartilhar</strong> na barra do Safari.<br />
+          2. Role até <strong>Adicionar à Tela de Início</strong> e confirme.
+        </p>
+        <button id="ios-modal-close" type="button" class="cp-primary-btn" style="width: 100%;">Entendi</button>
+      </div>
+    </div>
+
+    <script type="module" src="/caixa-pratica/app.js"></script>
+  </body>
+</html>

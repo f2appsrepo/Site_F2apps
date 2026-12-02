@@ -283,9 +283,9 @@ export function ProductsSection() {
                   </p>
 
                   <p className="mt-4 text-base leading-[1.7] text-[#CBD2E1]">
-                    Hub de micro-apps rápidos (rateio, humor, última vez, porcentagem,
-                    juros e idade) rodando 100% no navegador com salvamento local e
-                    funcionamento offline.
+                    Hub de 9 micro-apps rápidos (orçamento em PDF, times aleatórios,
+                    IMC, rateio, humor, última vez, porcentagem, juros e idade) rodando
+                    100% no navegador e funcionando offline.
                   </p>
 
                   {/* Modern utility mini-grid */}
@@ -351,9 +351,9 @@ export function ProductsSection() {
                             Caixa de ferramentas práticas para o seu negócio
                           </p>
                           <p className="text-base leading-[1.7] text-[#CBD2E1]">
-                            Inclui Calculadora de rateio, Termômetro de humor, Última vez,
-                            Calculadora de porcentagem, Calculadora de juros e Calculadora
-                            de idade — tudo salvo localmente no seu navegador via IndexedDB.
+                            Inclui Gerador de orçamento em PDF, Gerador de times aleatório,
+                            Calculadora de IMC, Rateio, Termômetro de humor, Última vez,
+                            Porcentagem, Juros e Idade — 100% no seu navegador e offline.
                           </p>
 
                           <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">

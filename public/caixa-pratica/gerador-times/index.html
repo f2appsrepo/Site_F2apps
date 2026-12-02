@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gerador de Times Aleatório Online Grátis | CaixaPrática</title>
+    <meta
+      name="description"
+      content="Sorteie times equilibrados ou aleatórios em 2, 3 ou 4 equipes com balanceamento por nível. Grátis, sem cadastro, 100% local e offline."
+    />
+    <link rel="canonical" href="https://f2apps.com/caixa-pratica/gerador-times" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CaixaPrática — F2APPS" />
+    <meta property="og:title" content="Gerador de Times Aleatório Online Grátis | CaixaPrática" />
+    <meta
+      property="og:description"
+      content="Divida participantes em 2, 3 ou 4 times usando sorteio justo Fisher-Yates e balanceamento opcional por nível, direto no navegador."
+    />
+    <meta property="og:url" content="https://f2apps.com/caixa-pratica/gerador-times" />
+    <meta property="og:image" content="https://f2apps.com/og/caixa-pratica-gerador-times.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Gerador de Times Aleatório Online Grátis | CaixaPrática" />
+    <meta
+      name="twitter:description"
+      content="Sorteador de times para futebol, jogos e dinâmicas de grupo. Funciona offline e não salva dados."
+    />
+    <meta name="theme-color" content="#00C9A7" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="CaixaPrática" />
+    <link rel="manifest" href="/caixa-pratica/manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="/caixa-pratica/icon.svg" />
+    <link rel="stylesheet" href="/caixa-pratica/styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Gerador de Times Aleatório — CaixaPrática",
+            "url": "https://f2apps.com/caixa-pratica/gerador-times",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "All",
+            "browserRequirements": "Funciona 100% offline no navegador sem salvar dados.",
+            "inLanguage": "pt-BR",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "BRL"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Como funciona o sorteio de times aleatório?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "O gerador utiliza o algoritmo Fisher-Yates para embaralhar os nomes com distribuição uniforme e depois reparte em 2, 3 ou 4 equipes alternadamente (round-robin)."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Como ativar o balanceamento por nível?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Ative a opção 'Balancear por nível' e marque cada participante com nível 1, 2 ou 3. O sorteio espalha os jogadores de cada nível entre todos os times."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Os nomes digitados ficam salvos em algum lugar?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Não. Tudo existe apenas na memória da aba aberta. Ao fechar ou recarregar a página, a lista é descartada automaticamente."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "F2APPS", "item": "https://f2apps.com/" },
+              { "@type": "ListItem", "position": 2, "name": "CaixaPrática", "item": "https://f2apps.com/caixa-pratica" },
+              { "@type": "ListItem", "position": 3, "name": "Gerador de Times Aleatório", "item": "https://f2apps.com/caixa-pratica/gerador-times" }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+
+  <body data-cp-page="gerador-times">
+    <header class="cp-topbar">
+      <div class="cp-topbar-inner">
+        <div class="cp-topbar-left">
+          <a href="/caixa-pratica/" class="cp-back-btn" aria-label="Voltar para o hub CaixaPrática">← Voltar</a>
+          <a href="/caixa-pratica/" class="cp-brand-tag">CaixaPrática</a>
+        </div>
+        <div class="cp-topbar-right">
+          <span id="network-status" class="cp-status-indicator" data-online="true" aria-live="polite">Online</span>
+          <button id="btn-install-pwa" type="button" class="cp-install-btn" hidden>Instalar app</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="cp-container">
+      <nav aria-label="Breadcrumb" class="cp-breadcrumb">
+        <a href="/">F2APPS</a>
+        <span aria-hidden="true">›</span>
+        <a href="/caixa-pratica/">CaixaPrática</a>
+        <span aria-hidden="true">›</span>
+        <span aria-current="page">Gerador de times aleatório</span>
+      </nav>
+
+      <section class="cp-view cp-panel">
+        <div class="cp-privacy-banner" role="note">
+          <span>🔒 Este app não salva nada. Seus dados existem só enquanto esta tela estiver aberta.</span>
+          <span class="cp-privacy-seal">🔒 100% local — nenhum dado sai do seu dispositivo</span>
+        </div>
+
+        <div class="cp-panel-header">
+          <span class="cp-app-icon" aria-hidden="true">🎲</span>
+          <div>
+            <h1>Gerador de times aleatório</h1>
+            <p>Divisão justa em 2, 3 ou 4 equipes com embaralhamento Fisher-Yates</p>
+          </div>
+        </div>
+
+        <!-- Inserção individual -->
+        <div class="cp-field">
+          <label for="times-single-input" class="cp-label">Adicionar participante um por vez</label>
+          <div class="cp-btn-row">
+            <input
+              id="times-single-input"
+              type="text"
+              placeholder="Ex.: Mariana Souza"
+              autocomplete="off"
+              class="cp-input"
+              style="flex: 1; min-width: 200px;"
+            />
+            <button id="times-single-add" type="button" class="cp-primary-btn">Adicionar</button>
+          </div>
+        </div>
+
+        <!-- Colar lista em bloco -->
+        <div class="cp-field" style="margin-top: 16px;">
+          <label for="times-batch-input" class="cp-label">Ou cole vários nomes (um por linha)</label>
+          <textarea
+            id="times-batch-input"
+            class="cp-textarea"
+            placeholder="Ana&#10;Bruno&#10;Carlos&#10;Daniela&#10;Eduardo&#10;Fernanda"
+          ></textarea>
+          <div class="cp-btn-row" style="margin-top: 8px;">
+            <button id="times-batch-add" type="button" class="cp-secondary-btn">➕ Importar linhas para a lista</button>
+          </div>
+        </div>
+
+        <!-- Contador e limpar -->
+        <div class="cp-times-header-bar">
+          <span id="times-counter" class="cp-times-counter" aria-live="polite">0 nomes adicionados</span>
+          <button id="times-clear-btn" type="button" class="cp-secondary-btn" style="min-height: 36px; padding: 6px 12px; font-size: 0.8rem;">
+            Limpar todos
+          </button>
+        </div>
+
+        <div id="times-dup-warn" class="cp-warn-banner" role="status" hidden>
+          ⚠️ Há nomes duplicados na lista (permitido — homônimos podem ser sorteados em times diferentes).
+        </div>
+
+        <div id="times-players-list" class="cp-times-players-list" aria-live="polite"></div>
+
+        <!-- Configurações do sorteio -->
+        <div class="cp-form-grid cols-2" style="margin-top: 20px;">
+          <div class="cp-field">
+            <span class="cp-label">Quantidade de times</span>
+            <div class="cp-btn-row" role="group" aria-label="Quantidade de times">
+              <button type="button" class="cp-chip-btn active" data-times-count="2" aria-pressed="true">2 times</button>
+              <button type="button" class="cp-chip-btn" data-times-count="3" aria-pressed="false">3 times</button>
+              <button type="button" class="cp-chip-btn" data-times-count="4" aria-pressed="false">4 times</button>
+            </div>
+          </div>
+
+          <div class="cp-field" style="justify-content: flex-end;">
+            <div class="cp-toggle-row">
+              <div>
+                <strong class="cp-label">Balancear por nível</strong>
+                <div style="font-size: 0.78rem; color: var(--cp-muted);">
+                  Permite marcar nível 1, 2 ou 3 em cada nome
+                </div>
+              </div>
+              <label class="cp-switch" aria-label="Balancear times por nível">
+                <input id="times-balance-toggle" type="checkbox" />
+                <span class="cp-slider"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <p id="times-error" class="cp-error-msg" role="alert" hidden></p>
+
+        <div style="margin-top: 20px;">
+          <button id="times-draw-btn" type="button" class="cp-gradient-btn" style="width: 100%;">
+            🎲 Sortear Times
+          </button>
+        </div>
+
+        <div id="times-drawing-state" class="cp-times-drawing-state" hidden aria-live="polite">
+          🎲 Embaralhando participantes com algoritmo Fisher-Yates...
+        </div>
+
+        <div id="times-result-box" hidden>
+          <div id="times-grid" class="cp-times-grid"></div>
+
+          <div class="cp-btn-row" style="margin-top: 18px;">
+            <button id="times-redraw-btn" type="button" class="cp-primary-btn">🔁 Sortear de novo</button>
+            <button id="times-copy-btn" type="button" class="cp-secondary-btn">📋 Copiar resultado</button>
+            <button id="times-img-btn" type="button" class="cp-secondary-btn">🖼️ Baixar como imagem</button>
+          </div>
+        </div>
+      </section>
+
+      <article class="cp-seo-section">
+        <h2>Como sortear times equilibrados sem discussão</h2>
+        <p>
+          Seja para pelada de futebol, vôlei, jogos de tabuleiro, campeonatos escolares ou dinâmicas
+          de trabalho, dividir equipes de maneira imparcial evita panelinhas e agiliza o início da
+          atividade. O Gerador de Times do CaixaPrática usa o algoritmo <strong>Fisher-Yates</strong>,
+          garantindo probabilidade matemática uniforme para cada combinação.
+        </p>
+        <h3>Balanceamento por nível (1, 2 e 3)</h3>
+        <p>
+          Quando o grupo tem jogadores iniciantes e experientes, basta ativar a chave
+          <strong>Balancear por nível</strong>. Cada nível é embaralhado separadamente e distribuído em
+          rodízio (round-robin) entre os times, mantendo a mesma média técnica e diferença máxima de 1
+          pessoa quando o total não é divisível.
+        </p>
+
+        <h2>Perguntas frequentes</h2>
+        <div class="cp-faq-list">
+          <details class="cp-faq-item">
+            <summary>Posso colar uma lista inteira do WhatsApp?</summary>
+            <p>Sim. Cole os nomes um por linha na caixa de texto e toque em "Importar linhas para a lista". Linhas vazias são ignoradas e os nomes são formatados automaticamente.</p>
+          </details>
+          <details class="cp-faq-item">
+            <summary>Funciona offline e mantém privacidade?</summary>
+            <p>Sim. O sorteio roda 100% no seu navegador e não grava nada em banco local nem envia nomes para servidores.</p>
+          </details>
+        </div>
+
+        <div class="cp-related-box">
+          <h2>Outras ferramentas do CaixaPrática</h2>
+          <div class="cp-related-grid">
+            <a href="/caixa-pratica/rateio/" class="cp-related-link">
+              <strong>🤝 Calculadora de rateio</strong>
+              <span>Divida a conta da resenha ou churrasco com gorjeta.</span>
+            </a>
+            <a href="/caixa-pratica/gerador-orcamento/" class="cp-related-link">
+              <strong>📄 Orçamento em PDF</strong>
+              <span>Crie propostas em PDF direto no navegador.</span>
+            </a>
+            <a href="/caixa-pratica/" class="cp-related-link">
+              <strong>🧰 Ver todas as ferramentas</strong>
+              <span>Voltar ao hub completo do CaixaPrática.</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <footer class="cp-footer">
+        <span>CaixaPrática · F2APPS</span>
+        <div class="cp-btn-row">
+          <a href="/caixa-pratica/">Hub CaixaPrática</a>
+          <a href="/">Site F2APPS</a>
+        </div>
+      </footer>
+    </main>
+
+    <div id="toast-stack" class="cp-toast-stack" aria-live="polite"></div>
+
+    <div id="ios-install-modal" class="cp-modal-backdrop" hidden>
+      <div class="cp-modal" role="dialog" aria-modal="true" aria-labelledby="ios-modal-title">
+        <h3 id="ios-modal-title" style="margin: 0 0 8px; font-size: 1.1rem;">Instalar no iPhone / iPad</h3>
+        <p style="margin: 0 0 14px; font-size: 0.9rem; color: var(--cp-muted);">
+          1. Toque no botão <strong>Compartilhar</strong> na barra do Safari.<br />
+          2. Role até <strong>Adicionar à Tela de Início</strong> e confirme.
+        </p>
+        <button id="ios-modal-close" type="button" class="cp-primary-btn" style="width: 100%;">Entendi</button>
+      </div>
+    </div>
+
+    <script type="module" src="/caixa-pratica/app.js"></script>
+  </body>
+</html>

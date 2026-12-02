@@ -84,6 +84,30 @@
       "destination": "/caixa-pratica/idade/index.html"
     },
     {
+      "source": "/caixa-pratica/gerador-times",
+      "destination": "/caixa-pratica/gerador-times/index.html"
+    },
+    {
+      "source": "/caixa-pratica/gerador-times/",
+      "destination": "/caixa-pratica/gerador-times/index.html"
+    },
+    {
+      "source": "/caixa-pratica/gerador-orcamento",
+      "destination": "/caixa-pratica/gerador-orcamento/index.html"
+    },
+    {
+      "source": "/caixa-pratica/gerador-orcamento/",
+      "destination": "/caixa-pratica/gerador-orcamento/index.html"
+    },
+    {
+      "source": "/caixa-pratica/calculadora-imc",
+      "destination": "/caixa-pratica/calculadora-imc/index.html"
+    },
+    {
+      "source": "/caixa-pratica/calculadora-imc/",
+      "destination": "/caixa-pratica/calculadora-imc/index.html"
+    },
+    {
       "source": "/caixa-pratica/guias/porcentagem",
       "destination": "/caixa-pratica/guias/porcentagem/index.html"
     },
