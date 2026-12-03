@@ -1,5 +1,5 @@
 // CaixaPrática — Service Worker (Offline-first multi-page PWA)
-const CACHE_NAME = 'caixapratica-v6';
+const CACHE_NAME = 'caixapratica-v7';
 
 const APP_SHELL_URLS = [
   '/caixa-pratica/',

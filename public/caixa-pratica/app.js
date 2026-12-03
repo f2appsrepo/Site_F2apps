@@ -1558,10 +1558,10 @@ function setupGeradorOrcamento() {
     if (summaryDiscountRowEl) summaryDiscountRowEl.hidden = isSimple;
 
     if (itemsTitleEl) {
-      itemsTitleEl.textContent = isSimple ? 'Serviço e valor *' : '4. Itens do serviço *';
+      itemsTitleEl.textContent = isSimple ? 'Item e valor *' : '4. Itens do orçamento *';
     }
     if (addItemBtn) {
-      addItemBtn.textContent = isSimple ? '➕ Adicionar serviço' : '➕ Adicionar item';
+      addItemBtn.textContent = '➕ Adicionar item';
     }
     if (resetBtn) {
       resetBtn.textContent = isSimple ? '🔄 Limpar' : '🔄 Novo orçamento';
@@ -1650,20 +1650,20 @@ function setupGeradorOrcamento() {
       row.className = isSimple ? 'cp-orcamento-item-row is-simple' : 'cp-orcamento-item-row';
       row.dataset.itemId = String(item.id);
 
-      // Serviço / Descrição
+      // Item / Descrição
       const descField = document.createElement('div');
       descField.className = 'cp-field';
       const descLabel = document.createElement('label');
       descLabel.className = 'cp-label';
       descLabel.htmlFor = `orc-item-desc-${item.id}`;
-      descLabel.textContent = isSimple ? 'Serviço' : 'Descrição do serviço/produto';
+      descLabel.textContent = isSimple ? 'Item' : 'Descrição do item';
       const descInput = document.createElement('input');
       descInput.id = `orc-item-desc-${item.id}`;
       descInput.type = 'text';
       descInput.className = 'cp-input';
       descInput.placeholder = isSimple
-        ? 'Ex.: Instalação elétrica residencial'
-        : 'Ex.: Instalação de quadro elétrico';
+        ? 'Ex.: Produto, peça ou serviço'
+        : 'Ex.: Produto, instalação ou entrega';
       descInput.value = item.desc;
       descField.append(descLabel, descInput);
 
@@ -1698,13 +1698,11 @@ function setupGeradorOrcamento() {
       removeBtn.style.minHeight = '44px';
       removeBtn.style.padding = '8px 12px';
       removeBtn.textContent = '🗑️ Remover';
-      removeBtn.setAttribute('aria-label', isSimple ? 'Remover serviço' : 'Remover item');
+      removeBtn.setAttribute('aria-label', 'Remover item');
 
       removeBtn.addEventListener('click', () => {
         if (items.length <= 1) {
-          itemsErrEl.textContent = isSimple
-            ? 'O orçamento precisa ter pelo menos 1 serviço.'
-            : 'O orçamento precisa ter pelo menos 1 item.';
+          itemsErrEl.textContent = 'O orçamento precisa ter pelo menos 1 item.';
           itemsErrEl.hidden = false;
           return;
         }
@@ -1971,9 +1969,7 @@ function setupGeradorOrcamento() {
     }
 
     if (items.length === 0) {
-      itemsErrEl.textContent = isSimple
-        ? 'Adicione pelo menos 1 serviço ao orçamento.'
-        : 'Adicione pelo menos 1 item ao orçamento.';
+      itemsErrEl.textContent = 'Adicione pelo menos 1 item ao orçamento.';
       itemsErrEl.hidden = false;
       valid = false;
     } else {
@@ -1988,7 +1984,7 @@ function setupGeradorOrcamento() {
         if (!item.desc.trim()) {
           descEl?.classList.add('cp-input-error');
           itemIssue = isSimple
-            ? 'Informe o nome de todos os serviços.'
+            ? 'Informe o nome de todos os itens.'
             : 'Preencha a descrição de todos os itens.';
           valid = false;
         }
@@ -2000,7 +1996,7 @@ function setupGeradorOrcamento() {
         if (!Number.isFinite(u) || u <= 0) {
           unitEl?.classList.add('cp-input-error');
           itemIssue = itemIssue || (isSimple
-            ? 'Informe um valor maior que zero para cada serviço.'
+            ? 'Informe um valor maior que zero para cada item.'
             : 'Quantidade e valor unitário devem ser maiores que zero.');
           valid = false;
         }
@@ -2255,7 +2251,7 @@ function setupGeradorOrcamento() {
           doc.setFont('helvetica', 'bold');
           doc.setFontSize(9.2);
           doc.text('#', 24, posY + 6.2);
-          doc.text('Serviço', 34, posY + 6.2);
+          doc.text('Item', 34, posY + 6.2);
           doc.text('Valor', 186, posY + 6.2, { align: 'right' });
           return posY + 9.5;
         }
@@ -2328,9 +2324,9 @@ function setupGeradorOrcamento() {
           qrDataUrl,
         });
 
-        const firstServiceSlug = slugify(items[0]?.desc, 'servico');
+        const firstItemSlug = slugify(items[0]?.desc, 'item');
         const dateTag = getLocalDateKey().replace(/-/g, '');
-        doc.save(`orcamento-simples-${dateTag}-${firstServiceSlug}.pdf`);
+        doc.save(`orcamento-simples-${dateTag}-${firstItemSlug}.pdf`);
       } else {
         // ============================================================
         // MODO COMPLETO: Profissional, Cliente, Qtd, Desconto e Notas
