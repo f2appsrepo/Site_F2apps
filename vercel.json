@@ -108,6 +108,14 @@
       "destination": "/caixa-pratica/calculadora-imc/index.html"
     },
     {
+      "source": "/caixa-pratica/guias",
+      "destination": "/caixa-pratica/guias/index.html"
+    },
+    {
+      "source": "/caixa-pratica/guias/",
+      "destination": "/caixa-pratica/guias/index.html"
+    },
+    {
       "source": "/caixa-pratica/guias/porcentagem",
       "destination": "/caixa-pratica/guias/porcentagem/index.html"
     },
@@ -130,6 +138,62 @@
     {
       "source": "/caixa-pratica/guias/idade-exata/",
       "destination": "/caixa-pratica/guias/idade-exata/index.html"
+    },
+    {
+      "source": "/caixa-pratica/guias/como-fazer-orcamento",
+      "destination": "/caixa-pratica/guias/como-fazer-orcamento/index.html"
+    },
+    {
+      "source": "/caixa-pratica/guias/como-fazer-orcamento/",
+      "destination": "/caixa-pratica/guias/como-fazer-orcamento/index.html"
+    },
+    {
+      "source": "/caixa-pratica/guias/tabela-imc",
+      "destination": "/caixa-pratica/guias/tabela-imc/index.html"
+    },
+    {
+      "source": "/caixa-pratica/guias/tabela-imc/",
+      "destination": "/caixa-pratica/guias/tabela-imc/index.html"
+    },
+    {
+      "source": "/caixa-pratica/guias/como-sortear-times",
+      "destination": "/caixa-pratica/guias/como-sortear-times/index.html"
+    },
+    {
+      "source": "/caixa-pratica/guias/como-sortear-times/",
+      "destination": "/caixa-pratica/guias/como-sortear-times/index.html"
+    },
+    {
+      "source": "/caixa-pratica/guias/como-dividir-conta",
+      "destination": "/caixa-pratica/guias/como-dividir-conta/index.html"
+    },
+    {
+      "source": "/caixa-pratica/guias/como-dividir-conta/",
+      "destination": "/caixa-pratica/guias/como-dividir-conta/index.html"
+    },
+    {
+      "source": "/caixa-pratica/guias/controle-tarefas-recorrentes",
+      "destination": "/caixa-pratica/guias/controle-tarefas-recorrentes/index.html"
+    },
+    {
+      "source": "/caixa-pratica/guias/controle-tarefas-recorrentes/",
+      "destination": "/caixa-pratica/guias/controle-tarefas-recorrentes/index.html"
+    },
+    {
+      "source": "/caixa-pratica/guias/acompanhar-humor",
+      "destination": "/caixa-pratica/guias/acompanhar-humor/index.html"
+    },
+    {
+      "source": "/caixa-pratica/guias/acompanhar-humor/",
+      "destination": "/caixa-pratica/guias/acompanhar-humor/index.html"
+    },
+    {
+      "source": "/caixa-pratica/guias/ferramentas-privadas-offline",
+      "destination": "/caixa-pratica/guias/ferramentas-privadas-offline/index.html"
+    },
+    {
+      "source": "/caixa-pratica/guias/ferramentas-privadas-offline/",
+      "destination": "/caixa-pratica/guias/ferramentas-privadas-offline/index.html"
     },
     {
       "source": "/((?!caixa-pratica|assets|sitemap\\.xml|robots\\.txt|favicon\\.ico|favicon-.*\\.png|apple-touch-icon\\.png).*)",
