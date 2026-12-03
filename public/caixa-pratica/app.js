@@ -1389,6 +1389,19 @@ function setupGeradorOrcamento() {
   const form = document.getElementById('orc-form');
   if (!form) return;
 
+  // Alternância Simples / Completo
+  const modeSimpleBtn = document.getElementById('orc-mode-simple-btn');
+  const modeCompleteBtn = document.getElementById('orc-mode-complete-btn');
+  const proWrapperEl = document.getElementById('orc-pro-wrapper');
+  const profBlockEl = document.getElementById('orc-prof-block');
+  const clientBlockEl = document.getElementById('orc-client-block');
+  const metaBlockEl = document.getElementById('orc-meta-block');
+  const extrasBlockEl = document.getElementById('orc-extras-block');
+  const brandToggleRowEl = document.getElementById('orc-brand-toggle-row');
+  const summarySubtotalRowEl = document.getElementById('orc-summary-subtotal-row');
+  const summaryDiscountRowEl = document.getElementById('orc-summary-discount-row');
+  const itemsTitleEl = document.getElementById('orc-items-title');
+
   const profNameInput = document.getElementById('orc-prof-name');
   const profNameErr = document.getElementById('orc-prof-name-err');
   const profPhoneInput = document.getElementById('orc-prof-phone');
@@ -1433,19 +1446,54 @@ function setupGeradorOrcamento() {
   const licenseSubmitBtn = document.getElementById('orc-license-submit');
   const licenseCancelBtn = document.getElementById('orc-license-cancel');
 
+  // Paleta oficial F2 APPS (Manual da Marca)
+  const F2_DARK_BLUE = [23, 26, 59];     // #171A3B
+  const F2_GREEN_MAIN = [0, 201, 167];   // #00C9A7
+  const F2_GREEN_SOFT = [127, 198, 164]; // #7FC6A4
+  const F2_YELLOW_SOFT = [244, 220, 76]; // #F4DC4C
+  const F2_GRAY_MUTED = [126, 134, 157]; // #7E869D
+
   // Estado em memória (nunca salvo em PGlite / localStorage / banco)
+  let quoteMode = 'simples'; // 'simples' | 'completo'
   let items = [];
   let nextItemId = 1;
   let discountType = 'percent'; // 'percent' | 'fixed'
   let isPro = false;
   let customLogo = null; // { dataUrl, format, width, height } apenas em memória
   let licenseApiPromise = null;
+  let f2LogoCachePromise = null;
 
   function getLicenseApi() {
     if (!licenseApiPromise) {
       licenseApiPromise = import('/caixa-pratica/license-validator.js');
     }
     return licenseApiPromise;
+  }
+
+  function loadF2WhiteLogo() {
+    if (f2LogoCachePromise) return f2LogoCachePromise;
+    f2LogoCachePromise = new Promise((resolve) => {
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const cv = document.createElement('canvas');
+          cv.width = img.naturalWidth || 256;
+          cv.height = img.naturalHeight || 256;
+          const ctx = cv.getContext('2d');
+          ctx.drawImage(img, 0, 0);
+          resolve({
+            dataUrl: cv.toDataURL('image/png'),
+            width: cv.width,
+            height: cv.height,
+          });
+        } catch {
+          resolve(null);
+        }
+      };
+      img.onerror = () => resolve(null);
+      img.src = '/assets/aistudio/Branca_92f6e2e5.png';
+    });
+    return f2LogoCachePromise;
   }
 
   function generateQuoteNumber() {
@@ -1457,11 +1505,11 @@ function setupGeradorOrcamento() {
     return `ORC-${y}${m}${day}-${rand}`;
   }
 
-  function hexToRgb(hex) {
-    const clean = (hex || '#00C9A7').replace('#', '');
+  function hexToRgb(hex, fallback = F2_GREEN_MAIN) {
+    const clean = (hex || '').replace('#', '');
     const full = clean.length === 3 ? clean.split('').map((c) => c + c).join('') : clean;
     const num = parseInt(full, 16);
-    if (!Number.isFinite(num)) return [0, 201, 167];
+    if (!Number.isFinite(num)) return fallback;
     return [(num >> 16) & 255, (num >> 8) & 255, num & 255];
   }
 
@@ -1493,6 +1541,40 @@ function setupGeradorOrcamento() {
     return clean || fallback;
   }
 
+  function setQuoteMode(nextMode) {
+    quoteMode = nextMode === 'completo' ? 'completo' : 'simples';
+    const isSimple = quoteMode === 'simples';
+
+    if (modeSimpleBtn) modeSimpleBtn.setAttribute('aria-pressed', String(isSimple));
+    if (modeCompleteBtn) modeCompleteBtn.setAttribute('aria-pressed', String(!isSimple));
+
+    if (proWrapperEl) proWrapperEl.hidden = isSimple;
+    if (profBlockEl) profBlockEl.hidden = isSimple;
+    if (clientBlockEl) clientBlockEl.hidden = isSimple;
+    if (metaBlockEl) metaBlockEl.hidden = isSimple;
+    if (extrasBlockEl) extrasBlockEl.hidden = isSimple;
+    if (brandToggleRowEl) brandToggleRowEl.hidden = isSimple;
+    if (summarySubtotalRowEl) summarySubtotalRowEl.hidden = isSimple;
+    if (summaryDiscountRowEl) summaryDiscountRowEl.hidden = isSimple;
+
+    if (itemsTitleEl) {
+      itemsTitleEl.textContent = isSimple ? 'Serviço e valor *' : '4. Itens do serviço *';
+    }
+    if (addItemBtn) {
+      addItemBtn.textContent = isSimple ? '➕ Adicionar serviço' : '➕ Adicionar item';
+    }
+    if (resetBtn) {
+      resetBtn.textContent = isSimple ? '🔄 Limpar' : '🔄 Novo orçamento';
+    }
+
+    itemsErrEl.hidden = true;
+    profNameErr.hidden = true;
+    profNameInput.classList.remove('cp-input-error');
+
+    renderItems();
+    computeTotals();
+  }
+
   function applyPlanUI(activeLicense) {
     isPro = Boolean(activeLicense);
     if (isPro) {
@@ -1516,7 +1598,7 @@ function setupGeradorOrcamento() {
       colorPrimaryInput.disabled = true;
       colorSecondaryInput.disabled = true;
       colorPrimaryInput.value = '#00C9A7';
-      colorSecondaryInput.value = '#7C3AED';
+      colorSecondaryInput.value = '#171A3B';
       customLogo = null;
       logoPreview.hidden = true;
       logoPreview.removeAttribute('src');
@@ -1529,22 +1611,26 @@ function setupGeradorOrcamento() {
   }
 
   function computeTotals() {
+    const isSimple = quoteMode === 'simples';
     let subtotal = 0;
+
     for (const item of items) {
-      const q = parseFloat(item.qty);
+      const q = isSimple ? 1 : parseFloat(item.qty);
       const u = parseFloat(item.unit);
       if (Number.isFinite(q) && q > 0 && Number.isFinite(u) && u > 0) {
         subtotal += q * u;
       }
     }
 
-    const rawDiscount = Math.max(0, parseFloat(discountValInput.value) || 0);
     let discountAmount = 0;
-    if (discountType === 'percent') {
-      const pct = Math.min(100, rawDiscount);
-      discountAmount = subtotal * (pct / 100);
-    } else {
-      discountAmount = Math.min(subtotal, rawDiscount);
+    if (!isSimple) {
+      const rawDiscount = Math.max(0, parseFloat(discountValInput.value) || 0);
+      if (discountType === 'percent') {
+        const pct = Math.min(100, rawDiscount);
+        discountAmount = subtotal * (pct / 100);
+      } else {
+        discountAmount = Math.min(subtotal, rawDiscount);
+      }
     }
 
     const total = Math.max(0, subtotal - discountAmount);
@@ -1556,51 +1642,44 @@ function setupGeradorOrcamento() {
   }
 
   function renderItems() {
+    const isSimple = quoteMode === 'simples';
     itemsListEl.innerHTML = '';
+
     for (const item of items) {
       const row = document.createElement('div');
-      row.className = 'cp-orcamento-item-row';
+      row.className = isSimple ? 'cp-orcamento-item-row is-simple' : 'cp-orcamento-item-row';
       row.dataset.itemId = String(item.id);
 
-      // Descrição
+      // Serviço / Descrição
       const descField = document.createElement('div');
       descField.className = 'cp-field';
       const descLabel = document.createElement('label');
       descLabel.className = 'cp-label';
       descLabel.htmlFor = `orc-item-desc-${item.id}`;
-      descLabel.textContent = 'Descrição do serviço/produto';
+      descLabel.textContent = isSimple ? 'Serviço' : 'Descrição do serviço/produto';
       const descInput = document.createElement('input');
       descInput.id = `orc-item-desc-${item.id}`;
       descInput.type = 'text';
       descInput.className = 'cp-input';
-      descInput.placeholder = 'Ex.: Instalação de quadro elétrico';
+      descInput.placeholder = isSimple
+        ? 'Ex.: Instalação elétrica residencial'
+        : 'Ex.: Instalação de quadro elétrico';
       descInput.value = item.desc;
       descField.append(descLabel, descInput);
 
-      // Quantidade
-      const qtyField = document.createElement('div');
-      qtyField.className = 'cp-field';
-      const qtyLabel = document.createElement('label');
-      qtyLabel.className = 'cp-label';
-      qtyLabel.htmlFor = `orc-item-qty-${item.id}`;
-      qtyLabel.textContent = 'Qtd';
-      const qtyInput = document.createElement('input');
-      qtyInput.id = `orc-item-qty-${item.id}`;
-      qtyInput.type = 'number';
-      qtyInput.min = '0.01';
-      qtyInput.step = 'any';
-      qtyInput.inputMode = 'decimal';
-      qtyInput.className = 'cp-input';
-      qtyInput.value = String(item.qty);
-      qtyField.append(qtyLabel, qtyInput);
+      descInput.addEventListener('input', () => {
+        item.desc = descInput.value;
+        descInput.classList.remove('cp-input-error');
+        itemsErrEl.hidden = true;
+      });
 
-      // Unitário
+      // Valor (Unitário no Completo / Valor único no Simples)
       const unitField = document.createElement('div');
       unitField.className = 'cp-field';
       const unitLabel = document.createElement('label');
       unitLabel.className = 'cp-label';
       unitLabel.htmlFor = `orc-item-unit-${item.id}`;
-      unitLabel.textContent = 'Unitário (R$)';
+      unitLabel.textContent = isSimple ? 'Valor (R$)' : 'Unitário (R$)';
       const unitInput = document.createElement('input');
       unitInput.id = `orc-item-unit-${item.id}`;
       unitInput.type = 'number';
@@ -1612,21 +1691,6 @@ function setupGeradorOrcamento() {
       unitInput.value = item.unit;
       unitField.append(unitLabel, unitInput);
 
-      // Subtotal linha
-      const subField = document.createElement('div');
-      subField.className = 'cp-field';
-      const subLabel = document.createElement('span');
-      subLabel.className = 'cp-label';
-      subLabel.textContent = 'Subtotal';
-      const subVal = document.createElement('div');
-      subVal.className = 'cp-orcamento-line-sub';
-      const qNum = parseFloat(item.qty);
-      const uNum = parseFloat(item.unit);
-      subVal.textContent = brlFormatter.format(
-        Number.isFinite(qNum) && qNum > 0 && Number.isFinite(uNum) && uNum > 0 ? qNum * uNum : 0
-      );
-      subField.append(subLabel, subVal);
-
       // Remover
       const removeBtn = document.createElement('button');
       removeBtn.type = 'button';
@@ -1634,40 +1698,13 @@ function setupGeradorOrcamento() {
       removeBtn.style.minHeight = '44px';
       removeBtn.style.padding = '8px 12px';
       removeBtn.textContent = '🗑️ Remover';
-      removeBtn.setAttribute('aria-label', 'Remover item');
-
-      descInput.addEventListener('input', () => {
-        item.desc = descInput.value;
-        descInput.classList.remove('cp-input-error');
-        itemsErrEl.hidden = true;
-      });
-
-      const refreshLine = () => {
-        const q = parseFloat(qtyInput.value);
-        const u = parseFloat(unitInput.value);
-        subVal.textContent = brlFormatter.format(
-          Number.isFinite(q) && q > 0 && Number.isFinite(u) && u > 0 ? q * u : 0
-        );
-        computeTotals();
-      };
-
-      qtyInput.addEventListener('input', () => {
-        item.qty = qtyInput.value;
-        qtyInput.classList.remove('cp-input-error');
-        itemsErrEl.hidden = true;
-        refreshLine();
-      });
-
-      unitInput.addEventListener('input', () => {
-        item.unit = unitInput.value;
-        unitInput.classList.remove('cp-input-error');
-        itemsErrEl.hidden = true;
-        refreshLine();
-      });
+      removeBtn.setAttribute('aria-label', isSimple ? 'Remover serviço' : 'Remover item');
 
       removeBtn.addEventListener('click', () => {
         if (items.length <= 1) {
-          itemsErrEl.textContent = 'O orçamento precisa ter pelo menos 1 item.';
+          itemsErrEl.textContent = isSimple
+            ? 'O orçamento precisa ter pelo menos 1 serviço.'
+            : 'O orçamento precisa ter pelo menos 1 item.';
           itemsErrEl.hidden = false;
           return;
         }
@@ -1677,7 +1714,74 @@ function setupGeradorOrcamento() {
         computeTotals();
       });
 
-      row.append(descField, qtyField, unitField, subField, removeBtn);
+      if (isSimple) {
+        unitInput.addEventListener('input', () => {
+          item.unit = unitInput.value;
+          unitInput.classList.remove('cp-input-error');
+          itemsErrEl.hidden = true;
+          computeTotals();
+        });
+
+        row.append(descField, unitField, removeBtn);
+      } else {
+        // Quantidade
+        const qtyField = document.createElement('div');
+        qtyField.className = 'cp-field';
+        const qtyLabel = document.createElement('label');
+        qtyLabel.className = 'cp-label';
+        qtyLabel.htmlFor = `orc-item-qty-${item.id}`;
+        qtyLabel.textContent = 'Qtd';
+        const qtyInput = document.createElement('input');
+        qtyInput.id = `orc-item-qty-${item.id}`;
+        qtyInput.type = 'number';
+        qtyInput.min = '0.01';
+        qtyInput.step = 'any';
+        qtyInput.inputMode = 'decimal';
+        qtyInput.className = 'cp-input';
+        qtyInput.value = String(item.qty);
+        qtyField.append(qtyLabel, qtyInput);
+
+        // Subtotal linha
+        const subField = document.createElement('div');
+        subField.className = 'cp-field';
+        const subLabel = document.createElement('span');
+        subLabel.className = 'cp-label';
+        subLabel.textContent = 'Subtotal';
+        const subVal = document.createElement('div');
+        subVal.className = 'cp-orcamento-line-sub';
+        const qNum = parseFloat(item.qty);
+        const uNum = parseFloat(item.unit);
+        subVal.textContent = brlFormatter.format(
+          Number.isFinite(qNum) && qNum > 0 && Number.isFinite(uNum) && uNum > 0 ? qNum * uNum : 0
+        );
+        subField.append(subLabel, subVal);
+
+        const refreshLine = () => {
+          const q = parseFloat(qtyInput.value);
+          const u = parseFloat(unitInput.value);
+          subVal.textContent = brlFormatter.format(
+            Number.isFinite(q) && q > 0 && Number.isFinite(u) && u > 0 ? q * u : 0
+          );
+          computeTotals();
+        };
+
+        qtyInput.addEventListener('input', () => {
+          item.qty = qtyInput.value;
+          qtyInput.classList.remove('cp-input-error');
+          itemsErrEl.hidden = true;
+          refreshLine();
+        });
+
+        unitInput.addEventListener('input', () => {
+          item.unit = unitInput.value;
+          unitInput.classList.remove('cp-input-error');
+          itemsErrEl.hidden = true;
+          refreshLine();
+        });
+
+        row.append(descField, qtyField, unitField, subField, removeBtn);
+      }
+
       itemsListEl.appendChild(row);
     }
   }
@@ -1721,6 +1825,13 @@ function setupGeradorOrcamento() {
   }
 
   // Eventos de UI
+  if (modeSimpleBtn) {
+    modeSimpleBtn.addEventListener('click', () => setQuoteMode('simples'));
+  }
+  if (modeCompleteBtn) {
+    modeCompleteBtn.addEventListener('click', () => setQuoteMode('completo'));
+  }
+
   addItemBtn.addEventListener('click', addEmptyItem);
   resetBtn.addEventListener('click', () => {
     resetQuoteForm();
@@ -1768,7 +1879,6 @@ function setupGeradorOrcamento() {
       const probe = new Image();
       probe.onload = () => {
         const isJpeg = file.type === 'image/jpeg';
-        // Se for WebP, converte para PNG em canvas para compatibilidade garantida no jsPDF
         if (file.type === 'image/webp') {
           const cv = document.createElement('canvas');
           cv.width = probe.naturalWidth;
@@ -1845,20 +1955,25 @@ function setupGeradorOrcamento() {
   });
 
   function validateQuoteForm() {
+    const isSimple = quoteMode === 'simples';
     let valid = true;
 
-    if (!profNameInput.value.trim()) {
-      profNameInput.classList.add('cp-input-error');
-      profNameErr.textContent = 'Informe o nome do profissional ou empresa.';
-      profNameErr.hidden = false;
-      valid = false;
-    } else {
-      profNameInput.classList.remove('cp-input-error');
-      profNameErr.hidden = true;
+    if (!isSimple) {
+      if (!profNameInput.value.trim()) {
+        profNameInput.classList.add('cp-input-error');
+        profNameErr.textContent = 'Informe o nome do profissional ou empresa.';
+        profNameErr.hidden = false;
+        valid = false;
+      } else {
+        profNameInput.classList.remove('cp-input-error');
+        profNameErr.hidden = true;
+      }
     }
 
     if (items.length === 0) {
-      itemsErrEl.textContent = 'Adicione pelo menos 1 item ao orçamento.';
+      itemsErrEl.textContent = isSimple
+        ? 'Adicione pelo menos 1 serviço ao orçamento.'
+        : 'Adicione pelo menos 1 item ao orçamento.';
       itemsErrEl.hidden = false;
       valid = false;
     } else {
@@ -1867,22 +1982,26 @@ function setupGeradorOrcamento() {
         const descEl = document.getElementById(`orc-item-desc-${item.id}`);
         const qtyEl = document.getElementById(`orc-item-qty-${item.id}`);
         const unitEl = document.getElementById(`orc-item-unit-${item.id}`);
-        const q = parseFloat(item.qty);
+        const q = isSimple ? 1 : parseFloat(item.qty);
         const u = parseFloat(item.unit);
 
         if (!item.desc.trim()) {
           descEl?.classList.add('cp-input-error');
-          itemIssue = 'Preencha a descrição de todos os itens.';
+          itemIssue = isSimple
+            ? 'Informe o nome de todos os serviços.'
+            : 'Preencha a descrição de todos os itens.';
           valid = false;
         }
-        if (!Number.isFinite(q) || q <= 0) {
+        if (!isSimple && (!Number.isFinite(q) || q <= 0)) {
           qtyEl?.classList.add('cp-input-error');
           itemIssue = itemIssue || 'Quantidade e valor unitário devem ser maiores que zero.';
           valid = false;
         }
         if (!Number.isFinite(u) || u <= 0) {
           unitEl?.classList.add('cp-input-error');
-          itemIssue = itemIssue || 'Quantidade e valor unitário devem ser maiores que zero.';
+          itemIssue = itemIssue || (isSimple
+            ? 'Informe um valor maior que zero para cada serviço.'
+            : 'Quantidade e valor unitário devem ser maiores que zero.');
           valid = false;
         }
       }
@@ -1909,34 +2028,54 @@ function setupGeradorOrcamento() {
     }
   }
 
-  function drawHeaderBand(doc, primaryRgb, secondaryRgb) {
-    const steps = 42;
+  function drawHeaderBand(doc, { f2Logo, useProIdentity }) {
+    // Qualquer orçamento gerado sai do Verde (#00C9A7) e vai para o Azul Escuro F2 APPS (#171A3B)
+    const startRgb = F2_GREEN_MAIN;
+    const endRgb = F2_DARK_BLUE;
+    const steps = 56;
     const bandW = 210;
-    const bandH = 26;
+    const bandH = 28;
     const sliceW = bandW / steps;
 
     for (let i = 0; i < steps; i += 1) {
       const t = i / (steps - 1);
-      const r = Math.round(primaryRgb[0] + (secondaryRgb[0] - primaryRgb[0]) * t);
-      const g = Math.round(primaryRgb[1] + (secondaryRgb[1] - primaryRgb[1]) * t);
-      const b = Math.round(primaryRgb[2] + (secondaryRgb[2] - primaryRgb[2]) * t);
+      const r = Math.round(startRgb[0] + (endRgb[0] - startRgb[0]) * t);
+      const g = Math.round(startRgb[1] + (endRgb[1] - startRgb[1]) * t);
+      const b = Math.round(startRgb[2] + (endRgb[2] - startRgb[2]) * t);
       doc.setFillColor(r, g, b);
       doc.rect(i * sliceW, 0, sliceW + 0.35, bandH, 'F');
     }
 
-    if (isPro && customLogo) {
+    // Assinatura geométrica do Manual da Marca F2 APPS (traços sutis em Verde Claro e Amarelo Suave)
+    doc.setDrawColor(...F2_GREEN_SOFT);
+    doc.setLineWidth(0.35);
+    doc.line(156, 3.2, 202, 3.2);
+    doc.line(202, 3.2, 202, 24.5);
+
+    doc.setDrawColor(...F2_YELLOW_SOFT);
+    doc.setLineWidth(0.35);
+    doc.line(164, 24.8, 198, 24.8);
+    doc.line(158, 6.2, 158, 21.5);
+
+    // Faixa dupla F2 APPS logo abaixo do cabeçalho (Verde Claro + Amarelo Suave)
+    doc.setFillColor(...F2_GREEN_SOFT);
+    doc.rect(0, bandH, 138, 1.6, 'F');
+    doc.setFillColor(...F2_YELLOW_SOFT);
+    doc.rect(138, bandH, 72, 1.6, 'F');
+
+    if (useProIdentity && customLogo) {
       const maxLogoW = 34;
       const maxLogoH = 16;
       const ratio = Math.min(maxLogoW / customLogo.width, maxLogoH / customLogo.height);
       const drawW = customLogo.width * ratio;
       const drawH = customLogo.height * ratio;
       doc.setFillColor(255, 255, 255);
-      doc.roundedRect(20, 4, drawW + 4, 18, 2, 2, 'F');
+      doc.roundedRect(20, 5, drawW + 4, 18, 2, 2, 'F');
       doc.addImage(
         customLogo.dataUrl,
         customLogo.format,
         22,
-        4 + (18 - drawH) / 2,
+        5 + (18 - drawH) / 2,
         drawW,
         drawH
       );
@@ -1948,22 +2087,91 @@ function setupGeradorOrcamento() {
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(9);
       doc.text('Proposta Comercial / Orçamento', 20 + drawW + 10, 19.5);
-    } else if (isPro) {
+    } else if (useProIdentity) {
       doc.setTextColor(255, 255, 255);
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(17);
       doc.text(profNameInput.value.trim(), 20, 14);
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(9.5);
-      doc.text('Orçamento Comercial', 20, 20);
+      doc.text('Orçamento Comercial', 20, 20.5);
     } else {
+      // Identidade oficial F2 APPS
       doc.setTextColor(255, 255, 255);
       doc.setFont('helvetica', 'bold');
-      doc.setFontSize(18);
-      doc.text('F2APPS', 20, 14);
+      doc.setFontSize(16.5);
+      doc.text('F2 APPS · Soluções para Negócios', 20, 13);
+
       doc.setFont('helvetica', 'normal');
-      doc.setFontSize(9.5);
-      doc.text('Orçamento gerado com CaixaPrática', 20, 20.5);
+      doc.setFontSize(9);
+      doc.setTextColor(232, 245, 240);
+      doc.text('Micro e macro soluções para o dia a dia  |  CaixaPrática', 20, 19.5);
+
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(7.5);
+      doc.setTextColor(...F2_YELLOW_SOFT);
+      doc.text('f2apps.com  ·  @f2.apps', 20, 24.3);
+    }
+
+    // Logo oficial branca F2 APPS posicionada sobre o lado azul escuro (#171A3B)
+    const shouldShowF2Mark = !useProIdentity || includeBrandCheckbox.checked;
+    if (shouldShowF2Mark && f2Logo) {
+      const targetH = 16;
+      const ratio = targetH / f2Logo.height;
+      const targetW = f2Logo.width * ratio;
+      const logoX = Math.min(190 - targetW, 188 - targetW);
+      doc.addImage(f2Logo.dataUrl, 'PNG', logoX, 6, targetW, targetH);
+    }
+  }
+
+  function drawF2Footer(doc, { includeF2Footer, validUntilBr, isSimple, qrDataUrl }) {
+    const totalPages = doc.getNumberOfPages();
+    for (let pageIdx = 1; pageIdx <= totalPages; pageIdx += 1) {
+      doc.setPage(pageIdx);
+
+      // Linha superior do rodapé com detalhe nas cores F2 APPS
+      doc.setFillColor(...F2_GREEN_SOFT);
+      doc.rect(20, 271.5, 110, 0.7, 'F');
+      doc.setFillColor(...F2_YELLOW_SOFT);
+      doc.rect(130, 271.5, 60, 0.7, 'F');
+
+      if (includeF2Footer) {
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(8.8);
+        doc.setTextColor(...F2_DARK_BLUE);
+        doc.text('F2 APPS — Soluções para Negócios', 20, 277.5);
+
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(8);
+        doc.setTextColor(...F2_GRAY_MUTED);
+        doc.text('Micro e macro soluções para o dia a dia  ·  f2apps.com  ·  @f2.apps', 20, 282.2);
+
+        const bottomNote = isSimple
+          ? 'Documento gerado 100% no navegador com CaixaPrática (nenhum dado enviado a servidores)'
+          : `Orçamento válido até ${validUntilBr}  ·  Gerado localmente com CaixaPrática`;
+        doc.text(bottomNote, 20, 286.8);
+
+        if (qrDataUrl) {
+          doc.addImage(qrDataUrl, 'GIF', 176, 274.5, 14, 14);
+        }
+        if (totalPages > 1) {
+          doc.text(`Página ${pageIdx} de ${totalPages}`, qrDataUrl ? 172 : 190, 277.5, {
+            align: 'right',
+          });
+        }
+      } else {
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(8.2);
+        doc.setTextColor(...F2_GRAY_MUTED);
+        const footerPro = [profNameInput.value.trim(), profPhoneInput.value.trim()]
+          .filter(Boolean)
+          .join(' · ');
+        doc.text(footerPro, 20, 278.5);
+        doc.text(`Orçamento válido até ${validUntilBr}`, 20, 284);
+        if (totalPages > 1) {
+          doc.text(`Página ${pageIdx} de ${totalPages}`, 190, 278.5, { align: 'right' });
+        }
+      }
     }
   }
 
@@ -1974,22 +2182,25 @@ function setupGeradorOrcamento() {
       return;
     }
 
+    const isSimple = quoteMode === 'simples';
     offlineWarnEl.hidden = true;
     generateBtn.disabled = true;
     const originalBtnLabel = generateBtn.textContent;
     generateBtn.textContent = '⏳ Gerando PDF...';
 
-    const includeF2Footer = isPro ? includeBrandCheckbox.checked : true;
+    const useProIdentity = !isSimple && isPro;
+    const includeF2Footer = isSimple ? true : (isPro ? includeBrandCheckbox.checked : true);
 
     try {
-      await loadExternalScript(
-        'https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js'
-      );
-      if (includeF2Footer) {
-        await loadExternalScript(
-          'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js'
-        ).catch(() => null); // QR é opcional caso falhe
-      }
+      const [_, __, f2Logo] = await Promise.all([
+        loadExternalScript('https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js'),
+        includeF2Footer
+          ? loadExternalScript('https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js').catch(
+              () => null
+            )
+          : Promise.resolve(null),
+        loadF2WhiteLogo(),
+      ]);
 
       if (!window.jspdf || typeof window.jspdf.jsPDF !== 'function') {
         throw new Error('jsPDF indisponível.');
@@ -1998,228 +2209,322 @@ function setupGeradorOrcamento() {
       const { jsPDF } = window.jspdf;
       const doc = new jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' });
 
-      const primaryRgb = isPro ? hexToRgb(colorPrimaryInput.value) : [0, 201, 167];
-      const secondaryRgb = isPro ? hexToRgb(colorSecondaryInput.value) : [124, 58, 237];
-      const darkRgb = [23, 26, 59];
-      const mutedRgb = [90, 98, 118];
+      const accentRgb = useProIdentity ? hexToRgb(colorPrimaryInput.value, F2_GREEN_MAIN) : F2_GREEN_MAIN;
+      const darkRgb = F2_DARK_BLUE;
+      const mutedRgb = F2_GRAY_MUTED;
 
-      drawHeaderBand(doc, primaryRgb, secondaryRgb);
+      drawHeaderBand(doc, { f2Logo, useProIdentity });
 
-      // Bloco ORÇAMENTO Nº XXXX
-      const quoteNumber = (numberInput.value || generateQuoteNumber()).trim();
-      const emissionBr = formatBrDate(dateInput.value);
-      const validDays = Math.max(1, parseInt(validityInput.value, 10) || 15);
-      const validUntilBr = computeValidUntilDate(dateInput.value, validDays);
-
-      let y = 34;
-      doc.setFillColor(244, 246, 250);
-      doc.setDrawColor(220, 224, 232);
-      doc.roundedRect(20, y, 170, 17, 2.5, 2.5, 'FD');
-
-      doc.setTextColor(...darkRgb);
-      doc.setFont('helvetica', 'bold');
-      doc.setFontSize(13);
-      doc.text(`ORÇAMENTO Nº ${quoteNumber}`, 25, y + 7.5);
-
-      doc.setFont('helvetica', 'normal');
-      doc.setFontSize(9.5);
-      doc.setTextColor(...mutedRgb);
-      doc.text(`Emissão: ${emissionBr}   |   Validade: ${validDays} dias (até ${validUntilBr})`, 25, y + 13.5);
-
-      y += 24;
-
-      // Coluna esquerda: Profissional | Coluna direita: Cliente
-      const profLines = [profNameInput.value.trim()];
-      if (profPhoneInput.value.trim()) profLines.push(`Tel/WhatsApp: ${profPhoneInput.value.trim()}`);
-      if (profEmailInput.value.trim()) profLines.push(`E-mail: ${profEmailInput.value.trim()}`);
-      if (profCityInput.value.trim()) profLines.push(`Cidade: ${profCityInput.value.trim()}`);
-
-      const clientLines = [clientNameInput.value.trim() || 'Cliente não informado'];
-      if (clientContactInput.value.trim()) clientLines.push(`Contato: ${clientContactInput.value.trim()}`);
-
-      doc.setFont('helvetica', 'bold');
-      doc.setFontSize(8.5);
-      doc.setTextColor(...primaryRgb);
-      doc.text('DE (PROFISSIONAL)', 20, y);
-      doc.text('PARA (CLIENTE)', 110, y);
-
-      y += 4.5;
-      doc.setFont('helvetica', 'normal');
-      doc.setFontSize(9.5);
-      doc.setTextColor(...darkRgb);
-
-      let profY = y;
-      for (const line of profLines) {
-        const wrapped = doc.splitTextToSize(line, 80);
-        doc.text(wrapped, 20, profY);
-        profY += wrapped.length * 4.5;
-      }
-
-      let clientY = y;
-      for (const line of clientLines) {
-        const wrapped = doc.splitTextToSize(line, 80);
-        doc.text(wrapped, 110, clientY);
-        clientY += wrapped.length * 4.5;
-      }
-
-      y = Math.max(profY, clientY) + 7;
-
-      // Cabeçalho da Tabela de Itens
-      function drawTableHeader(posY) {
-        doc.setFillColor(...darkRgb);
-        doc.rect(20, posY, 170, 8.5, 'F');
-        doc.setTextColor(255, 255, 255);
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(8.8);
-        doc.text('#', 23, posY + 5.7);
-        doc.text('Descrição', 32, posY + 5.7);
-        doc.text('Qtd', 124, posY + 5.7, { align: 'right' });
-        doc.text('Unit.', 154, posY + 5.7, { align: 'right' });
-        doc.text('Subtotal', 187, posY + 5.7, { align: 'right' });
-        return posY + 8.5;
-      }
-
-      y = drawTableHeader(y);
-
-      // Linhas da tabela
-      items.forEach((item, index) => {
-        const descLines = doc.splitTextToSize(item.desc.trim(), 78);
-        const rowH = Math.max(8, descLines.length * 4.5 + 3.5);
-
-        if (y + rowH > 258) {
-          doc.addPage();
-          y = 20;
-          y = drawTableHeader(y);
-        }
-
-        if (index % 2 === 1) {
-          doc.setFillColor(248, 250, 252);
-          doc.rect(20, y, 170, rowH, 'F');
-        }
-        doc.setDrawColor(230, 234, 240);
-        doc.line(20, y + rowH, 190, y + rowH);
-
-        const q = parseFloat(item.qty);
-        const u = parseFloat(item.unit);
-        const lineSub = q * u;
-
-        doc.setFont('helvetica', 'normal');
-        doc.setFontSize(9);
-        doc.setTextColor(...darkRgb);
-        doc.text(String(index + 1), 23, y + 5.2);
-        doc.text(descLines, 32, y + 5.2);
-        doc.text(numFormatter.format(q), 124, y + 5.2, { align: 'right' });
-        doc.text(brlFormatter.format(u), 154, y + 5.2, { align: 'right' });
-        doc.setFont('helvetica', 'bold');
-        doc.text(brlFormatter.format(lineSub), 187, y + 5.2, { align: 'right' });
-
-        y += rowH;
-      });
-
-      y += 8;
-
-      // Verifica espaço para Bloco de Totais e Observações
-      const { subtotal, discountAmount, total } = computeTotals();
-      const notesText = notesInput.value.trim();
-      const wrappedNotes = notesText ? doc.splitTextToSize(notesText, 162) : [];
-      const neededHeight = 36 + (wrappedNotes.length > 0 ? wrappedNotes.length * 4.5 + 16 : 16);
-
-      if (y + neededHeight > 266) {
-        doc.addPage();
-        y = 24;
-      }
-
-      // Bloco de Totais alinhado à direita
-      doc.setFillColor(244, 246, 250);
-      doc.setDrawColor(220, 224, 232);
-      const totalsH = discountAmount > 0 ? 27 : 20;
-      doc.roundedRect(114, y, 76, totalsH, 2, 2, 'FD');
-
-      doc.setFont('helvetica', 'normal');
-      doc.setFontSize(9.5);
-      doc.setTextColor(...mutedRgb);
-      doc.text('Subtotal:', 118, y + 6.5);
-      doc.setTextColor(...darkRgb);
-      doc.text(brlFormatter.format(subtotal), 186, y + 6.5, { align: 'right' });
-
-      let totalRowY = y + 14.5;
-      if (discountAmount > 0) {
-        const rawDiscVal = parseFloat(discountValInput.value) || 0;
-        const discLabel =
-          discountType === 'percent' ? `Desconto (${numFormatter.format(rawDiscVal)}%):` : 'Desconto:';
-        doc.setTextColor(...mutedRgb);
-        doc.text(discLabel, 118, y + 12.5);
-        doc.setTextColor(185, 28, 28);
-        doc.text(`- ${brlFormatter.format(discountAmount)}`, 186, y + 12.5, { align: 'right' });
-        totalRowY = y + 21.5;
-      }
-
-      doc.setFont('helvetica', 'bold');
-      doc.setFontSize(11.5);
-      doc.setTextColor(...darkRgb);
-      doc.text('TOTAL:', 118, totalRowY);
-      doc.setTextColor(...primaryRgb);
-      doc.text(brlFormatter.format(total), 186, totalRowY, { align: 'right' });
-
-      y += totalsH + 9;
-
-      // Condições de pagamento e observações
-      doc.setFont('helvetica', 'bold');
-      doc.setFontSize(9.5);
-      doc.setTextColor(...darkRgb);
-      doc.text(`Forma de pagamento: ${paymentSelect.value}`, 20, y);
-
-      if (wrappedNotes.length > 0) {
-        y += 6.5;
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(9);
-        doc.setTextColor(...mutedRgb);
-        doc.text('Observações / condições:', 20, y);
-        y += 4.5;
-        doc.setFont('helvetica', 'normal');
-        doc.setTextColor(...darkRgb);
-        doc.text(wrappedNotes, 20, y);
-      }
-
-      // Rodapé e numeração de páginas
-      const totalPages = doc.getNumberOfPages();
+      const emissionBr = formatBrDate(isSimple ? getLocalDateKey() : dateInput.value);
       const qrDataUrl = includeF2Footer ? createLocalQrDataUrl('https://f2apps.com') : null;
 
-      for (let pageIdx = 1; pageIdx <= totalPages; pageIdx += 1) {
-        doc.setPage(pageIdx);
+      if (isSimple) {
+        // ============================================================
+        // MODO SIMPLES: Só Serviço(s) e Valor(es) + Identidade F2 APPS
+        // ============================================================
+        let y = 37;
+        doc.setFillColor(244, 246, 250);
         doc.setDrawColor(220, 224, 232);
-        doc.line(20, 275, 190, 275);
+        doc.roundedRect(20, y, 170, 16, 2.5, 2.5, 'FD');
+
+        // Detalhe lateral verde claro F2 APPS
+        doc.setFillColor(...F2_GREEN_SOFT);
+        doc.rect(20, y, 2.6, 16, 'F');
+
+        doc.setTextColor(...darkRgb);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(13.5);
+        doc.text('ORÇAMENTO', 27, y + 7.8);
 
         doc.setFont('helvetica', 'normal');
-        doc.setFontSize(8.2);
+        doc.setFontSize(9);
         doc.setTextColor(...mutedRgb);
+        doc.text('Documento gerado via CaixaPrática · F2 APPS', 27, y + 13);
 
-        if (includeF2Footer) {
-          doc.text('Gerado por F2APPS — f2apps.com | CaixaPrática', 20, 281.5);
-          doc.text(`Orçamento válido até ${validUntilBr}`, 20, 286);
-          if (qrDataUrl) {
-            doc.addImage(qrDataUrl, 'GIF', 176, 276.5, 13, 13);
-          }
-          if (totalPages > 1) {
-            doc.text(`Página ${pageIdx} de ${totalPages}`, qrDataUrl ? 172 : 190, 281.5, {
-              align: 'right',
-            });
-          }
-        } else {
-          const footerPro = [profNameInput.value.trim(), profPhoneInput.value.trim()]
-            .filter(Boolean)
-            .join(' · ');
-          doc.text(footerPro, 20, 281.5);
-          doc.text(`Orçamento válido até ${validUntilBr}`, 20, 286);
-          if (totalPages > 1) {
-            doc.text(`Página ${pageIdx} de ${totalPages}`, 190, 281.5, { align: 'right' });
-          }
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(9.5);
+        doc.setTextColor(...darkRgb);
+        doc.text(`Emitido em ${emissionBr}`, 185, y + 9.5, { align: 'right' });
+
+        y += 23;
+
+        function drawSimpleTableHeader(posY) {
+          doc.setFillColor(...darkRgb);
+          doc.rect(20, posY, 170, 9.5, 'F');
+          doc.setTextColor(255, 255, 255);
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(9.2);
+          doc.text('#', 24, posY + 6.2);
+          doc.text('Serviço', 34, posY + 6.2);
+          doc.text('Valor', 186, posY + 6.2, { align: 'right' });
+          return posY + 9.5;
         }
+
+        y = drawSimpleTableHeader(y);
+
+        items.forEach((item, index) => {
+          const descLines = doc.splitTextToSize(item.desc.trim(), 114);
+          const rowH = Math.max(9.5, descLines.length * 4.8 + 4.2);
+
+          if (y + rowH > 250) {
+            doc.addPage();
+            y = 22;
+            y = drawSimpleTableHeader(y);
+          }
+
+          if (index % 2 === 1) {
+            doc.setFillColor(248, 250, 252);
+            doc.rect(20, y, 170, rowH, 'F');
+          }
+          doc.setDrawColor(230, 234, 240);
+          doc.line(20, y + rowH, 190, y + rowH);
+
+          const u = parseFloat(item.unit);
+          doc.setFont('helvetica', 'normal');
+          doc.setFontSize(9.5);
+          doc.setTextColor(...mutedRgb);
+          doc.text(String(index + 1), 24, y + 6);
+
+          doc.setTextColor(...darkRgb);
+          doc.text(descLines, 34, y + 6);
+
+          doc.setFont('helvetica', 'bold');
+          doc.text(brlFormatter.format(u), 186, y + 6, { align: 'right' });
+
+          y += rowH;
+        });
+
+        y += 10;
+        if (y + 24 > 264) {
+          doc.addPage();
+          y = 24;
+        }
+
+        const { total } = computeTotals();
+
+        // Card de Total com paleta oficial F2 APPS
+        doc.setFillColor(244, 246, 250);
+        doc.setDrawColor(...darkRgb);
+        doc.roundedRect(108, y, 82, 20, 2.5, 2.5, 'FD');
+
+        doc.setFillColor(...F2_GREEN_SOFT);
+        doc.rect(108, y, 52, 1.5, 'F');
+        doc.setFillColor(...F2_YELLOW_SOFT);
+        doc.rect(160, y, 30, 1.5, 'F');
+
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(9.5);
+        doc.setTextColor(...mutedRgb);
+        doc.text('VALOR TOTAL', 113, y + 8.5);
+
+        doc.setFontSize(13.5);
+        doc.setTextColor(...darkRgb);
+        doc.text(brlFormatter.format(total), 185, y + 14.5, { align: 'right' });
+
+        drawF2Footer(doc, {
+          includeF2Footer: true,
+          validUntilBr: emissionBr,
+          isSimple: true,
+          qrDataUrl,
+        });
+
+        const firstServiceSlug = slugify(items[0]?.desc, 'servico');
+        const dateTag = getLocalDateKey().replace(/-/g, '');
+        doc.save(`orcamento-simples-${dateTag}-${firstServiceSlug}.pdf`);
+      } else {
+        // ============================================================
+        // MODO COMPLETO: Profissional, Cliente, Qtd, Desconto e Notas
+        // ============================================================
+        const quoteNumber = (numberInput.value || generateQuoteNumber()).trim();
+        const validDays = Math.max(1, parseInt(validityInput.value, 10) || 15);
+        const validUntilBr = computeValidUntilDate(dateInput.value, validDays);
+
+        let y = 36;
+        doc.setFillColor(244, 246, 250);
+        doc.setDrawColor(220, 224, 232);
+        doc.roundedRect(20, y, 170, 17, 2.5, 2.5, 'FD');
+
+        // Barra lateral nas cores da F2 APPS
+        doc.setFillColor(...F2_GREEN_SOFT);
+        doc.rect(20, y, 2.6, 17, 'F');
+
+        doc.setTextColor(...darkRgb);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(13);
+        doc.text(`ORÇAMENTO Nº ${quoteNumber}`, 26.5, y + 7.5);
+
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(9.2);
+        doc.setTextColor(...mutedRgb);
+        doc.text(`Emissão: ${emissionBr}   |   Validade: ${validDays} dias (até ${validUntilBr})`, 26.5, y + 13.5);
+
+        y += 24;
+
+        // Coluna esquerda: Profissional | Coluna direita: Cliente
+        const profLines = [profNameInput.value.trim()];
+        if (profPhoneInput.value.trim()) profLines.push(`Tel/WhatsApp: ${profPhoneInput.value.trim()}`);
+        if (profEmailInput.value.trim()) profLines.push(`E-mail: ${profEmailInput.value.trim()}`);
+        if (profCityInput.value.trim()) profLines.push(`Cidade: ${profCityInput.value.trim()}`);
+
+        const clientLines = [clientNameInput.value.trim() || 'Cliente não informado'];
+        if (clientContactInput.value.trim()) clientLines.push(`Contato: ${clientContactInput.value.trim()}`);
+
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(8.5);
+        doc.setTextColor(...accentRgb);
+        doc.text('DE (PROFISSIONAL)', 20, y);
+        doc.text('PARA (CLIENTE)', 110, y);
+
+        y += 4.5;
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(9.5);
+        doc.setTextColor(...darkRgb);
+
+        let profY = y;
+        for (const line of profLines) {
+          const wrapped = doc.splitTextToSize(line, 80);
+          doc.text(wrapped, 20, profY);
+          profY += wrapped.length * 4.5;
+        }
+
+        let clientY = y;
+        for (const line of clientLines) {
+          const wrapped = doc.splitTextToSize(line, 80);
+          doc.text(wrapped, 110, clientY);
+          clientY += wrapped.length * 4.5;
+        }
+
+        y = Math.max(profY, clientY) + 7;
+
+        function drawTableHeader(posY) {
+          doc.setFillColor(...darkRgb);
+          doc.rect(20, posY, 170, 8.5, 'F');
+          doc.setTextColor(255, 255, 255);
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(8.8);
+          doc.text('#', 23, posY + 5.7);
+          doc.text('Descrição', 32, posY + 5.7);
+          doc.text('Qtd', 124, posY + 5.7, { align: 'right' });
+          doc.text('Unit.', 154, posY + 5.7, { align: 'right' });
+          doc.text('Subtotal', 187, posY + 5.7, { align: 'right' });
+          return posY + 8.5;
+        }
+
+        y = drawTableHeader(y);
+
+        items.forEach((item, index) => {
+          const descLines = doc.splitTextToSize(item.desc.trim(), 78);
+          const rowH = Math.max(8, descLines.length * 4.5 + 3.5);
+
+          if (y + rowH > 256) {
+            doc.addPage();
+            y = 20;
+            y = drawTableHeader(y);
+          }
+
+          if (index % 2 === 1) {
+            doc.setFillColor(248, 250, 252);
+            doc.rect(20, y, 170, rowH, 'F');
+          }
+          doc.setDrawColor(230, 234, 240);
+          doc.line(20, y + rowH, 190, y + rowH);
+
+          const q = parseFloat(item.qty);
+          const u = parseFloat(item.unit);
+          const lineSub = q * u;
+
+          doc.setFont('helvetica', 'normal');
+          doc.setFontSize(9);
+          doc.setTextColor(...darkRgb);
+          doc.text(String(index + 1), 23, y + 5.2);
+          doc.text(descLines, 32, y + 5.2);
+          doc.text(numFormatter.format(q), 124, y + 5.2, { align: 'right' });
+          doc.text(brlFormatter.format(u), 154, y + 5.2, { align: 'right' });
+          doc.setFont('helvetica', 'bold');
+          doc.text(brlFormatter.format(lineSub), 187, y + 5.2, { align: 'right' });
+
+          y += rowH;
+        });
+
+        y += 8;
+
+        const { subtotal, discountAmount, total } = computeTotals();
+        const notesText = notesInput.value.trim();
+        const wrappedNotes = notesText ? doc.splitTextToSize(notesText, 162) : [];
+        const neededHeight = 36 + (wrappedNotes.length > 0 ? wrappedNotes.length * 4.5 + 16 : 16);
+
+        if (y + neededHeight > 264) {
+          doc.addPage();
+          y = 24;
+        }
+
+        doc.setFillColor(244, 246, 250);
+        doc.setDrawColor(220, 224, 232);
+        const totalsH = discountAmount > 0 ? 27 : 20;
+        doc.roundedRect(114, y, 76, totalsH, 2, 2, 'FD');
+
+        doc.setFillColor(...F2_GREEN_SOFT);
+        doc.rect(114, y, 48, 1.2, 'F');
+        doc.setFillColor(...F2_YELLOW_SOFT);
+        doc.rect(162, y, 28, 1.2, 'F');
+
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(9.5);
+        doc.setTextColor(...mutedRgb);
+        doc.text('Subtotal:', 118, y + 7);
+        doc.setTextColor(...darkRgb);
+        doc.text(brlFormatter.format(subtotal), 186, y + 7, { align: 'right' });
+
+        let totalRowY = y + 15;
+        if (discountAmount > 0) {
+          const rawDiscVal = parseFloat(discountValInput.value) || 0;
+          const discLabel =
+            discountType === 'percent' ? `Desconto (${numFormatter.format(rawDiscVal)}%):` : 'Desconto:';
+          doc.setTextColor(...mutedRgb);
+          doc.text(discLabel, 118, y + 13);
+          doc.setTextColor(185, 28, 28);
+          doc.text(`- ${brlFormatter.format(discountAmount)}`, 186, y + 13, { align: 'right' });
+          totalRowY = y + 22;
+        }
+
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(11.5);
+        doc.setTextColor(...darkRgb);
+        doc.text('TOTAL:', 118, totalRowY);
+        doc.setTextColor(...accentRgb);
+        doc.text(brlFormatter.format(total), 186, totalRowY, { align: 'right' });
+
+        y += totalsH + 9;
+
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(9.5);
+        doc.setTextColor(...darkRgb);
+        doc.text(`Forma de pagamento: ${paymentSelect.value}`, 20, y);
+
+        if (wrappedNotes.length > 0) {
+          y += 6.5;
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(9);
+          doc.setTextColor(...mutedRgb);
+          doc.text('Observações / condições:', 20, y);
+          y += 4.5;
+          doc.setFont('helvetica', 'normal');
+          doc.setTextColor(...darkRgb);
+          doc.text(wrappedNotes, 20, y);
+        }
+
+        drawF2Footer(doc, {
+          includeF2Footer,
+          validUntilBr,
+          isSimple: false,
+          qrDataUrl,
+        });
+
+        const fileNumSlug = slugify(quoteNumber, 'orcamento');
+        const clientSlug = slugify(clientNameInput.value, 'cliente');
+        doc.save(`orcamento-${fileNumSlug}-${clientSlug}.pdf`);
       }
 
-      const fileNumSlug = slugify(quoteNumber, 'orcamento');
-      const clientSlug = slugify(clientNameInput.value, 'cliente');
-      doc.save(`orcamento-${fileNumSlug}-${clientSlug}.pdf`);
       showToast('PDF gerado! Nenhum dado foi enviado.');
     } catch (err) {
       console.error('Erro ao gerar PDF:', err);
@@ -2232,16 +2537,18 @@ function setupGeradorOrcamento() {
   });
 
   // Inicialização do estado em memória + verificação apenas do status de licença
+  setQuoteMode('simples');
   resetQuoteForm();
   getLicenseApi()
     .then((api) => api.getActiveLicense())
     .then((active) => applyPlanUI(active))
     .catch(() => applyPlanUI(null));
 
-  // Pré-carrega o gerador de PDF em segundo plano quando online para o SW cachear para uso offline
+  // Pré-carrega o gerador de PDF e a logo F2APPS em segundo plano para funcionar offline
   if (navigator.onLine) {
     const idleFn = window.requestIdleCallback || ((cb) => setTimeout(cb, 800));
     idleFn(() => {
+      loadF2WhiteLogo().catch(() => {});
       loadExternalScript('https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js').catch(
         () => {}
       );

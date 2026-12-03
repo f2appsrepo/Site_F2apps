@@ -1,5 +1,5 @@
 // CaixaPrática — Service Worker (Offline-first multi-page PWA)
-const CACHE_NAME = 'caixapratica-v4';
+const CACHE_NAME = 'caixapratica-v5';
 
 const APP_SHELL_URLS = [
   '/caixa-pratica/',
@@ -10,6 +10,7 @@ const APP_SHELL_URLS = [
   '/caixa-pratica/icon.svg',
   '/caixa-pratica/icon-maskable.svg',
   '/caixa-pratica/manifest.webmanifest',
+  '/assets/aistudio/Branca_92f6e2e5.png',
   '/caixa-pratica/rateio/',
   '/caixa-pratica/termometro-humor/',
   '/caixa-pratica/ultima-vez/',

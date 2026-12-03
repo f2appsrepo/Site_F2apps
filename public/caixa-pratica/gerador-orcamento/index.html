@@ -130,76 +130,102 @@
           </div>
         </div>
 
-        <!-- Barra de Versão Grátis / Pro (sem backend) -->
-        <div class="cp-orcamento-modebar">
-          <div>
-            <strong id="orc-plan-badge" style="font-size: 0.92rem; color: var(--cp-accent);">
-              Versão Grátis · Marca F2APPS inclusa
-            </strong>
-            <div style="font-size: 0.78rem; color: var(--cp-muted);">
-              Uso gratuito completo. A versão Pro libera logotipo próprio, cores personalizadas e remoção do rodapé.
-            </div>
-          </div>
-          <div class="cp-btn-row">
-            <button id="orc-unlock-open-btn" type="button" class="cp-secondary-btn" style="min-height: 38px; padding: 6px 12px; font-size: 0.82rem;">
-              🔑 Desbloquear Pro
-            </button>
-            <button id="orc-lock-reset-btn" type="button" class="cp-secondary-btn" hidden style="min-height: 38px; padding: 6px 12px; font-size: 0.82rem;">
-              Remover licença
-            </button>
-          </div>
+        <!-- Seletor de modelo: Simples ou Completo -->
+        <div class="cp-orcamento-type-tabs" role="group" aria-label="Tipo de orçamento">
+          <button
+            id="orc-mode-simple-btn"
+            type="button"
+            class="cp-orcamento-type-card"
+            data-orc-quote-mode="simples"
+            aria-pressed="true"
+          >
+            <span class="cp-orcamento-type-title">⚡ Orçamento Simples</span>
+            <span class="cp-orcamento-type-desc">Só o serviço e o valor. Rápido e direto, nada além.</span>
+          </button>
+          <button
+            id="orc-mode-complete-btn"
+            type="button"
+            class="cp-orcamento-type-card"
+            data-orc-quote-mode="completo"
+            aria-pressed="false"
+          >
+            <span class="cp-orcamento-type-title">📋 Orçamento Completo</span>
+            <span class="cp-orcamento-type-desc">Com dados do profissional, cliente, validade, descontos e marca Pro.</span>
+          </button>
         </div>
 
-        <!-- Personalização Pro (apenas em memória para logo e cores) -->
-        <div id="orc-pro-panel" class="cp-orcamento-pro-panel" data-locked="true">
-          <div class="cp-orcamento-block-title" style="margin-bottom: 10px;">
-            <span>🎨 Personalização da Marca (Versão Pro)</span>
-            <span id="orc-pro-status-pill" class="cp-micro-badge">BLOQUEADO NO GRÁTIS</span>
-          </div>
-
-          <div class="cp-form-grid cols-2">
-            <div class="cp-field">
-              <label for="orc-logo-input" class="cp-label">Seu logotipo (apenas no PDF atual)</label>
-              <input
-                id="orc-logo-input"
-                type="file"
-                accept="image/png,image/jpeg,image/webp"
-                class="cp-input"
-                disabled
-                style="padding: 8px 10px;"
-              />
-              <div class="cp-btn-row" style="align-items: center; margin-top: 6px;">
-                <img id="orc-logo-preview" class="cp-logo-preview" alt="Pré-visualização do logotipo" hidden />
-                <button id="orc-logo-clear-btn" type="button" class="cp-secondary-btn" hidden style="min-height: 34px; padding: 4px 10px; font-size: 0.78rem;">
-                  Remover logo
-                </button>
+        <div id="orc-pro-wrapper" hidden>
+          <!-- Barra de Versão Grátis / Pro (sem backend) -->
+          <div class="cp-orcamento-modebar">
+            <div>
+              <strong id="orc-plan-badge" style="font-size: 0.92rem; color: var(--cp-accent);">
+                Versão Grátis · Marca F2APPS inclusa
+              </strong>
+              <div style="font-size: 0.78rem; color: var(--cp-muted);">
+                Uso gratuito completo. A versão Pro libera logotipo próprio, cores personalizadas e remoção do rodapé.
               </div>
             </div>
+            <div class="cp-btn-row">
+              <button id="orc-unlock-open-btn" type="button" class="cp-secondary-btn" style="min-height: 38px; padding: 6px 12px; font-size: 0.82rem;">
+                🔑 Desbloquear Pro
+              </button>
+              <button id="orc-lock-reset-btn" type="button" class="cp-secondary-btn" hidden style="min-height: 38px; padding: 6px 12px; font-size: 0.82rem;">
+                Remover licença
+              </button>
+            </div>
+          </div>
 
-            <div class="cp-field">
-              <span class="cp-label">Cores personalizadas do PDF</span>
-              <div class="cp-btn-row" style="align-items: center;">
-                <label class="cp-btn-row" style="align-items: center; font-size: 0.82rem;">
-                  <span>Primária</span>
-                  <input id="orc-color-primary" type="color" value="#00C9A7" class="cp-color-input" disabled />
-                </label>
-                <label class="cp-btn-row" style="align-items: center; font-size: 0.82rem;">
-                  <span>Secundária</span>
-                  <input id="orc-color-secondary" type="color" value="#7C3AED" class="cp-color-input" disabled />
-                </label>
+          <!-- Personalização Pro (apenas em memória para logo e cores) -->
+          <div id="orc-pro-panel" class="cp-orcamento-pro-panel" data-locked="true">
+            <div class="cp-orcamento-block-title" style="margin-bottom: 10px;">
+              <span>🎨 Personalização da Marca (Versão Pro)</span>
+              <span id="orc-pro-status-pill" class="cp-micro-badge">BLOQUEADO NO GRÁTIS</span>
+            </div>
+
+            <div class="cp-form-grid cols-2">
+              <div class="cp-field">
+                <label for="orc-logo-input" class="cp-label">Seu logotipo (apenas no PDF atual)</label>
+                <input
+                  id="orc-logo-input"
+                  type="file"
+                  accept="image/png,image/jpeg,image/webp"
+                  class="cp-input"
+                  disabled
+                  style="padding: 8px 10px;"
+                />
+                <div class="cp-btn-row" style="align-items: center; margin-top: 6px;">
+                  <img id="orc-logo-preview" class="cp-logo-preview" alt="Pré-visualização do logotipo" hidden />
+                  <button id="orc-logo-clear-btn" type="button" class="cp-secondary-btn" hidden style="min-height: 34px; padding: 4px 10px; font-size: 0.78rem;">
+                    Remover logo
+                  </button>
+                </div>
+              </div>
+
+              <div class="cp-field">
+                <span class="cp-label">Cores personalizadas do PDF</span>
+                <div class="cp-btn-row" style="align-items: center;">
+                  <label class="cp-btn-row" style="align-items: center; font-size: 0.82rem;">
+                    <span>Verde / Primária</span>
+                    <input id="orc-color-primary" type="color" value="#00C9A7" class="cp-color-input" disabled />
+                  </label>
+                  <label class="cp-btn-row" style="align-items: center; font-size: 0.82rem;">
+                    <span>Azul escuro / Secundária</span>
+                    <input id="orc-color-secondary" type="color" value="#171A3B" class="cp-color-input" disabled />
+                  </label>
+                </div>
               </div>
             </div>
           </div>
         </div>
 
         <form id="orc-form" novalidate>
-          <!-- 1. Dados do profissional -->
-          <div class="cp-orcamento-block">
+          <!-- 1. Dados do profissional (somente Completo) -->
+          <div id="orc-prof-block" class="cp-orcamento-block" hidden>
             <h2 class="cp-orcamento-block-title">1. Dados do profissional</h2>
             <div class="cp-form-grid cols-2">
               <div class="cp-field">
                 <label for="orc-prof-name" class="cp-label">Nome ou empresa *</label>
-                <input id="orc-prof-name" type="text" placeholder="Ex.: Carlos Elétrica & Manutenção" class="cp-input" required />
+                <input id="orc-prof-name" type="text" placeholder="Ex.: Carlos Elétrica & Manutenção" class="cp-input" />
                 <p id="orc-prof-name-err" class="cp-field-error" hidden></p>
               </div>
               <div class="cp-field">
@@ -217,8 +243,8 @@
             </div>
           </div>
 
-          <!-- 2. Dados do cliente -->
-          <div class="cp-orcamento-block">
+          <!-- 2. Dados do cliente (somente Completo) -->
+          <div id="orc-client-block" class="cp-orcamento-block" hidden>
             <h2 class="cp-orcamento-block-title">2. Dados do cliente</h2>
             <div class="cp-form-grid cols-2">
               <div class="cp-field">
@@ -232,8 +258,8 @@
             </div>
           </div>
 
-          <!-- 3. Dados do orçamento -->
-          <div class="cp-orcamento-block">
+          <!-- 3. Dados do orçamento (somente Completo) -->
+          <div id="orc-meta-block" class="cp-orcamento-block" hidden>
             <h2 class="cp-orcamento-block-title">3. Dados do orçamento</h2>
             <div class="cp-form-grid cols-3">
               <div class="cp-field">
@@ -251,20 +277,20 @@
             </div>
           </div>
 
-          <!-- 4. Itens do serviço -->
+          <!-- 4. Itens / Serviços (Simples e Completo) -->
           <div class="cp-orcamento-block">
             <div class="cp-orcamento-block-title">
-              <h2 style="margin: 0; font-size: inherit;">4. Itens do serviço *</h2>
+              <h2 id="orc-items-title" style="margin: 0; font-size: inherit;">Serviço e valor *</h2>
               <button id="orc-add-item-btn" type="button" class="cp-secondary-btn" style="min-height: 36px; padding: 6px 12px; font-size: 0.82rem;">
-                ➕ Adicionar item
+                ➕ Adicionar serviço
               </button>
             </div>
             <div id="orc-items-list" class="cp-orcamento-items"></div>
             <p id="orc-items-err" class="cp-field-error" hidden></p>
           </div>
 
-          <!-- 5. Extras e Pagamento -->
-          <div class="cp-orcamento-block">
+          <!-- 5. Extras e Pagamento (somente Completo) -->
+          <div id="orc-extras-block" class="cp-orcamento-block" hidden>
             <h2 class="cp-orcamento-block-title">5. Desconto, pagamento e observações</h2>
             <div class="cp-form-grid cols-2">
               <div class="cp-field">
@@ -307,7 +333,7 @@
           </div>
 
           <!-- 6. Rodapé e Resumo -->
-          <div class="cp-toggle-row" style="margin-top: 16px;">
+          <div id="orc-brand-toggle-row" class="cp-toggle-row" style="margin-top: 16px;" hidden>
             <div>
               <label for="orc-include-brand" class="cp-label" style="cursor: pointer;">Incluir marca F2APPS no rodapé</label>
               <div id="orc-brand-help" style="font-size: 0.78rem; color: var(--cp-muted);">
@@ -321,11 +347,11 @@
           </div>
 
           <div class="cp-orcamento-summary" aria-live="polite">
-            <div class="cp-orcamento-summary-row">
+            <div id="orc-summary-subtotal-row" class="cp-orcamento-summary-row" hidden>
               <span>Subtotal dos itens</span>
               <strong id="orc-subtotal-display">R$ 0,00</strong>
             </div>
-            <div class="cp-orcamento-summary-row">
+            <div id="orc-summary-discount-row" class="cp-orcamento-summary-row" hidden>
               <span>Desconto aplicado</span>
               <strong id="orc-discount-display">- R$ 0,00</strong>
             </div>
@@ -340,11 +366,11 @@
           </div>
 
           <div class="cp-btn-row" style="margin-top: 20px;">
-            <button id="orc-generate-btn" type="submit" class="cp-gradient-btn" style="flex: 1; min-width: 220px;">
+            <button id="orc-generate-btn" type="submit" class="cp-gradient-btn cp-orcamento-generate-btn" style="flex: 1; min-width: 220px;">
               📄 Gerar Orçamento PDF
             </button>
             <button id="orc-reset-btn" type="button" class="cp-secondary-btn">
-              🔄 Novo orçamento
+              🔄 Limpar
             </button>
           </div>
         </form>

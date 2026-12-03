@@ -1335,6 +1335,66 @@ a {
 /* ============================================================
    MICRO-APP 8: GERADOR DE ORÇAMENTO EM PDF (.cp-orcamento-*)
    ============================================================ */
+.cp-orcamento-type-tabs {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+@media (min-width: 640px) {
+  .cp-orcamento-type-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.cp-orcamento-type-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--cp-border-strong);
+  background: var(--cp-input);
+  color: var(--cp-text);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--cp-transition), background-color var(--cp-transition), transform var(--cp-transition);
+}
+
+.cp-orcamento-type-card:hover {
+  border-color: rgba(127, 198, 164, 0.7);
+  background: rgba(23, 26, 59, 0.45);
+}
+
+.cp-orcamento-type-card[aria-pressed="true"] {
+  border-color: #7fc6a4;
+  background: linear-gradient(135deg, rgba(0, 201, 167, 0.16) 0%, rgba(23, 26, 59, 0.75) 100%);
+  box-shadow: 0 0 0 1px rgba(127, 198, 164, 0.35);
+}
+
+.cp-orcamento-type-title {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.cp-orcamento-type-desc {
+  font-size: 0.79rem;
+  color: var(--cp-muted);
+  line-height: 1.4;
+}
+
+.cp-orcamento-generate-btn {
+  background: linear-gradient(135deg, #00a88e 0%, #171a3b 100%);
+  box-shadow: 0 10px 22px -10px rgba(23, 26, 59, 0.85);
+}
+
+.cp-orcamento-generate-btn:hover {
+  box-shadow: 0 14px 28px -10px rgba(0, 201, 167, 0.45);
+}
+
 .cp-orcamento-modebar {
   display: flex;
   flex-wrap: wrap;
@@ -1386,6 +1446,11 @@ a {
 @media (min-width: 768px) {
   .cp-orcamento-item-row {
     grid-template-columns: minmax(0, 2.3fr) 90px 130px 120px auto;
+    align-items: end;
+  }
+
+  .cp-orcamento-item-row.is-simple {
+    grid-template-columns: minmax(0, 2.6fr) 170px auto;
     align-items: end;
   }
 }
