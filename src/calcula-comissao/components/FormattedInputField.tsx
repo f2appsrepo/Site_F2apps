@@ -55,7 +55,6 @@ export function FormattedInputField({
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    // Allow digits, comma, dot, minus (to catch negative input validation clearly), spaces, R$, %
     const sanitized = e.target.value.replace(/[^0-9.,\-R$\s%]/gi, '');
     onChange(sanitized);
   };
@@ -70,9 +69,12 @@ export function FormattedInputField({
     <div className="space-y-1.5">
       <label
         htmlFor={id}
-        className="flex items-center gap-1.5 text-sm font-semibold text-[#171A3B]"
+        className="flex items-center gap-1.5 text-sm font-semibold text-[#171A3B] dark:text-[#F3F4F6]"
       >
-        <Icon className="h-4 w-4 text-slate-400" aria-hidden="true" />
+        <Icon
+          className="h-4 w-4 text-slate-400 dark:text-slate-400"
+          aria-hidden="true"
+        />
         <span>{label}</span>
       </label>
 
@@ -91,19 +93,19 @@ export function FormattedInputField({
           placeholder={placeholder}
           aria-invalid={Boolean(error)}
           aria-describedby={describedBy || undefined}
-          className={`min-h-[48px] w-full rounded-xl border bg-white px-4 py-3 font-mono text-base font-medium text-[#171A3B] tabular-nums transition-colors placeholder:font-sans placeholder:text-sm placeholder:font-normal placeholder:text-slate-400 focus:outline-none ${
+          className={`min-h-[48px] w-full rounded-xl border bg-white px-4 py-3 font-mono text-base font-medium text-[#171A3B] tabular-nums transition-colors placeholder:font-sans placeholder:text-sm placeholder:font-normal placeholder:text-slate-400 focus:outline-none dark:bg-[#11141C] dark:text-[#F3F4F6] dark:placeholder:text-slate-500 ${
             mode === 'percent' && isFocused ? 'pr-12' : 'pr-4'
           } ${
             error
-              ? 'border-red-500 bg-red-50/30 focus:border-red-600 focus:ring-2 focus:ring-red-100'
-              : 'border-slate-200 hover:border-slate-300 focus:border-[#171A3B] focus:ring-2 focus:ring-[#171A3B]/10'
+              ? 'border-red-500 bg-red-50/30 focus:border-red-600 focus:ring-2 focus:ring-red-100 dark:border-red-400 dark:bg-red-950/20 dark:focus:ring-red-900/30'
+              : 'border-slate-200 hover:border-slate-300 focus:border-[#171A3B] focus:ring-2 focus:ring-[#171A3B]/10 dark:border-white/15 dark:hover:border-white/25 dark:focus:border-[#00C9A7] dark:focus:ring-[#00C9A7]/20'
           }`}
         />
 
         {mode === 'percent' && (
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 right-3.5 flex items-center text-sm font-semibold text-slate-400"
+            className="pointer-events-none absolute inset-y-0 right-3.5 flex items-center text-sm font-semibold text-slate-400 dark:text-slate-400"
           >
             %
           </span>
@@ -111,11 +113,15 @@ export function FormattedInputField({
       </div>
 
       {error ? (
-        <p id={errorId} role="alert" className="text-xs font-medium text-red-600">
+        <p
+          id={errorId}
+          role="alert"
+          className="text-xs font-medium text-red-600 dark:text-red-400"
+        >
           {error}
         </p>
       ) : helperText ? (
-        <p id={helperId} className="text-xs text-slate-500">
+        <p id={helperId} className="text-xs text-slate-500 dark:text-slate-400">
           {helperText}
         </p>
       ) : null}

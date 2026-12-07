@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where([data-cp-theme="dark"], [data-cp-theme="dark"] *));
+
 @theme {
   --color-f2-navy: #171A3B;
   --color-f2-navy-deep: #10122B;
@@ -17,7 +19,14 @@
     font-family: var(--font-sans);
     color: #0F172A;
     background-color: #F8FAFC;
+    color-scheme: light;
     scroll-behavior: smooth;
+  }
+
+  html[data-cp-theme="dark"] {
+    color: #F3F4F6;
+    background-color: #0F1115;
+    color-scheme: dark;
   }
 
   h1, h2, h3, h4 {

@@ -44,6 +44,89 @@ function initConnectivityBadge() {
   update();
 }
 
+const THEME_STORAGE_KEY = 'cp-theme';
+
+function getStoredTheme() {
+  try {
+    const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
+    return saved === 'light' || saved === 'dark' ? saved : 'dark';
+  } catch {
+    return 'dark';
+  }
+}
+
+function saveTheme(theme) {
+  try {
+    window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+  } catch {
+    // Ignore when storage is blocked
+  }
+}
+
+function applyThemeToDocument(theme) {
+  const normalized = theme === 'light' ? 'light' : 'dark';
+  document.documentElement.dataset.cpTheme = normalized;
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) {
+    metaTheme.setAttribute('content', normalized === 'light' ? '#f8fafc' : '#0f1115');
+  }
+  return normalized;
+}
+
+function initThemeToggle() {
+  let currentTheme = applyThemeToDocument(getStoredTheme());
+  const topbarRight = document.querySelector('.cp-topbar-right');
+  if (!topbarRight) return;
+
+  let toggleBtn = document.getElementById('btn-theme-toggle');
+  if (!toggleBtn) {
+    toggleBtn = document.createElement('button');
+    toggleBtn.id = 'btn-theme-toggle';
+    toggleBtn.type = 'button';
+    toggleBtn.className = 'cp-theme-btn';
+    const networkStatus = document.getElementById('network-status');
+    if (networkStatus && networkStatus.parentNode === topbarRight) {
+      topbarRight.insertBefore(toggleBtn, networkStatus);
+    } else {
+      topbarRight.prepend(toggleBtn);
+    }
+  }
+
+  const sunSvg =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>';
+  const moonSvg =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+
+  const renderButton = () => {
+    const isLight = currentTheme === 'light';
+    toggleBtn.setAttribute(
+      'aria-label',
+      isLight ? 'Alternar para tema escuro' : 'Alternar para tema claro'
+    );
+    toggleBtn.setAttribute('aria-pressed', String(isLight));
+    toggleBtn.title = isLight ? 'Ativar tema escuro' : 'Ativar tema claro';
+    toggleBtn.innerHTML = `${isLight ? moonSvg : sunSvg}<span class="cp-theme-btn-label">${
+      isLight ? 'Escuro' : 'Claro'
+    }</span>`;
+  };
+
+  renderButton();
+
+  toggleBtn.addEventListener('click', () => {
+    currentTheme = currentTheme === 'light' ? 'dark' : 'light';
+    applyThemeToDocument(currentTheme);
+    saveTheme(currentTheme);
+    renderButton();
+  });
+
+  window.addEventListener('storage', (event) => {
+    if (event.key === THEME_STORAGE_KEY && (event.newValue === 'light' || event.newValue === 'dark')) {
+      currentTheme = applyThemeToDocument(event.newValue);
+      renderButton();
+    }
+  });
+}
+
 function initPWA() {
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker
@@ -396,7 +479,7 @@ function setupMood() {
       text.setAttribute('x', '300');
       text.setAttribute('y', '70');
       text.setAttribute('text-anchor', 'middle');
-      text.setAttribute('fill', '#9ca3af');
+      text.setAttribute('fill', 'var(--cp-muted)');
       text.setAttribute('font-size', '13');
       text.textContent = 'Registre seu primeiro dia para visualizar o gráfico.';
       svg.appendChild(text);
@@ -2717,8 +2800,6 @@ function setupCalculadoraImc() {
     resultCard.dataset.level = info.level;
     imcValueEl.textContent = oneDecFormatter.format(imc);
     categoryBadge.textContent = info.label;
-    categoryBadge.style.background = info.badgeBg;
-    categoryBadge.style.color = info.badgeColor;
 
     healthyRangeEl.textContent = `${oneDecFormatter.format(minKg)} kg – ${oneDecFormatter.format(maxKg)} kg`;
     formulaDisplayEl.textContent = `${oneDecFormatter.format(weight)} ÷ ${numFormatter.format(heightM)}²`;
@@ -2764,6 +2845,7 @@ function setupCalculadoraImc() {
 /* ------------------------------------------------------------
    BOOTSTRAP POR PÁGINA
    ------------------------------------------------------------ */
+initThemeToggle();
 initConnectivityBadge();
 initPWA();
 
