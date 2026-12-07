@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Free Online BMI Calculator (WHO Scale) | CaixaPrática</title>
+    <meta
+      name="description"
+      content="Calculate your Body Mass Index accurately, see your WHO classification, discover your healthy weight range, and view the visual scale. 100% private and offline."
+    />
+    <link rel="canonical" href="https://f2apps.com/en/caixa-pratica/calculadora-imc" />
+    <link rel="alternate" hreflang="pt-BR" href="https://f2apps.com/caixa-pratica/calculadora-imc" />
+    <link rel="alternate" hreflang="en" href="https://f2apps.com/en/caixa-pratica/calculadora-imc" />
+    <link rel="alternate" hreflang="es" href="https://f2apps.com/es/caixa-pratica/calculadora-imc" />
+    <link rel="alternate" hreflang="x-default" href="https://f2apps.com/caixa-pratica/calculadora-imc" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="pt_BR" />
+    <meta property="og:locale:alternate" content="es_ES" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CaixaPrática — F2APPS" />
+    <meta property="og:title" content="Free Online BMI Calculator (WHO Scale) | CaixaPrática" />
+    <meta
+      property="og:description"
+      content="Find your Body Mass Index, healthy weight range in kg, and WHO category chart in seconds with no sign-up or data saved."
+    />
+    <meta property="og:url" content="https://f2apps.com/en/caixa-pratica/calculadora-imc" />
+    <meta property="og:image" content="https://f2apps.com/og/caixa-pratica-calculadora-imc.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free Online BMI Calculator (WHO Scale) | CaixaPrática" />
+    <meta
+      name="twitter:description"
+      content="Free BMI calculator with WHO visual bar and healthy weight range. Full privacy and offline support."
+    />
+    <meta name="theme-color" content="#00C9A7" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="CaixaPrática" />
+    <link rel="manifest" href="/caixa-pratica/manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="/caixa-pratica/icon.svg" />
+    <script>(function(){try{var t=localStorage.getItem('cp-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.cpTheme=t;}}catch(e){}})();</script>
+    <link rel="stylesheet" href="/caixa-pratica/styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Online BMI Calculator — CaixaPrática",
+            "url": "https://f2apps.com/en/caixa-pratica/calculadora-imc",
+            "applicationCategory": "HealthApplication",
+            "operatingSystem": "All",
+            "browserRequirements": "Works offline in the browser without storing personal data.",
+            "inLanguage": "en",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How is BMI calculated?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Body Mass Index is calculated by dividing weight in kilograms by height in meters squared: BMI = weight / (height × height)."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What BMI range does the WHO consider normal?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "For adults, the World Health Organization classifies a BMI between 18.5 and 24.9 kg/m² as normal weight."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Are my weight and height ever stored?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. CaixaPrática's BMI Calculator processes everything strictly in temporary tab memory and wipes it when you close or refresh."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "F2APPS", "item": "https://f2apps.com/en" },
+              { "@type": "ListItem", "position": 2, "name": "CaixaPrática", "item": "https://f2apps.com/en/caixa-pratica" },
+              { "@type": "ListItem", "position": 3, "name": "BMI Calculator", "item": "https://f2apps.com/en/caixa-pratica/calculadora-imc" }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+
+  <body data-cp-page="calculadora-imc">
+    <header class="cp-topbar">
+      <div class="cp-topbar-inner">
+        <div class="cp-topbar-left">
+          <a href="/en/caixa-pratica/" class="cp-back-btn" aria-label="Back to CaixaPrática hub">← Back</a>
+          <a href="/en/caixa-pratica/" class="cp-brand-tag">CaixaPrática</a>
+        </div>
+        <div class="cp-topbar-right">
+          <div id="cp-lang-switch" class="cp-lang-switch" role="group" aria-label="Language">
+            <a class="cp-lang-link" href="/caixa-pratica/calculadora-imc/" hreflang="pt-BR" lang="pt-BR" title="Português">PT</a>
+            <a class="cp-lang-link" href="/en/caixa-pratica/calculadora-imc/" hreflang="en" lang="en" title="English" aria-current="page">EN</a>
+            <a class="cp-lang-link" href="/es/caixa-pratica/calculadora-imc/" hreflang="es" lang="es" title="Español">ES</a>
+          </div>
+          <span id="network-status" class="cp-status-indicator" data-online="true" aria-live="polite">Online</span>
+          <button id="btn-install-pwa" type="button" class="cp-install-btn" hidden>Install app</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="cp-container">
+      <nav aria-label="Breadcrumb" class="cp-breadcrumb">
+        <a href="/en/">F2APPS</a>
+        <span aria-hidden="true">›</span>
+        <a href="/en/caixa-pratica/">CaixaPrática</a>
+        <span aria-hidden="true">›</span>
+        <span aria-current="page">BMI calculator</span>
+      </nav>
+
+      <section class="cp-view cp-panel">
+        <div class="cp-privacy-banner" role="note">
+          <span>🔒 This app saves nothing. Your data exists only while this screen is open.</span>
+          <span class="cp-privacy-seal">🔒 100% local — no data leaves your device</span>
+        </div>
+
+        <div class="cp-panel-header">
+          <span class="cp-app-icon" aria-hidden="true">⚖️</span>
+          <div>
+            <h1>BMI calculator</h1>
+            <p>Body Mass Index based on World Health Organization (WHO) bands</p>
+          </div>
+        </div>
+
+        <form id="imc-form" novalidate>
+          <div class="cp-form-grid cols-2">
+            <div class="cp-field">
+              <label for="imc-weight" class="cp-label">Weight (kg)</label>
+              <input
+                id="imc-weight"
+                type="number"
+                min="1"
+                max="400"
+                step="0.1"
+                inputmode="decimal"
+                placeholder="e.g. 72.5"
+                value="72"
+                class="cp-input"
+                required
+              />
+              <p id="imc-weight-err" class="cp-field-error" hidden></p>
+            </div>
+
+            <div class="cp-field">
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+                <label id="imc-height-label" for="imc-height" class="cp-label">Height (cm)</label>
+                <div class="cp-btn-row" role="group" aria-label="Height unit">
+                  <button type="button" class="cp-chip-btn active" data-imc-unit="cm" aria-pressed="true" style="min-height: 28px; padding: 2px 10px; font-size: 0.78rem;">cm</button>
+                  <button type="button" class="cp-chip-btn" data-imc-unit="m" aria-pressed="false" style="min-height: 28px; padding: 2px 10px; font-size: 0.78rem;">m</button>
+                </div>
+              </div>
+              <input
+                id="imc-height"
+                type="number"
+                min="0.4"
+                max="260"
+                step="any"
+                inputmode="decimal"
+                placeholder="e.g. 175"
+                value="175"
+                class="cp-input"
+                required
+              />
+              <p id="imc-height-err" class="cp-field-error" hidden></p>
+            </div>
+
+            <div class="cp-field">
+              <label for="imc-age" class="cp-label">Age (optional, years)</label>
+              <input id="imc-age" type="number" min="2" max="120" step="1" inputmode="numeric" placeholder="e.g. 32" class="cp-input" />
+            </div>
+
+            <div class="cp-field">
+              <label for="imc-sex" class="cp-label">Sex (optional context)</label>
+              <select id="imc-sex" class="cp-select">
+                <option value="">Prefer not to say</option>
+                <option value="female">Female</option>
+                <option value="male">Male</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="margin-top: 20px;">
+            <button id="imc-calc-btn" type="submit" class="cp-gradient-btn" style="width: 100%;">
+              ⚖️ Calculate BMI
+            </button>
+          </div>
+        </form>
+
+        <!-- Dynamic Result -->
+        <div id="imc-result-card" class="cp-imc-result-card" data-level="normal" aria-live="polite" hidden>
+          <span class="cp-result-main-label">Your Body Mass Index</span>
+          <p class="cp-result-main-value" id="imc-value">23.5</p>
+          <span id="imc-category-badge" class="cp-imc-badge">Normal weight</span>
+
+          <div class="cp-metrics-grid" style="margin-top: 16px;">
+            <div class="cp-metric-card">
+              <span>Healthy weight range (WHO)</span>
+              <strong id="imc-healthy-range">56.7 kg – 76.3 kg</strong>
+            </div>
+            <div class="cp-metric-card">
+              <span>Formula applied</span>
+              <strong id="imc-formula-display">72 ÷ 1.75²</strong>
+            </div>
+          </div>
+
+          <p id="imc-context-note" style="margin: 12px 0 0; font-size: 0.84rem; color: var(--cp-muted);" hidden></p>
+
+          <!-- Horizontal visual scale -->
+          <div class="cp-imc-scale-wrap" aria-label="BMI position on the WHO scale">
+            <div class="cp-imc-scale-bar">
+              <div class="cp-imc-seg-under" title="Underweight (&lt; 18.5)"></div>
+              <div class="cp-imc-seg-normal" title="Normal weight (18.5 – 24.9)"></div>
+              <div class="cp-imc-seg-over" title="Overweight (25.0 – 29.9)"></div>
+              <div class="cp-imc-seg-ob1" title="Obesity Class I (30.0 – 34.9)"></div>
+              <div class="cp-imc-seg-ob2" title="Obesity Class II (35.0 – 39.9)"></div>
+              <div class="cp-imc-seg-ob3" title="Obesity Class III (&ge; 40.0)"></div>
+            </div>
+            <div class="cp-imc-marker">
+              <div id="imc-marker-pin" class="cp-imc-marker-pin" style="left: 35%;"></div>
+            </div>
+            <div class="cp-imc-scale-labels">
+              <span>12</span>
+              <span>18.5</span>
+              <span>25</span>
+              <span>30</span>
+              <span>35</span>
+              <span>40+</span>
+            </div>
+          </div>
+
+          <div style="margin-top: 18px;">
+            <button id="imc-copy-btn" type="button" class="cp-secondary-btn">📋 Copy result</button>
+          </div>
+
+          <p class="cp-imc-disclaimer">
+            ⚠️ BMI is a general screening indicator and does not replace medical advice. Consult a healthcare professional.
+          </p>
+        </div>
+
+        <!-- WHO Table Accordion -->
+        <div style="margin-top: 22px;">
+          <details class="cp-faq-item">
+            <summary>📊 View full WHO BMI classification table (Adults)</summary>
+            <div class="cp-table-scroll" style="margin-top: 12px;">
+              <table class="cp-table" style="min-width: 340px;">
+                <thead>
+                  <tr>
+                    <th>BMI Range (kg/m²)</th>
+                    <th>WHO Classification</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Below 18.5</td>
+                    <td>Underweight</td>
+                  </tr>
+                  <tr>
+                    <td>18.5 to 24.9</td>
+                    <td>Normal weight</td>
+                  </tr>
+                  <tr>
+                    <td>25.0 to 29.9</td>
+                    <td>Overweight</td>
+                  </tr>
+                  <tr>
+                    <td>30.0 to 34.9</td>
+                    <td>Obesity Class I</td>
+                  </tr>
+                  <tr>
+                    <td>35.0 to 39.9</td>
+                    <td>Obesity Class II</td>
+                  </tr>
+                  <tr>
+                    <td>40.0 or higher</td>
+                    <td>Obesity Class III</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <article class="cp-seo-section">
+        <h2>What BMI measures and how to interpret it</h2>
+        <p>
+          <strong>Body Mass Index (BMI)</strong> relates weight to height using the formula
+          <span class="cp-formula">BMI = weight (kg) ÷ height² (m)</span>. It is a rapid population
+          screening metric recommended by the World Health Organization (WHO) for adults.
+        </p>
+        <h3>Key limitations</h3>
+        <p>
+          BMI does not distinguish muscle mass from body fat, nor does it show abdominal fat distribution.
+          Athletes, pregnant individuals, children, teens, and older adults require specific clinical assessment
+          by a doctor or registered dietitian.
+        </p>
+
+        <div class="cp-related-box">
+          <h2>Other CaixaPrática tools</h2>
+          <div class="cp-related-grid">
+            <a href="/en/caixa-pratica/guias/tabela-imc/" class="cp-related-link">
+              <strong>📘 Guide: WHO BMI chart</strong>
+              <span>Learn how to read each range and its limits.</span>
+            </a>
+            <a href="/en/caixa-pratica/idade/" class="cp-related-link">
+              <strong>🎂 Exact age calculator</strong>
+              <span>Check your exact age in years, months, and days.</span>
+            </a>
+            <a href="/en/caixa-pratica/" class="cp-related-link">
+              <strong>🧰 View all tools</strong>
+              <span>Return to the full CaixaPrática hub.</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <footer class="cp-footer">
+        <span>CaixaPrática · F2APPS</span>
+        <div class="cp-btn-row">
+          <a href="/en/caixa-pratica/">CaixaPrática Hub</a>
+          <a href="/en/">F2APPS Home</a>
+        </div>
+      </footer>
+    </main>
+
+    <div id="toast-stack" class="cp-toast-stack" aria-live="polite"></div>
+
+    <div id="ios-install-modal" class="cp-modal-backdrop" hidden>
+      <div class="cp-modal" role="dialog" aria-modal="true" aria-labelledby="ios-modal-title">
+        <h3 id="ios-modal-title" style="margin: 0 0 8px; font-size: 1.1rem;">Install on iPhone / iPad</h3>
+        <p style="margin: 0 0 14px; font-size: 0.9rem; color: var(--cp-muted);">
+          1. Tap the <strong>Share</strong> button in Safari's toolbar.<br />
+          2. Scroll to <strong>Add to Home Screen</strong> and confirm.
+        </p>
+        <button id="ios-modal-close" type="button" class="cp-primary-btn" style="width: 100%;">Got it</button>
+      </div>
+    </div>
+
+    <script type="module" src="/caixa-pratica/app.js"></script>
+  </body>
+</html>

@@ -2,14 +2,671 @@
    CAIXAPRÁTICA — RUNTIME VANILLA ES2022 + PGLITE LOCAL
    ============================================================ */
 
-const brlFormatter = new Intl.NumberFormat('pt-BR', {
+const CP_LOCALE = (() => {
+  const path = window.location.pathname || '/';
+  if (path === '/en' || path.startsWith('/en/')) return 'en';
+  if (path === '/es' || path.startsWith('/es/')) return 'es';
+  const htmlLang = (document.documentElement.lang || '').toLowerCase();
+  if (htmlLang.startsWith('en')) return 'en';
+  if (htmlLang.startsWith('es')) return 'es';
+  return 'pt';
+})();
+
+const CP_INTL = CP_LOCALE === 'en' ? 'en-US' : CP_LOCALE === 'es' ? 'es-419' : 'pt-BR';
+const CP_CURRENCY = CP_LOCALE === 'pt' ? 'BRL' : 'USD';
+
+const brlFormatter = new Intl.NumberFormat(CP_INTL, {
   style: 'currency',
-  currency: 'BRL',
+  currency: CP_CURRENCY,
 });
 
-const numFormatter = new Intl.NumberFormat('pt-BR', {
+const numFormatter = new Intl.NumberFormat(CP_INTL, {
   maximumFractionDigits: 2,
 });
+
+const CP_I18N = {
+  pt: {
+    online: 'Online',
+    offline: 'Offline',
+    langLabel: 'Idioma',
+    themeToDark: 'Alternar para tema escuro',
+    themeToLight: 'Alternar para tema claro',
+    themeActDark: 'Ativar tema escuro',
+    themeActLight: 'Ativar tema claro',
+    themeDark: 'Escuro',
+    themeLight: 'Claro',
+    pwaInstalled: 'CaixaPrática instalado!',
+    dbInitErr: 'Não foi possível iniciar o armazenamento local.',
+    dbUnavailable: 'Armazenamento local indisponível.',
+    saved: 'Salvo!',
+    saveErr: 'Erro ao salvar no histórico.',
+    loadingHistory: 'Carregando histórico...',
+    noHistory: 'Nenhum cálculo salvo ainda.',
+    peopleWord: 'pessoas',
+    compoundWord: 'compostos',
+    simpleWord: 'simples',
+    bornPrefix: 'Nasc.',
+    copyErr: 'Não foi possível acessar a área de transferência.',
+    rateio: {
+      errTotal: 'Informe um total da conta maior que zero.',
+      errPeople: 'O número de pessoas deve ficar entre 2 e 20.',
+      labelOthers: 'Valor para as demais pessoas',
+      labelEach: 'Valor por pessoa',
+    },
+    mood: {
+      emptyChart: 'Registre seu primeiro dia para visualizar o gráfico.',
+      todayPrefix: 'Humor de hoje:',
+      todaySuffix: '(toque em outro para alterar)',
+      tapPrompt: 'Toque em um emoji para registrar seu dia',
+      day1: '1 dia',
+      daysN: (n) => `${n} dias`,
+      reg1: '1 registro',
+      regN: (n) => `${n} registros`,
+      loadErr: 'Erro ao carregar registros de humor.',
+      recordedToast: (e) => `Registrado hoje: ${e}`,
+      saveErr: 'Erro ao salvar humor.',
+    },
+    lasttime: {
+      empty: 'Nenhum item cadastrado. Adicione um acima ou use uma sugestão rápida.',
+      doneToday: 'Feito hoje',
+      oneDayAgo: 'Há 1 dia',
+      daysAgo: (n) => `Há ${n} dias`,
+      goalEvery: (n) => `meta: a cada ${n} dias`,
+      overdue: 'Passou do intervalo sugerido',
+      doneNow: 'Feito agora',
+      updated: (item) => `Atualizado: ${item}`,
+      del: 'Excluir',
+      delAria: (item) => `Excluir ${item}`,
+      removed: 'Item removido.',
+      loadErr: 'Erro ao carregar lista.',
+      emptyName: 'Digite o nome do item.',
+      added: 'Item adicionado!',
+      addErr: 'Erro ao adicionar item.',
+    },
+    pct: {
+      xOf: 'Porcentagem X (%)',
+      yOf: 'Valor Y',
+      xIs: 'Parte X',
+      yIs: 'Total Y',
+      xChange: 'Percentual (%)',
+      yChange: 'Valor original',
+      errMissing: 'Preencha ambos os valores numéricos.',
+      errZeroY: 'O valor total Y não pode ser zero.',
+      ofWord: 'de',
+      formula: 'Fórmula aplicada:',
+      diffWord: 'Diferença',
+      upWord: 'acréscimo',
+      downWord: 'desconto',
+    },
+    juros: {
+      errCapital: 'Informe um capital inicial maior que zero.',
+      errRate: 'Informe uma taxa de juros válida.',
+      errMonths: 'O período deve ficar entre 1 e 600 meses.',
+      monthLabel: (m) => `Mês ${m}`,
+      monthlyUnit: '% a.m.',
+    },
+    idade: {
+      errEmpty: 'Selecione uma data de nascimento.',
+      errFuture: 'A data de nascimento não pode ser no futuro.',
+      todayBday: 'Hoje! Feliz aniversário!',
+      daysSuffix: 'dias',
+      exact: (y, m, d) => `${y} anos, ${m} meses e ${d} dias`,
+      signs: [
+        'Capricórnio', 'Aquário', 'Peixes', 'Áries', 'Touro', 'Gêmeos',
+        'Câncer', 'Leão', 'Virgem', 'Libra', 'Escorpião', 'Sagitário', 'Capricórnio',
+      ],
+    },
+    times: {
+      lowerWords: new Set(['da', 'de', 'do', 'das', 'dos', 'e']),
+      count1: '1 nome adicionado',
+      countN: (n) => `${n} nomes adicionados`,
+      levelOf: (n) => `Nível de ${n}`,
+      levelLabel: (l) => `Nível ${l}`,
+      removeAria: (n) => `Remover ${n}`,
+      errSingle: 'Digite um nome antes de adicionar.',
+      imported: (n) => `${n} ${n === 1 ? 'nome importado' : 'nomes importados'}!`,
+      errBatch: 'Nenhum nome válido encontrado nas linhas.',
+      teamPrefix: 'Time',
+      part1: '1 participante',
+      partN: (n) => `${n} participantes`,
+      errMin2: 'Adicione pelo menos 2 nomes para sortear os times.',
+      errMinTeams: (n) => `Adicione pelo menos ${n} nomes para dividir em ${n} times.`,
+      copyFooter: 'Sorteado com CaixaPrática (F2APPS)',
+      copied: 'Resultado copiado!',
+      imgErr: 'Falha ao gerar imagem dos times.',
+      imgFile: 'times-sorteados-caixapratica.png',
+      imgSaved: 'Imagem baixada!',
+      imgOffline: 'Conecte-se uma vez à internet para baixar o exportador de imagem.',
+    },
+    orc: {
+      prefix: 'ORC',
+      simpleTitle: 'Item e valor *',
+      completeTitle: '4. Itens do orçamento *',
+      addItem: '➕ Adicionar item',
+      resetSimple: '🔄 Limpar',
+      resetComplete: '🔄 Novo orçamento',
+      proActive: (id) => `Versão Pro Ativa (${id}) · Marca personalizada liberada`,
+      proStatusActive: 'ATIVO',
+      brandProHelp: 'Versão Pro ativa: você pode desmarcar para gerar PDF sem marca F2APPS.',
+      freeBadge: 'Versão Grátis · Marca F2APPS inclusa',
+      proStatusLocked: 'BLOQUEADO NO GRÁTIS',
+      brandFreeHelp: 'Obrigatório na versão grátis (desmarcável na versão Pro).',
+      itemSimple: 'Item',
+      itemDesc: 'Descrição do item',
+      phSimple: 'Ex.: Produto, peça ou serviço',
+      phComplete: 'Ex.: Produto, instalação ou entrega',
+      valSimple: 'Valor (R$)',
+      valUnit: 'Unitário (R$)',
+      phMoney: '0,00',
+      removeBtn: '🗑️ Remover',
+      removeAria: 'Remover item',
+      errMin1: 'O orçamento precisa ter pelo menos 1 item.',
+      qtyLabel: 'Qtd',
+      subtotalLabel: 'Subtotal',
+      clearedToast: 'Formulário limpo em memória.',
+      imgInvalid: 'Selecione um arquivo de imagem válido (PNG, JPG ou WebP).',
+      imgTooBig: 'A logo deve ter no máximo 2 MB.',
+      keyInvalid: 'Chave inválida.',
+      proUnlocked: 'Versão Pro desbloqueada neste navegador!',
+      proDeactivated: 'Licença removida deste dispositivo.',
+      errProf: 'Informe o nome do profissional ou empresa.',
+      errNoItems: 'Adicione pelo menos 1 item ao orçamento.',
+      errSimpleDesc: 'Informe o nome de todos os itens.',
+      errCompDesc: 'Preencha a descrição de todos os itens.',
+      errQtyUnit: 'Quantidade e valor unitário devem ser maiores que zero.',
+      errSimpleVal: 'Informe um valor maior que zero para cada item.',
+      pdfProposal: 'Proposta Comercial / Orçamento',
+      pdfQuote: 'Orçamento Comercial',
+      pdfBrandHeading: 'F2 APPS · Soluções para Negócios',
+      pdfBrandSub: 'Micro e macro soluções para o dia a dia  |  CaixaPrática',
+      pdfFooterHeading: 'F2 APPS — Soluções para Negócios',
+      pdfFooterSub: 'Micro e macro soluções para o dia a dia  ·  f2apps.com  ·  @f2.apps',
+      pdfFooterSimpleNote: 'Documento gerado 100% no navegador com CaixaPrática (nenhum dado enviado a servidores)',
+      pdfFooterValidNote: (d) => `Orçamento válido até ${d}  ·  Gerado localmente com CaixaPrática`,
+      pdfValidUntil: (d) => `Orçamento válido até ${d}`,
+      pdfPage: (p, t) => `Página ${p} de ${t}`,
+      errCheckFields: 'Verifique os campos obrigatórios destacados.',
+      generatingBtn: '⏳ Gerando PDF...',
+      pdfDocTitleSimple: 'ORÇAMENTO',
+      pdfSimpleSource: 'Documento gerado via CaixaPrática · F2 APPS',
+      pdfIssuedOn: (d) => `Emitido em ${d}`,
+      pdfColItem: 'Item',
+      pdfColValue: 'Valor',
+      pdfTotalBox: 'VALOR TOTAL',
+      pdfSimpleSlug: 'orcamento-simples',
+      pdfNumTitle: (n) => `ORÇAMENTO Nº ${n}`,
+      pdfIssueValid: (e, d, u) => `Emissão: ${e}   |   Validade: ${d} dias (até ${u})`,
+      pdfTel: 'Tel/WhatsApp:',
+      pdfEmail: 'E-mail:',
+      pdfCity: 'Cidade:',
+      pdfClientFallback: 'Cliente não informado',
+      pdfContact: 'Contato:',
+      pdfFrom: 'DE (PROFISSIONAL)',
+      pdfTo: 'PARA (CLIENTE)',
+      pdfColDesc: 'Descrição',
+      pdfColQty: 'Qtd',
+      pdfColUnit: 'Unit.',
+      pdfColSub: 'Subtotal',
+      pdfDiscountPct: (v) => `Desconto (${v}%):`,
+      pdfDiscountFixed: 'Desconto:',
+      pdfTotalColon: 'TOTAL:',
+      pdfPayment: 'Forma de pagamento:',
+      pdfNotes: 'Observações / condições:',
+      pdfCompleteSlug: 'orcamento',
+      pdfSuccess: 'PDF gerado! Nenhum dado foi enviado.',
+      pdfOfflineErr: 'Conecte-se à internet uma vez para baixar o gerador de PDF.',
+    },
+    imc: {
+      under: 'Abaixo do peso',
+      normal: 'Peso normal',
+      over: 'Sobrepeso',
+      ob1: 'Obesidade Grau I',
+      ob2: 'Obesidade Grau II',
+      ob3: 'Obesidade Grau III',
+      heightCm: 'Altura (cm)',
+      heightM: 'Altura (m)',
+      phCm: 'Ex.: 175',
+      phM: 'Ex.: 1.75',
+      errWeight: 'Informe um peso válido em kg (ex.: 72).',
+      errCm: 'Informe uma altura válida em centímetros (ex.: 175).',
+      errM: 'Informe uma altura válida em metros (ex.: 1.75).',
+      noteMinor: 'Para menores de 18 anos, a avaliação ideal usa curvas de percentil pediátricas por idade e sexo.',
+      noteSenior: 'Para pessoas com 60 anos ou mais, alguns protocolos clínicos adotam faixa eutrófica entre 22 e 27 kg/m².',
+      noteSex: (s) => `Contexto informado: ${s}. O cálculo considera massa total sem diferenciar músculo e gordura.`,
+      summary: (bmi, cat, w, h, min, max) =>
+        `IMC: ${bmi} (${cat}) | Peso: ${w} kg | Altura: ${h} m | Faixa saudável: ${min} kg a ${max} kg`,
+      copied: 'Resultado do IMC copiado!',
+    },
+  },
+  en: {
+    online: 'Online',
+    offline: 'Offline',
+    langLabel: 'Language',
+    themeToDark: 'Switch to dark theme',
+    themeToLight: 'Switch to light theme',
+    themeActDark: 'Enable dark theme',
+    themeActLight: 'Enable light theme',
+    themeDark: 'Dark',
+    themeLight: 'Light',
+    pwaInstalled: 'CaixaPrática installed!',
+    dbInitErr: 'Could not initialize local storage.',
+    dbUnavailable: 'Local storage unavailable.',
+    saved: 'Saved!',
+    saveErr: 'Error saving to history.',
+    loadingHistory: 'Loading history...',
+    noHistory: 'No saved calculations yet.',
+    peopleWord: 'people',
+    compoundWord: 'compound',
+    simpleWord: 'simple',
+    bornPrefix: 'DOB',
+    copyErr: 'Could not access the clipboard.',
+    rateio: {
+      errTotal: 'Enter a bill total greater than zero.',
+      errPeople: 'Number of people must be between 2 and 20.',
+      labelOthers: 'Amount for everyone else',
+      labelEach: 'Amount per person',
+    },
+    mood: {
+      emptyChart: 'Log your first day to view the mood chart.',
+      todayPrefix: "Today's mood:",
+      todaySuffix: '(tap another to update)',
+      tapPrompt: 'Tap an emoji to log your day',
+      day1: '1 day',
+      daysN: (n) => `${n} days`,
+      reg1: '1 entry',
+      regN: (n) => `${n} entries`,
+      loadErr: 'Error loading mood entries.',
+      recordedToast: (e) => `Logged today: ${e}`,
+      saveErr: 'Error saving mood.',
+    },
+    lasttime: {
+      empty: 'No items tracked yet. Add one above or pick a quick preset.',
+      doneToday: 'Done today',
+      oneDayAgo: '1 day ago',
+      daysAgo: (n) => `${n} days ago`,
+      goalEvery: (n) => `target: every ${n} days`,
+      overdue: 'Overdue vs. target interval',
+      doneNow: 'Done now',
+      updated: (item) => `Updated: ${item}`,
+      del: 'Delete',
+      delAria: (item) => `Delete ${item}`,
+      removed: 'Item removed.',
+      loadErr: 'Error loading list.',
+      emptyName: 'Enter an item name.',
+      added: 'Item added!',
+      addErr: 'Error adding item.',
+    },
+    pct: {
+      xOf: 'Percentage X (%)',
+      yOf: 'Value Y',
+      xIs: 'Part X',
+      yIs: 'Total Y',
+      xChange: 'Percentage (%)',
+      yChange: 'Original value',
+      errMissing: 'Fill in both numeric values.',
+      errZeroY: 'Total value Y cannot be zero.',
+      ofWord: 'of',
+      formula: 'Formula applied:',
+      diffWord: 'Difference',
+      upWord: 'increase',
+      downWord: 'discount',
+    },
+    juros: {
+      errCapital: 'Enter an initial principal greater than zero.',
+      errRate: 'Enter a valid interest rate.',
+      errMonths: 'Period must be between 1 and 600 months.',
+      monthLabel: (m) => `Month ${m}`,
+      monthlyUnit: '% / mo',
+    },
+    idade: {
+      errEmpty: 'Select a date of birth.',
+      errFuture: 'Date of birth cannot be in the future.',
+      todayBday: 'Today! Happy birthday!',
+      daysSuffix: 'days',
+      exact: (y, m, d) => `${y} years, ${m} months, ${d} days`,
+      signs: [
+        'Capricorn', 'Aquarius', 'Pisces', 'Aries', 'Taurus', 'Gemini',
+        'Cancer', 'Leo', 'Virgo', 'Libra', 'Scorpio', 'Sagittarius', 'Capricorn',
+      ],
+    },
+    times: {
+      lowerWords: new Set(['of', 'the', 'and', 'for']),
+      count1: '1 name added',
+      countN: (n) => `${n} names added`,
+      levelOf: (n) => `Skill level for ${n}`,
+      levelLabel: (l) => `Level ${l}`,
+      removeAria: (n) => `Remove ${n}`,
+      errSingle: 'Type a name before adding.',
+      imported: (n) => `${n} ${n === 1 ? 'name imported' : 'names imported'}!`,
+      errBatch: 'No valid names found in the lines.',
+      teamPrefix: 'Team',
+      part1: '1 player',
+      partN: (n) => `${n} players`,
+      errMin2: 'Add at least 2 names to draw teams.',
+      errMinTeams: (n) => `Add at least ${n} names to split into ${n} teams.`,
+      copyFooter: 'Drawn with CaixaPrática (F2APPS)',
+      copied: 'Result copied!',
+      imgErr: 'Failed to generate teams image.',
+      imgFile: 'teams-caixapratica.png',
+      imgSaved: 'Image downloaded!',
+      imgOffline: 'Connect once to download the image exporter.',
+    },
+    orc: {
+      prefix: 'QUO',
+      simpleTitle: 'Item & amount *',
+      completeTitle: '4. Quote items *',
+      addItem: '➕ Add item',
+      resetSimple: '🔄 Clear',
+      resetComplete: '🔄 New quote',
+      proActive: (id) => `Pro Active (${id}) · Custom branding unlocked`,
+      proStatusActive: 'ACTIVE',
+      brandProHelp: 'Pro active: uncheck to generate a PDF without F2APPS branding.',
+      freeBadge: 'Free Plan · F2APPS branding included',
+      proStatusLocked: 'LOCKED ON FREE',
+      brandFreeHelp: 'Required on the free plan (removable with Pro).',
+      itemSimple: 'Item',
+      itemDesc: 'Item description',
+      phSimple: 'e.g. Product, part or service',
+      phComplete: 'e.g. Product, setup or delivery',
+      valSimple: 'Amount ($)',
+      valUnit: 'Unit ($)',
+      phMoney: '0.00',
+      removeBtn: '🗑️ Remove',
+      removeAria: 'Remove item',
+      errMin1: 'The quote needs at least 1 item.',
+      qtyLabel: 'Qty',
+      subtotalLabel: 'Subtotal',
+      clearedToast: 'Form cleared from memory.',
+      imgInvalid: 'Select a valid image file (PNG, JPG, or WebP).',
+      imgTooBig: 'Logo must be 2 MB or smaller.',
+      keyInvalid: 'Invalid license key.',
+      proUnlocked: 'Pro unlocked in this browser!',
+      proDeactivated: 'License removed from this device.',
+      errProf: 'Enter the professional or company name.',
+      errNoItems: 'Add at least 1 item to the quote.',
+      errSimpleDesc: 'Enter a name for every item.',
+      errCompDesc: 'Fill in the description for every item.',
+      errQtyUnit: 'Quantity and unit price must be greater than zero.',
+      errSimpleVal: 'Enter an amount greater than zero for each item.',
+      pdfProposal: 'Commercial Proposal / Quote',
+      pdfQuote: 'Commercial Quote',
+      pdfBrandHeading: 'F2 APPS · Business Solutions',
+      pdfBrandSub: 'Micro and macro solutions for everyday work  |  CaixaPrática',
+      pdfFooterHeading: 'F2 APPS — Business Solutions',
+      pdfFooterSub: 'Micro and macro solutions for everyday work  ·  f2apps.com  ·  @f2.apps',
+      pdfFooterSimpleNote: 'Generated 100% locally in your browser with CaixaPrática (no server uploads)',
+      pdfFooterValidNote: (d) => `Valid until ${d}  ·  Generated locally with CaixaPrática`,
+      pdfValidUntil: (d) => `Quote valid until ${d}`,
+      pdfPage: (p, t) => `Page ${p} of ${t}`,
+      errCheckFields: 'Please check the highlighted required fields.',
+      generatingBtn: '⏳ Generating PDF...',
+      pdfDocTitleSimple: 'QUOTE',
+      pdfSimpleSource: 'Generated locally via CaixaPrática · F2 APPS',
+      pdfIssuedOn: (d) => `Issued on ${d}`,
+      pdfColItem: 'Item',
+      pdfColValue: 'Amount',
+      pdfTotalBox: 'TOTAL AMOUNT',
+      pdfSimpleSlug: 'simple-quote',
+      pdfNumTitle: (n) => `QUOTE #${n}`,
+      pdfIssueValid: (e, d, u) => `Issued: ${e}   |   Valid for: ${d} days (until ${u})`,
+      pdfTel: 'Phone/WhatsApp:',
+      pdfEmail: 'Email:',
+      pdfCity: 'City:',
+      pdfClientFallback: 'Client not specified',
+      pdfContact: 'Contact:',
+      pdfFrom: 'FROM (PROVIDER)',
+      pdfTo: 'TO (CLIENT)',
+      pdfColDesc: 'Description',
+      pdfColQty: 'Qty',
+      pdfColUnit: 'Unit',
+      pdfColSub: 'Subtotal',
+      pdfDiscountPct: (v) => `Discount (${v}%):`,
+      pdfDiscountFixed: 'Discount:',
+      pdfTotalColon: 'TOTAL:',
+      pdfPayment: 'Payment method:',
+      pdfNotes: 'Notes / terms:',
+      pdfCompleteSlug: 'quote',
+      pdfSuccess: 'PDF generated! No data left your device.',
+      pdfOfflineErr: 'Connect to the internet once to cache the PDF generator.',
+    },
+    imc: {
+      under: 'Underweight',
+      normal: 'Normal weight',
+      over: 'Overweight',
+      ob1: 'Obesity Class I',
+      ob2: 'Obesity Class II',
+      ob3: 'Obesity Class III',
+      heightCm: 'Height (cm)',
+      heightM: 'Height (m)',
+      phCm: 'e.g. 175',
+      phM: 'e.g. 1.75',
+      errWeight: 'Enter a valid weight in kg (e.g. 72).',
+      errCm: 'Enter a valid height in centimeters (e.g. 175).',
+      errM: 'Enter a valid height in meters (e.g. 1.75).',
+      noteMinor: 'For ages under 18, standard assessment uses pediatric age-and-sex percentile growth charts.',
+      noteSenior: 'For adults aged 60+, some clinical guidelines reference a healthy range between 22 and 27 kg/m².',
+      noteSex: (s) => `Context selected: ${s}. BMI reflects total body mass without distinguishing muscle from body fat.`,
+      summary: (bmi, cat, w, h, min, max) =>
+        `BMI: ${bmi} (${cat}) | Weight: ${w} kg | Height: ${h} m | Healthy range: ${min} kg to ${max} kg`,
+      copied: 'BMI result copied!',
+    },
+  },
+  es: {
+    online: 'En línea',
+    offline: 'Sin conexión',
+    langLabel: 'Idioma',
+    themeToDark: 'Cambiar a tema oscuro',
+    themeToLight: 'Cambiar a tema claro',
+    themeActDark: 'Activar tema oscuro',
+    themeActLight: 'Activar tema claro',
+    themeDark: 'Oscuro',
+    themeLight: 'Claro',
+    pwaInstalled: '¡CaixaPrática instalado!',
+    dbInitErr: 'No se pudo iniciar el almacenamiento local.',
+    dbUnavailable: 'Almacenamiento local no disponible.',
+    saved: '¡Guardado!',
+    saveErr: 'Error al guardar en el historial.',
+    loadingHistory: 'Cargando historial...',
+    noHistory: 'Aún no hay cálculos guardados.',
+    peopleWord: 'personas',
+    compoundWord: 'compuesto',
+    simpleWord: 'simple',
+    bornPrefix: 'Nac.',
+    copyErr: 'No se pudo acceder al portapapeles.',
+    rateio: {
+      errTotal: 'Ingresa un total de la cuenta mayor que cero.',
+      errPeople: 'El número de personas debe estar entre 2 y 20.',
+      labelOthers: 'Monto para las demás personas',
+      labelEach: 'Monto por persona',
+    },
+    mood: {
+      emptyChart: 'Registra tu primer día para ver el gráfico.',
+      todayPrefix: 'Ánimo de hoy:',
+      todaySuffix: '(toca otro para cambiar)',
+      tapPrompt: 'Toca un emoji para registrar tu día',
+      day1: '1 día',
+      daysN: (n) => `${n} días`,
+      reg1: '1 registro',
+      regN: (n) => `${n} registros`,
+      loadErr: 'Error al cargar registros de ánimo.',
+      recordedToast: (e) => `Registrado hoy: ${e}`,
+      saveErr: 'Error al guardar estado de ánimo.',
+    },
+    lasttime: {
+      empty: 'No hay tareas registradas. Agrega una arriba o usa una sugerencia rápida.',
+      doneToday: 'Hecho hoy',
+      oneDayAgo: 'Hace 1 día',
+      daysAgo: (n) => `Hace ${n} días`,
+      goalEvery: (n) => `meta: cada ${n} días`,
+      overdue: 'Superó el intervalo sugerido',
+      doneNow: 'Hecho ahora',
+      updated: (item) => `Actualizado: ${item}`,
+      del: 'Eliminar',
+      delAria: (item) => `Eliminar ${item}`,
+      removed: 'Elemento eliminado.',
+      loadErr: 'Error al cargar la lista.',
+      emptyName: 'Escribe el nombre de la tarea.',
+      added: '¡Elemento agregado!',
+      addErr: 'Error al agregar elemento.',
+    },
+    pct: {
+      xOf: 'Porcentaje X (%)',
+      yOf: 'Valor Y',
+      xIs: 'Parte X',
+      yIs: 'Total Y',
+      xChange: 'Porcentaje (%)',
+      yChange: 'Valor original',
+      errMissing: 'Completa ambos valores numéricos.',
+      errZeroY: 'El valor total Y no puede ser cero.',
+      ofWord: 'de',
+      formula: 'Fórmula aplicada:',
+      diffWord: 'Diferencia',
+      upWord: 'incremento',
+      downWord: 'descuento',
+    },
+    juros: {
+      errCapital: 'Ingresa un capital inicial mayor que cero.',
+      errRate: 'Ingresa una tasa de interés válida.',
+      errMonths: 'El plazo debe estar entre 1 y 600 meses.',
+      monthLabel: (m) => `Mes ${m}`,
+      monthlyUnit: '% mensual',
+    },
+    idade: {
+      errEmpty: 'Selecciona una fecha de nacimiento.',
+      errFuture: 'La fecha de nacimiento no puede estar en el futuro.',
+      todayBday: '¡Hoy! ¡Feliz cumpleaños!',
+      daysSuffix: 'días',
+      exact: (y, m, d) => `${y} años, ${m} meses y ${d} días`,
+      signs: [
+        'Capricornio', 'Acuario', 'Piscis', 'Aries', 'Tauro', 'Géminis',
+        'Cáncer', 'Leo', 'Virgo', 'Libra', 'Escorpio', 'Sagitario', 'Capricornio',
+      ],
+    },
+    times: {
+      lowerWords: new Set(['de', 'del', 'la', 'las', 'el', 'los', 'y']),
+      count1: '1 nombre agregado',
+      countN: (n) => `${n} nombres agregados`,
+      levelOf: (n) => `Nivel de ${n}`,
+      levelLabel: (l) => `Nivel ${l}`,
+      removeAria: (n) => `Eliminar ${n}`,
+      errSingle: 'Escribe un nombre antes de agregar.',
+      imported: (n) => `¡${n} ${n === 1 ? 'nombre importado' : 'nombres importados'}!`,
+      errBatch: 'No se encontraron nombres válidos en las líneas.',
+      teamPrefix: 'Equipo',
+      part1: '1 participante',
+      partN: (n) => `${n} participantes`,
+      errMin2: 'Agrega al menos 2 nombres para sortear los equipos.',
+      errMinTeams: (n) => `Agrega al menos ${n} nombres para dividir en ${n} equipos.`,
+      copyFooter: 'Sorteado con CaixaPrática (F2APPS)',
+      copied: '¡Resultado copiado!',
+      imgErr: 'No se pudo generar la imagen de los equipos.',
+      imgFile: 'equipos-caixapratica.png',
+      imgSaved: '¡Imagen descargada!',
+      imgOffline: 'Conéctate una vez a internet para descargar el exportador de imagen.',
+    },
+    orc: {
+      prefix: 'PRES',
+      simpleTitle: 'Ítem y valor *',
+      completeTitle: '4. Ítems del presupuesto *',
+      addItem: '➕ Agregar ítem',
+      resetSimple: '🔄 Limpiar',
+      resetComplete: '🔄 Nuevo presupuesto',
+      proActive: (id) => `Versión Pro Activa (${id}) · Marca personalizada habilitada`,
+      proStatusActive: 'ACTIVO',
+      brandProHelp: 'Versión Pro activa: puedes desmarcar para generar el PDF sin la marca F2APPS.',
+      freeBadge: 'Versión Gratis · Marca F2APPS incluida',
+      proStatusLocked: 'BLOQUEADO EN GRATIS',
+      brandFreeHelp: 'Obligatorio en versión gratis (opcional en versión Pro).',
+      itemSimple: 'Ítem',
+      itemDesc: 'Descripción del ítem',
+      phSimple: 'Ej.: Producto, pieza o servicio',
+      phComplete: 'Ej.: Producto, instalación o entrega',
+      valSimple: 'Valor ($)',
+      valUnit: 'Unitario ($)',
+      phMoney: '0.00',
+      removeBtn: '🗑️ Quitar',
+      removeAria: 'Quitar ítem',
+      errMin1: 'El presupuesto necesita al menos 1 ítem.',
+      qtyLabel: 'Cant.',
+      subtotalLabel: 'Subtotal',
+      clearedToast: 'Formulario limpiado en memoria.',
+      imgInvalid: 'Selecciona una imagen válida (PNG, JPG o WebP).',
+      imgTooBig: 'El logo debe pesar máximo 2 MB.',
+      keyInvalid: 'Clave inválida.',
+      proUnlocked: '¡Versión Pro desbloqueada en este navegador!',
+      proDeactivated: 'Licencia eliminada de este dispositivo.',
+      errProf: 'Ingresa el nombre del profesional o empresa.',
+      errNoItems: 'Agrega al menos 1 ítem al presupuesto.',
+      errSimpleDesc: 'Ingresa el nombre de todos los ítems.',
+      errCompDesc: 'Completa la descripción de todos los ítems.',
+      errQtyUnit: 'La cantidad y el valor unitario deben ser mayores que cero.',
+      errSimpleVal: 'Ingresa un valor mayor que cero para cada ítem.',
+      pdfProposal: 'Propuesta Comercial / Presupuesto',
+      pdfQuote: 'Presupuesto Comercial',
+      pdfBrandHeading: 'F2 APPS · Soluciones para Negocios',
+      pdfBrandSub: 'Micro y macro soluciones para el día a día  |  CaixaPrática',
+      pdfFooterHeading: 'F2 APPS — Soluciones para Negocios',
+      pdfFooterSub: 'Micro y macro soluciones para el día a día  ·  f2apps.com  ·  @f2.apps',
+      pdfFooterSimpleNote: 'Documento generado 100% en tu navegador con CaixaPrática (sin envío a servidores)',
+      pdfFooterValidNote: (d) => `Presupuesto válido hasta ${d}  ·  Generado localmente con CaixaPrática`,
+      pdfValidUntil: (d) => `Presupuesto válido hasta ${d}`,
+      pdfPage: (p, t) => `Página ${p} de ${t}`,
+      errCheckFields: 'Revisa los campos obligatorios resaltados.',
+      generatingBtn: '⏳ Generando PDF...',
+      pdfDocTitleSimple: 'PRESUPUESTO',
+      pdfSimpleSource: 'Documento generado vía CaixaPrática · F2 APPS',
+      pdfIssuedOn: (d) => `Emitido el ${d}`,
+      pdfColItem: 'Ítem',
+      pdfColValue: 'Valor',
+      pdfTotalBox: 'IMPORTE TOTAL',
+      pdfSimpleSlug: 'presupuesto-simple',
+      pdfNumTitle: (n) => `PRESUPUESTO Nº ${n}`,
+      pdfIssueValid: (e, d, u) => `Emisión: ${e}   |   Validez: ${d} días (hasta ${u})`,
+      pdfTel: 'Tel/WhatsApp:',
+      pdfEmail: 'Correo:',
+      pdfCity: 'Ciudad:',
+      pdfClientFallback: 'Cliente no especificado',
+      pdfContact: 'Contacto:',
+      pdfFrom: 'DE (PROVEEDOR)',
+      pdfTo: 'PARA (CLIENTE)',
+      pdfColDesc: 'Descripción',
+      pdfColQty: 'Cant.',
+      pdfColUnit: 'Unit.',
+      pdfColSub: 'Subtotal',
+      pdfDiscountPct: (v) => `Descuento (${v}%):`,
+      pdfDiscountFixed: 'Descuento:',
+      pdfTotalColon: 'TOTAL:',
+      pdfPayment: 'Forma de pago:',
+      pdfNotes: 'Observaciones / condiciones:',
+      pdfCompleteSlug: 'presupuesto',
+      pdfSuccess: '¡PDF generado! Ningún dato salió de tu dispositivo.',
+      pdfOfflineErr: 'Conéctate a internet una vez para descargar el generador de PDF.',
+    },
+    imc: {
+      under: 'Bajo peso',
+      normal: 'Peso normal',
+      over: 'Sobrepeso',
+      ob1: 'Obesidad Grado I',
+      ob2: 'Obesidad Grado II',
+      ob3: 'Obesidad Grado III',
+      heightCm: 'Altura (cm)',
+      heightM: 'Altura (m)',
+      phCm: 'Ej.: 175',
+      phM: 'Ej.: 1.75',
+      errWeight: 'Ingresa un peso válido en kg (ej.: 72).',
+      errCm: 'Ingresa una altura válida en centímetros (ej.: 175).',
+      errM: 'Ingresa una altura válida en metros (ej.: 1.75).',
+      noteMinor: 'Para menores de 18 años, la evaluación adecuada utiliza percentiles pediátricos por edad y sexo.',
+      noteSenior: 'Para mayores de 60 años, algunas guías clínicas consideran un rango saludable entre 22 y 27 kg/m².',
+      noteSex: (s) => `Contexto indicado: ${s}. El cálculo considera la masa total sin distinguir músculo de grasa.`,
+      summary: (bmi, cat, w, h, min, max) =>
+        `IMC: ${bmi} (${cat}) | Peso: ${w} kg | Altura: ${h} m | Rango saludable: ${min} kg a ${max} kg`,
+      copied: '¡Resultado del IMC copiado!',
+    },
+  },
+};
+
+const M = CP_I18N[CP_LOCALE];
 
 function showToast(message, type = 'success') {
   const stack = document.getElementById('toast-stack');
@@ -37,11 +694,67 @@ function initConnectivityBadge() {
   const update = () => {
     const isOnline = navigator.onLine;
     badge.dataset.online = String(isOnline);
-    badge.textContent = isOnline ? 'Online' : 'Offline';
+    badge.textContent = isOnline ? M.online : M.offline;
   };
   window.addEventListener('online', update);
   window.addEventListener('offline', update);
   update();
+}
+
+function getLocalizedRouteForCurrentPage(targetLocale) {
+  let path = window.location.pathname || '/caixa-pratica/';
+  path = path.replace(/^\/(en|es)(?=\/|$)/, '');
+  if (!path.startsWith('/caixa-pratica')) {
+    path = '/caixa-pratica/';
+  }
+  if (!path.endsWith('/') && !path.endsWith('.html')) {
+    path += '/';
+  }
+  if (targetLocale === 'en') return `/en${path}`;
+  if (targetLocale === 'es') return `/es${path}`;
+  return path;
+}
+
+function initLanguageSwitcher() {
+  if (document.getElementById('cp-lang-switch')) return;
+  const topbarRight = document.querySelector('.cp-topbar-right');
+  if (!topbarRight) return;
+
+  const nav = document.createElement('div');
+  nav.id = 'cp-lang-switch';
+  nav.className = 'cp-lang-switch';
+  nav.setAttribute('role', 'group');
+  nav.setAttribute('aria-label', M.langLabel);
+
+  const langs = [
+    { code: 'pt', label: 'PT', hreflang: 'pt-BR', title: 'Português' },
+    { code: 'en', label: 'EN', hreflang: 'en', title: 'English' },
+    { code: 'es', label: 'ES', hreflang: 'es', title: 'Español' },
+  ];
+
+  for (const lang of langs) {
+    const link = document.createElement('a');
+    link.className = 'cp-lang-link';
+    link.href = getLocalizedRouteForCurrentPage(lang.code);
+    link.hreflang = lang.hreflang;
+    link.lang = lang.hreflang;
+    link.title = lang.title;
+    link.textContent = lang.label;
+    if (CP_LOCALE === lang.code) {
+      link.setAttribute('aria-current', 'page');
+    }
+    nav.appendChild(link);
+  }
+
+  const themeBtn = document.getElementById('btn-theme-toggle');
+  const networkStatus = document.getElementById('network-status');
+  if (themeBtn && themeBtn.parentNode === topbarRight) {
+    topbarRight.insertBefore(nav, themeBtn);
+  } else if (networkStatus && networkStatus.parentNode === topbarRight) {
+    topbarRight.insertBefore(nav, networkStatus);
+  } else {
+    topbarRight.prepend(nav);
+  }
 }
 
 const THEME_STORAGE_KEY = 'cp-theme';
@@ -99,14 +812,11 @@ function initThemeToggle() {
 
   const renderButton = () => {
     const isLight = currentTheme === 'light';
-    toggleBtn.setAttribute(
-      'aria-label',
-      isLight ? 'Alternar para tema escuro' : 'Alternar para tema claro'
-    );
+    toggleBtn.setAttribute('aria-label', isLight ? M.themeToDark : M.themeToLight);
     toggleBtn.setAttribute('aria-pressed', String(isLight));
-    toggleBtn.title = isLight ? 'Ativar tema escuro' : 'Ativar tema claro';
+    toggleBtn.title = isLight ? M.themeActDark : M.themeActLight;
     toggleBtn.innerHTML = `${isLight ? moonSvg : sunSvg}<span class="cp-theme-btn-label">${
-      isLight ? 'Escuro' : 'Claro'
+      isLight ? M.themeDark : M.themeLight
     }</span>`;
   };
 
@@ -162,7 +872,7 @@ function initPWA() {
   window.addEventListener('appinstalled', () => {
     deferredInstallPrompt = null;
     installBtn.hidden = true;
-    showToast('CaixaPrática instalado!');
+    showToast(M.pwaInstalled);
   });
 
   installBtn.addEventListener('click', async () => {
@@ -232,7 +942,7 @@ async function initDatabase() {
       `);
     } catch (err) {
       console.error('Erro ao inicializar armazenamento local:', err);
-      showToast('Não foi possível iniciar o armazenamento local.', 'error');
+      showToast(M.dbInitErr, 'error');
       dbInitPromise = null;
     }
     return db;
@@ -244,7 +954,7 @@ async function initDatabase() {
 async function saveCalcHistory(appName, inputObj, outputObj) {
   if (!db) await initDatabase();
   if (!db) {
-    showToast('Armazenamento local indisponível.', 'error');
+    showToast(M.dbUnavailable, 'error');
     return;
   }
   try {
@@ -252,11 +962,11 @@ async function saveCalcHistory(appName, inputObj, outputObj) {
       'INSERT INTO cp_calc_history (app, input_json, output_json) VALUES ($1, $2::jsonb, $3::jsonb)',
       [appName, JSON.stringify(inputObj), JSON.stringify(outputObj)]
     );
-    showToast('Salvo!');
+    showToast(M.saved);
     await renderHistoryFor(appName);
   } catch (err) {
     console.error(err);
-    showToast('Erro ao salvar no histórico.', 'error');
+    showToast(M.saveErr, 'error');
   }
 }
 
@@ -270,7 +980,7 @@ async function renderHistoryFor(appName) {
   const targetEl = document.getElementById(containerMap[appName]);
   if (!targetEl) return;
   if (!db) {
-    targetEl.innerHTML = '<div class="cp-history-item">Carregando histórico...</div>';
+    targetEl.innerHTML = `<div class="cp-history-item">${M.loadingHistory}</div>`;
     await initDatabase();
   }
   if (!db) return;
@@ -287,7 +997,7 @@ async function renderHistoryFor(appName) {
 
     if (res.rows.length === 0) {
       targetEl.innerHTML =
-        '<div class="cp-history-item" style="color: var(--cp-muted);">Nenhum cálculo salvo ainda.</div>';
+        `<div class="cp-history-item" style="color: var(--cp-muted);">${M.noHistory}</div>`;
       return;
     }
 
@@ -301,18 +1011,18 @@ async function renderHistoryFor(appName) {
       const inp = row.input_json;
 
       if (appName === 'rateio') {
-        summary.textContent = `${brlFormatter.format(inp.total)} ÷ ${inp.pessoas} pessoas → ${brlFormatter.format(out.perPerson)}`;
+        summary.textContent = `${brlFormatter.format(inp.total)} ÷ ${inp.pessoas} ${M.peopleWord} → ${brlFormatter.format(out.perPerson)}`;
       } else if (appName === 'porcentagem') {
         summary.textContent = `${out.label}: ${out.display}`;
       } else if (appName === 'juros') {
-        summary.textContent = `${brlFormatter.format(inp.capital)} (${inp.months}m, ${inp.type === 'compound' ? 'compostos' : 'simples'}) → ${brlFormatter.format(out.montante)}`;
+        summary.textContent = `${brlFormatter.format(inp.capital)} (${inp.months}m, ${inp.type === 'compound' ? M.compoundWord : M.simpleWord}) → ${brlFormatter.format(out.montante)}`;
       } else if (appName === 'idade') {
-        summary.textContent = `Nasc. ${inp.dob} → ${out.exact} (${out.zodiac})`;
+        summary.textContent = `${M.bornPrefix} ${inp.dob} → ${out.exact} (${out.zodiac})`;
       }
 
       const dateSpan = document.createElement('span');
       dateSpan.style.color = 'var(--cp-muted)';
-      dateSpan.textContent = new Date(row.created_at).toLocaleString('pt-BR', {
+      dateSpan.textContent = new Date(row.created_at).toLocaleString(CP_INTL, {
         day: '2-digit',
         month: '2-digit',
         hour: '2-digit',
@@ -355,13 +1065,13 @@ function setupRateio() {
     const extraPct = extraActive ? parseInt(rateioExtraSlider.value, 10) : 0;
 
     if (!Number.isFinite(total) || total <= 0) {
-      rateioErrorEl.textContent = 'Informe um total da conta maior que zero.';
+      rateioErrorEl.textContent = M.rateio.errTotal;
       rateioErrorEl.hidden = false;
       lastRateioSnapshot = null;
       return;
     }
     if (!Number.isInteger(pessoas) || pessoas < 2 || pessoas > 20) {
-      rateioErrorEl.textContent = 'O número de pessoas deve ficar entre 2 e 20.';
+      rateioErrorEl.textContent = M.rateio.errPeople;
       rateioErrorEl.hidden = false;
       lastRateioSnapshot = null;
       return;
@@ -384,8 +1094,8 @@ function setupRateio() {
     }
 
     document.getElementById('rateio-main-label').textContent = extraActive
-      ? 'Valor para as demais pessoas'
-      : 'Valor por pessoa';
+      ? M.rateio.labelOthers
+      : M.rateio.labelEach;
     document.getElementById('rateio-per-person').textContent = brlFormatter.format(basePerPerson);
     document.getElementById('rateio-tip-value').textContent = brlFormatter.format(tipValue);
     document.getElementById('rateio-grand-total').textContent = brlFormatter.format(grandTotal);
@@ -481,7 +1191,7 @@ function setupMood() {
       text.setAttribute('text-anchor', 'middle');
       text.setAttribute('fill', 'var(--cp-muted)');
       text.setAttribute('font-size', '13');
-      text.textContent = 'Registre seu primeiro dia para visualizar o gráfico.';
+      text.textContent = M.mood.emptyChart;
       svg.appendChild(text);
       return;
     }
@@ -538,8 +1248,8 @@ function setupMood() {
       });
 
       document.getElementById('mood-today-status').textContent = todayEntry
-        ? `Humor de hoje: ${todayEntry.emoji} (toque em outro para alterar)`
-        : 'Toque em um emoji para registrar seu dia';
+        ? `${M.mood.todayPrefix} ${todayEntry.emoji} ${M.mood.todaySuffix}`
+        : M.mood.tapPrompt;
 
       document.getElementById('mood-avg-7d').textContent =
         rows.length > 0 ? `${rows[0].moving_avg_7d} / 5` : '—';
@@ -555,15 +1265,15 @@ function setupMood() {
         cursor.setDate(cursor.getDate() - 1);
       }
       document.getElementById('mood-streak').textContent =
-        streak === 1 ? '1 dia' : `${streak} dias`;
+        streak === 1 ? M.mood.day1 : M.mood.daysN(streak);
 
       document.getElementById('mood-count-label').textContent =
-        rows.length === 1 ? '1 registro' : `${rows.length} registros`;
+        rows.length === 1 ? M.mood.reg1 : M.mood.regN(rows.length);
 
       renderMoodChart([...rows].reverse());
     } catch (err) {
       console.error(err);
-      showToast('Erro ao carregar registros de humor.', 'error');
+      showToast(M.mood.loadErr, 'error');
     }
   }
 
@@ -585,11 +1295,11 @@ function setupMood() {
                created_at = NOW()`,
           [today, score, emoji]
         );
-        showToast(`Registrado hoje: ${emoji}`);
+        showToast(M.mood.recordedToast(emoji));
         await loadMoodData();
       } catch (err) {
         console.error(err);
-        showToast('Erro ao salvar humor.', 'error');
+        showToast(M.mood.saveErr, 'error');
       }
     });
   });
@@ -620,7 +1330,7 @@ function setupLastTime() {
 
       if (res.rows.length === 0) {
         listEl.innerHTML =
-          '<div class="cp-history-item" style="color: var(--cp-muted);">Nenhum item cadastrado. Adicione um acima ou use uma sugestão rápida.</div>';
+          `<div class="cp-history-item" style="color: var(--cp-muted);">${M.lasttime.empty}</div>`;
         return;
       }
 
@@ -643,9 +1353,9 @@ function setupLastTime() {
         const meta = document.createElement('span');
         meta.className = 'cp-lasttime-meta';
         const daysText =
-          daysAgo === 0 ? 'Feito hoje' : daysAgo === 1 ? 'Há 1 dia' : `Há ${daysAgo} dias`;
+          daysAgo === 0 ? M.lasttime.doneToday : daysAgo === 1 ? M.lasttime.oneDayAgo : M.lasttime.daysAgo(daysAgo);
         meta.textContent = intervalDays
-          ? `${daysText} · meta: a cada ${intervalDays} dias`
+          ? `${daysText} · ${M.lasttime.goalEvery(intervalDays)}`
           : daysText;
 
         left.append(title, meta);
@@ -655,7 +1365,7 @@ function setupLastTime() {
           alertSpan.className = 'cp-overdue-alert';
           alertSpan.style.display = 'block';
           alertSpan.style.fontSize = '0.78rem';
-          alertSpan.textContent = 'Passou do intervalo sugerido';
+          alertSpan.textContent = M.lasttime.overdue;
           left.appendChild(alertSpan);
         }
 
@@ -668,10 +1378,10 @@ function setupLastTime() {
         doneBtn.style.minHeight = '38px';
         doneBtn.style.padding = '6px 12px';
         doneBtn.style.fontSize = '0.82rem';
-        doneBtn.textContent = 'Feito agora';
+        doneBtn.textContent = M.lasttime.doneNow;
         doneBtn.addEventListener('click', async () => {
           await db.query('UPDATE cp_lasttime SET last_done = NOW() WHERE id = $1', [row.id]);
-          showToast(`Atualizado: ${row.item}`);
+          showToast(M.lasttime.updated(row.item));
           await loadLastTimeItems();
         });
 
@@ -681,11 +1391,11 @@ function setupLastTime() {
         delBtn.style.minHeight = '38px';
         delBtn.style.padding = '6px 12px';
         delBtn.style.fontSize = '0.82rem';
-        delBtn.textContent = 'Excluir';
-        delBtn.setAttribute('aria-label', `Excluir ${row.item}`);
+        delBtn.textContent = M.lasttime.del;
+        delBtn.setAttribute('aria-label', M.lasttime.delAria(row.item));
         delBtn.addEventListener('click', async () => {
           await db.query('DELETE FROM cp_lasttime WHERE id = $1', [row.id]);
-          showToast('Item removido.');
+          showToast(M.lasttime.removed);
           await loadLastTimeItems();
         });
 
@@ -695,7 +1405,7 @@ function setupLastTime() {
       }
     } catch (err) {
       console.error(err);
-      showToast('Erro ao carregar lista.', 'error');
+      showToast(M.lasttime.loadErr, 'error');
     }
   }
 
@@ -704,7 +1414,7 @@ function setupLastTime() {
     if (!db) return;
     const cleanItem = itemText.trim();
     if (!cleanItem) {
-      showToast('Digite o nome do item.', 'error');
+      showToast(M.lasttime.emptyName, 'error');
       return;
     }
     try {
@@ -716,11 +1426,11 @@ function setupLastTime() {
              interval_days = COALESCE(EXCLUDED.interval_days, cp_lasttime.interval_days)`,
         [cleanItem, intervalDays || null]
       );
-      showToast('Item adicionado!');
+      showToast(M.lasttime.added);
       await loadLastTimeItems();
     } catch (err) {
       console.error(err);
-      showToast('Erro ao adicionar item.', 'error');
+      showToast(M.lasttime.addErr, 'error');
     }
   }
 
@@ -766,14 +1476,14 @@ function setupPorcentagem() {
   function updatePctLabels() {
     pctChangeDirRow.hidden = pctTab !== 'change';
     if (pctTab === 'of') {
-      pctLabelX.textContent = 'Porcentagem X (%)';
-      pctLabelY.textContent = 'Valor Y';
+      pctLabelX.textContent = M.pct.xOf;
+      pctLabelY.textContent = M.pct.yOf;
     } else if (pctTab === 'is') {
-      pctLabelX.textContent = 'Parte X';
-      pctLabelY.textContent = 'Total Y';
+      pctLabelX.textContent = M.pct.xIs;
+      pctLabelY.textContent = M.pct.yIs;
     } else {
-      pctLabelX.textContent = 'Percentual (%)';
-      pctLabelY.textContent = 'Valor original';
+      pctLabelX.textContent = M.pct.xChange;
+      pctLabelY.textContent = M.pct.yChange;
     }
   }
 
@@ -806,12 +1516,12 @@ function setupPorcentagem() {
     const y = parseFloat(document.getElementById('pct-y').value);
 
     if (!Number.isFinite(x) || !Number.isFinite(y)) {
-      pctErrorEl.textContent = 'Preencha ambos os valores numéricos.';
+      pctErrorEl.textContent = M.pct.errMissing;
       pctErrorEl.hidden = false;
       return;
     }
     if (pctTab === 'is' && y === 0) {
-      pctErrorEl.textContent = 'O valor total Y não pode ser zero.';
+      pctErrorEl.textContent = M.pct.errZeroY;
       pctErrorEl.hidden = false;
       return;
     }
@@ -823,20 +1533,20 @@ function setupPorcentagem() {
 
     if (pctTab === 'of') {
       const val = (x / 100) * y;
-      label = `${numFormatter.format(x)}% de ${numFormatter.format(y)}`;
+      label = `${numFormatter.format(x)}% ${M.pct.ofWord} ${numFormatter.format(y)}`;
       display = numFormatter.format(val);
-      detail = `Fórmula aplicada: (${x} / 100) × ${y}`;
+      detail = `${M.pct.formula} (${x} / 100) × ${y}`;
     } else if (pctTab === 'is') {
       const val = (x / y) * 100;
-      label = `${numFormatter.format(x)} de ${numFormatter.format(y)}`;
+      label = `${numFormatter.format(x)} ${M.pct.ofWord} ${numFormatter.format(y)}`;
       display = `${numFormatter.format(val)}%`;
-      detail = `Fórmula aplicada: (${x} / ${y}) × 100`;
+      detail = `${M.pct.formula} (${x} / ${y}) × 100`;
     } else {
       const diff = y * (x / 100);
       const finalVal = pctDir === 'up' ? y + diff : y - diff;
       label = `${numFormatter.format(y)} ${pctDir === 'up' ? '+' : '-'} ${numFormatter.format(x)}%`;
       display = numFormatter.format(finalVal);
-      detail = `Diferença (${pctDir === 'up' ? 'acréscimo' : 'desconto'}): ${numFormatter.format(diff)}`;
+      detail = `${M.pct.diffWord} (${pctDir === 'up' ? M.pct.upWord : M.pct.downWord}): ${numFormatter.format(diff)}`;
     }
 
     document.getElementById('pct-result-label').textContent = label;
@@ -892,17 +1602,17 @@ function setupJuros() {
     const errEl = document.getElementById('juros-error');
 
     if (!Number.isFinite(capital) || capital <= 0) {
-      errEl.textContent = 'Informe um capital inicial maior que zero.';
+      errEl.textContent = M.juros.errCapital;
       errEl.hidden = false;
       return;
     }
     if (!Number.isFinite(rateInput) || rateInput < 0) {
-      errEl.textContent = 'Informe uma taxa de juros válida.';
+      errEl.textContent = M.juros.errRate;
       errEl.hidden = false;
       return;
     }
     if (!Number.isInteger(months) || months < 1 || months > 600) {
-      errEl.textContent = 'O período deve ficar entre 1 e 600 meses.';
+      errEl.textContent = M.juros.errMonths;
       errEl.hidden = false;
       return;
     }
@@ -934,7 +1644,7 @@ function setupJuros() {
 
       const tr = document.createElement('tr');
       tr.innerHTML = `
-        <td>Mês ${m}</td>
+        <td>${M.juros.monthLabel(m)}</td>
         <td>${brlFormatter.format(jurosMes)}</td>
         <td>${brlFormatter.format(jurosAcum)}</td>
         <td><strong>${brlFormatter.format(montante)}</strong></td>
@@ -945,7 +1655,7 @@ function setupJuros() {
     const totalInterest = montante - capital;
     document.getElementById('juros-montante').textContent = brlFormatter.format(montante);
     document.getElementById('juros-total-interest').textContent = brlFormatter.format(totalInterest);
-    document.getElementById('juros-monthly-rate').textContent = `${numFormatter.format(monthlyRate * 100)}% a.m.`;
+    document.getElementById('juros-monthly-rate').textContent = `${numFormatter.format(monthlyRate * 100)}${M.juros.monthlyUnit}`;
     document.getElementById('juros-result-box').hidden = false;
 
     lastJurosSnapshot = {
@@ -981,22 +1691,8 @@ function setupIdade() {
   let lastIdadeSnapshot = null;
 
   function getZodiacSign(day, month) {
-    const signs = [
-      { name: 'Capricórnio', endDay: 19 },
-      { name: 'Aquário', endDay: 18 },
-      { name: 'Peixes', endDay: 20 },
-      { name: 'Áries', endDay: 19 },
-      { name: 'Touro', endDay: 20 },
-      { name: 'Gêmeos', endDay: 20 },
-      { name: 'Câncer', endDay: 22 },
-      { name: 'Leão', endDay: 22 },
-      { name: 'Virgem', endDay: 22 },
-      { name: 'Libra', endDay: 22 },
-      { name: 'Escorpião', endDay: 21 },
-      { name: 'Sagitário', endDay: 21 },
-      { name: 'Capricórnio', endDay: 31 },
-    ];
-    return day <= signs[month - 1].endDay ? signs[month - 1].name : signs[month].name;
+    const endDays = [19, 18, 20, 19, 20, 20, 22, 22, 22, 22, 21, 21, 31];
+    return day <= endDays[month - 1] ? M.idade.signs[month - 1] : M.idade.signs[month];
   }
 
   form.addEventListener('submit', (e) => {
@@ -1005,7 +1701,7 @@ function setupIdade() {
     const errEl = document.getElementById('idade-error');
 
     if (!dobVal) {
-      errEl.textContent = 'Selecione uma data de nascimento.';
+      errEl.textContent = M.idade.errEmpty;
       errEl.hidden = false;
       return;
     }
@@ -1016,7 +1712,7 @@ function setupIdade() {
     const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
 
     if (birthDate > today) {
-      errEl.textContent = 'A data de nascimento não pode ser no futuro.';
+      errEl.textContent = M.idade.errFuture;
       errEl.hidden = false;
       return;
     }
@@ -1047,22 +1743,22 @@ function setupIdade() {
     const daysToNext = Math.round((nextBday - today) / (1000 * 60 * 60 * 24));
     const nextBdayLabel =
       daysToNext === 0
-        ? 'Hoje! Feliz aniversário!'
-        : `${nextBday.toLocaleDateString('pt-BR')} (${daysToNext} dias)`;
+        ? M.idade.todayBday
+        : `${nextBday.toLocaleDateString(CP_INTL)} (${daysToNext} ${M.idade.daysSuffix})`;
 
-    const weekday = birthDate.toLocaleDateString('pt-BR', { weekday: 'long' });
+    const weekday = birthDate.toLocaleDateString(CP_INTL, { weekday: 'long' });
     const zodiac = getZodiacSign(bd, bm);
-    const exactText = `${years} anos, ${months} meses e ${days} dias`;
+    const exactText = M.idade.exact(years, months, days);
 
     document.getElementById('idade-exact').textContent = exactText;
-    document.getElementById('idade-days-lived').textContent = `${numFormatter.format(daysLived)} dias`;
+    document.getElementById('idade-days-lived').textContent = `${numFormatter.format(daysLived)} ${M.idade.daysSuffix}`;
     document.getElementById('idade-next-bday').textContent = nextBdayLabel;
     document.getElementById('idade-weekday').textContent = weekday;
     document.getElementById('idade-zodiac').textContent = zodiac;
     document.getElementById('idade-result-box').hidden = false;
 
     lastIdadeSnapshot = {
-      input: { dob: birthDate.toLocaleDateString('pt-BR') },
+      input: { dob: birthDate.toLocaleDateString(CP_INTL) },
       output: { exact: exactText, daysLived, zodiac },
     };
   });
@@ -1140,19 +1836,17 @@ function setupGeradorTimes() {
   let balanceByLevel = false;
   let lastDrawnTeams = [];
 
-  const LOWER_WORDS = new Set(['da', 'de', 'do', 'das', 'dos', 'e']);
-
   function normalizeName(raw) {
     const cleaned = raw.trim().replace(/\s+/g, ' ');
     if (!cleaned) return '';
     return cleaned
       .split(' ')
       .map((word, idx) => {
-        const low = word.toLocaleLowerCase('pt-BR');
-        if (idx > 0 && LOWER_WORDS.has(low)) {
+        const low = word.toLocaleLowerCase(CP_INTL);
+        if (idx > 0 && M.times.lowerWords.has(low)) {
           return low;
         }
-        return low.charAt(0).toLocaleUpperCase('pt-BR') + low.slice(1);
+        return low.charAt(0).toLocaleUpperCase(CP_INTL) + low.slice(1);
       })
       .join(' ');
   }
@@ -1168,12 +1862,11 @@ function setupGeradorTimes() {
 
   function renderPlayersList() {
     const count = players.length;
-    counterEl.textContent =
-      count === 1 ? '1 nome adicionado' : `${count} nomes adicionados`;
+    counterEl.textContent = count === 1 ? M.times.count1 : M.times.countN(count);
 
     const nameCounts = new Map();
     for (const p of players) {
-      const key = p.name.toLocaleLowerCase('pt-BR');
+      const key = p.name.toLocaleLowerCase(CP_INTL);
       nameCounts.set(key, (nameCounts.get(key) || 0) + 1);
     }
 
@@ -1189,7 +1882,7 @@ function setupGeradorTimes() {
     playersListEl.innerHTML = '';
     for (const player of players) {
       const chip = document.createElement('div');
-      const isDup = (nameCounts.get(player.name.toLocaleLowerCase('pt-BR')) || 0) > 1;
+      const isDup = (nameCounts.get(player.name.toLocaleLowerCase(CP_INTL)) || 0) > 1;
       chip.className = `cp-times-player-chip${isDup ? ' is-dup' : ''}`;
 
       const nameSpan = document.createElement('span');
@@ -1199,13 +1892,13 @@ function setupGeradorTimes() {
       if (balanceByLevel) {
         const levelGroup = document.createElement('div');
         levelGroup.className = 'cp-times-level-group';
-        levelGroup.setAttribute('aria-label', `Nível de ${player.name}`);
+        levelGroup.setAttribute('aria-label', M.times.levelOf(player.name));
         for (const lvl of [1, 2, 3]) {
           const lvlBtn = document.createElement('button');
           lvlBtn.type = 'button';
           lvlBtn.className = 'cp-times-level-btn';
           lvlBtn.textContent = String(lvl);
-          lvlBtn.title = `Nível ${lvl}`;
+          lvlBtn.title = M.times.levelLabel(lvl);
           lvlBtn.setAttribute('aria-pressed', String(player.level === lvl));
           lvlBtn.addEventListener('click', () => {
             player.level = lvl;
@@ -1220,7 +1913,7 @@ function setupGeradorTimes() {
       removeBtn.type = 'button';
       removeBtn.className = 'cp-times-remove-btn';
       removeBtn.textContent = '✕';
-      removeBtn.setAttribute('aria-label', `Remover ${player.name}`);
+      removeBtn.setAttribute('aria-label', M.times.removeAria(player.name));
       removeBtn.addEventListener('click', () => {
         players = players.filter((item) => item.id !== player.id);
         errorEl.hidden = true;
@@ -1257,7 +1950,7 @@ function setupGeradorTimes() {
       singleInput.value = '';
       singleInput.focus();
     } else {
-      showToast('Digite um nome antes de adicionar.', 'error');
+      showToast(M.times.errSingle, 'error');
     }
   });
 
@@ -1273,9 +1966,9 @@ function setupGeradorTimes() {
     const added = addNames(lines);
     if (added > 0) {
       batchInput.value = '';
-      showToast(`${added} ${added === 1 ? 'nome importado' : 'nomes importados'}!`);
+      showToast(M.times.imported(added));
     } else {
-      showToast('Nenhum nome válido encontrado nas linhas.', 'error');
+      showToast(M.times.errBatch, 'error');
     }
   });
 
@@ -1345,13 +2038,13 @@ function setupGeradorTimes() {
       head.className = 'cp-times-card-head';
 
       const title = document.createElement('span');
-      title.textContent = `Time ${teamLetters[idx] || idx + 1}`;
+      title.textContent = `${M.times.teamPrefix} ${teamLetters[idx] || idx + 1}`;
 
       const badge = document.createElement('span');
       badge.style.fontSize = '0.78rem';
       badge.style.opacity = '0.92';
       badge.textContent =
-        members.length === 1 ? '1 participante' : `${members.length} participantes`;
+        members.length === 1 ? M.times.part1 : M.times.partN(members.length);
 
       head.append(title, badge);
 
@@ -1366,7 +2059,7 @@ function setupGeradorTimes() {
         if (balanceByLevel) {
           const lvlPill = document.createElement('span');
           lvlPill.className = 'cp-times-level-pill';
-          lvlPill.textContent = `Nível ${member.level}`;
+          lvlPill.textContent = M.times.levelLabel(member.level);
           li.appendChild(lvlPill);
         }
         ul.appendChild(li);
@@ -1379,12 +2072,12 @@ function setupGeradorTimes() {
 
   function executeDraw() {
     if (players.length < 2) {
-      errorEl.textContent = 'Adicione pelo menos 2 nomes para sortear os times.';
+      errorEl.textContent = M.times.errMin2;
       errorEl.hidden = false;
       return;
     }
     if (players.length < teamCount) {
-      errorEl.textContent = `Adicione pelo menos ${teamCount} nomes para dividir em ${teamCount} times.`;
+      errorEl.textContent = M.times.errMinTeams(teamCount);
       errorEl.hidden = false;
       return;
     }
@@ -1412,18 +2105,18 @@ function setupGeradorTimes() {
     if (lastDrawnTeams.length === 0) return;
     const teamLetters = ['A', 'B', 'C', 'D'];
     const lines = lastDrawnTeams.map((members, idx) => {
-      const header = `🎲 Time ${teamLetters[idx] || idx + 1} (${members.length})`;
+      const header = `🎲 ${M.times.teamPrefix} ${teamLetters[idx] || idx + 1} (${members.length})`;
       const namesList = members
-        .map((m) => (balanceByLevel ? `- ${m.name} (Nível ${m.level})` : `- ${m.name}`))
+        .map((m) => (balanceByLevel ? `- ${m.name} (${M.times.levelLabel(m.level)})` : `- ${m.name}`))
         .join('\n');
       return `${header}\n${namesList}`;
     });
-    const text = `${lines.join('\n\n')}\n\nSorteado com CaixaPrática (F2APPS)`;
+    const text = `${lines.join('\n\n')}\n\n${M.times.copyFooter}`;
     try {
       await navigator.clipboard.writeText(text);
-      showToast('Resultado copiado!');
+      showToast(M.times.copied);
     } catch {
-      showToast('Não foi possível acessar a área de transferência.', 'error');
+      showToast(M.copyErr, 'error');
     }
   });
 
@@ -1438,26 +2131,26 @@ function setupGeradorTimes() {
         throw new Error('html2canvas indisponível.');
       }
       const canvas = await window.html2canvas(gridEl, {
-        backgroundColor: '#0f1115',
+        backgroundColor: document.documentElement.dataset.cpTheme === 'light' ? '#f8fafc' : '#0f1115',
         scale: 2,
       });
       canvas.toBlob((blob) => {
         if (!blob) {
-          showToast('Falha ao gerar imagem dos times.', 'error');
+          showToast(M.times.imgErr, 'error');
           imgBtn.disabled = false;
           return;
         }
         const url = URL.createObjectURL(blob);
         const link = document.createElement('a');
         link.href = url;
-        link.download = 'times-sorteados-caixapratica.png';
+        link.download = M.times.imgFile;
         link.click();
         setTimeout(() => URL.revokeObjectURL(url), 1000);
-        showToast('Imagem baixada!');
+        showToast(M.times.imgSaved);
         imgBtn.disabled = false;
       }, 'image/png');
     } catch {
-      showToast('Conecte-se uma vez à internet para baixar o exportador de imagem.', 'error');
+      showToast(M.times.imgOffline, 'error');
       imgBtn.disabled = false;
     }
   });
@@ -1585,7 +2278,7 @@ function setupGeradorOrcamento() {
     const m = String(d.getMonth() + 1).padStart(2, '0');
     const day = String(d.getDate()).padStart(2, '0');
     const rand = String(Math.floor(1000 + Math.random() * 9000));
-    return `ORC-${y}${m}${day}-${rand}`;
+    return `${M.orc.prefix}-${y}${m}${day}-${rand}`;
   }
 
   function hexToRgb(hex, fallback = F2_GREEN_MAIN) {
@@ -1597,9 +2290,9 @@ function setupGeradorOrcamento() {
   }
 
   function formatBrDate(isoDate) {
-    if (!isoDate || !isoDate.includes('-')) return new Date().toLocaleDateString('pt-BR');
+    if (!isoDate || !isoDate.includes('-')) return new Date().toLocaleDateString(CP_INTL);
     const [y, m, d] = isoDate.split('-').map(Number);
-    return new Date(y, m - 1, d).toLocaleDateString('pt-BR');
+    return new Date(y, m - 1, d).toLocaleDateString(CP_INTL);
   }
 
   function computeValidUntilDate(isoDate, days) {
@@ -1611,7 +2304,7 @@ function setupGeradorOrcamento() {
       : new Date();
     const safeDays = Math.max(1, parseInt(days, 10) || 15);
     base.setDate(base.getDate() + safeDays);
-    return base.toLocaleDateString('pt-BR');
+    return base.toLocaleDateString(CP_INTL);
   }
 
   function slugify(str, fallback = 'cliente') {
@@ -1641,13 +2334,13 @@ function setupGeradorOrcamento() {
     if (summaryDiscountRowEl) summaryDiscountRowEl.hidden = isSimple;
 
     if (itemsTitleEl) {
-      itemsTitleEl.textContent = isSimple ? 'Item e valor *' : '4. Itens do orçamento *';
+      itemsTitleEl.textContent = isSimple ? M.orc.simpleTitle : M.orc.completeTitle;
     }
     if (addItemBtn) {
-      addItemBtn.textContent = '➕ Adicionar item';
+      addItemBtn.textContent = M.orc.addItem;
     }
     if (resetBtn) {
-      resetBtn.textContent = isSimple ? '🔄 Limpar' : '🔄 Novo orçamento';
+      resetBtn.textContent = isSimple ? M.orc.resetSimple : M.orc.resetComplete;
     }
 
     itemsErrEl.hidden = true;
@@ -1661,22 +2354,22 @@ function setupGeradorOrcamento() {
   function applyPlanUI(activeLicense) {
     isPro = Boolean(activeLicense);
     if (isPro) {
-      planBadgeEl.textContent = `Versão Pro Ativa (${activeLicense.displayId}) · Marca personalizada liberada`;
+      planBadgeEl.textContent = M.orc.proActive(activeLicense.displayId);
       unlockOpenBtn.hidden = true;
       lockResetBtn.hidden = false;
       proPanelEl.dataset.locked = 'false';
-      proStatusPill.textContent = 'ATIVO';
+      proStatusPill.textContent = M.orc.proStatusActive;
       logoInput.disabled = false;
       colorPrimaryInput.disabled = false;
       colorSecondaryInput.disabled = false;
       includeBrandCheckbox.disabled = false;
-      brandHelpEl.textContent = 'Versão Pro ativa: você pode desmarcar para gerar PDF sem marca F2APPS.';
+      brandHelpEl.textContent = M.orc.brandProHelp;
     } else {
-      planBadgeEl.textContent = 'Versão Grátis · Marca F2APPS inclusa';
+      planBadgeEl.textContent = M.orc.freeBadge;
       unlockOpenBtn.hidden = false;
       lockResetBtn.hidden = true;
       proPanelEl.dataset.locked = 'true';
-      proStatusPill.textContent = 'BLOQUEADO NO GRÁTIS';
+      proStatusPill.textContent = M.orc.proStatusLocked;
       logoInput.disabled = true;
       colorPrimaryInput.disabled = true;
       colorSecondaryInput.disabled = true;
@@ -1689,7 +2382,7 @@ function setupGeradorOrcamento() {
       logoInput.value = '';
       includeBrandCheckbox.checked = true;
       includeBrandCheckbox.disabled = true;
-      brandHelpEl.textContent = 'Obrigatório na versão grátis (desmarcável na versão Pro).';
+      brandHelpEl.textContent = M.orc.brandFreeHelp;
     }
   }
 
@@ -1739,14 +2432,12 @@ function setupGeradorOrcamento() {
       const descLabel = document.createElement('label');
       descLabel.className = 'cp-label';
       descLabel.htmlFor = `orc-item-desc-${item.id}`;
-      descLabel.textContent = isSimple ? 'Item' : 'Descrição do item';
+      descLabel.textContent = isSimple ? M.orc.itemSimple : M.orc.itemDesc;
       const descInput = document.createElement('input');
       descInput.id = `orc-item-desc-${item.id}`;
       descInput.type = 'text';
       descInput.className = 'cp-input';
-      descInput.placeholder = isSimple
-        ? 'Ex.: Produto, peça ou serviço'
-        : 'Ex.: Produto, instalação ou entrega';
+      descInput.placeholder = isSimple ? M.orc.phSimple : M.orc.phComplete;
       descInput.value = item.desc;
       descField.append(descLabel, descInput);
 
@@ -1762,14 +2453,14 @@ function setupGeradorOrcamento() {
       const unitLabel = document.createElement('label');
       unitLabel.className = 'cp-label';
       unitLabel.htmlFor = `orc-item-unit-${item.id}`;
-      unitLabel.textContent = isSimple ? 'Valor (R$)' : 'Unitário (R$)';
+      unitLabel.textContent = isSimple ? M.orc.valSimple : M.orc.valUnit;
       const unitInput = document.createElement('input');
       unitInput.id = `orc-item-unit-${item.id}`;
       unitInput.type = 'number';
       unitInput.min = '0.01';
       unitInput.step = '0.01';
       unitInput.inputMode = 'decimal';
-      unitInput.placeholder = '0,00';
+      unitInput.placeholder = M.orc.phMoney;
       unitInput.className = 'cp-input';
       unitInput.value = item.unit;
       unitField.append(unitLabel, unitInput);
@@ -1780,12 +2471,12 @@ function setupGeradorOrcamento() {
       removeBtn.className = 'cp-secondary-btn';
       removeBtn.style.minHeight = '44px';
       removeBtn.style.padding = '8px 12px';
-      removeBtn.textContent = '🗑️ Remover';
-      removeBtn.setAttribute('aria-label', 'Remover item');
+      removeBtn.textContent = M.orc.removeBtn;
+      removeBtn.setAttribute('aria-label', M.orc.removeAria);
 
       removeBtn.addEventListener('click', () => {
         if (items.length <= 1) {
-          itemsErrEl.textContent = 'O orçamento precisa ter pelo menos 1 item.';
+          itemsErrEl.textContent = M.orc.errMin1;
           itemsErrEl.hidden = false;
           return;
         }
@@ -1811,7 +2502,7 @@ function setupGeradorOrcamento() {
         const qtyLabel = document.createElement('label');
         qtyLabel.className = 'cp-label';
         qtyLabel.htmlFor = `orc-item-qty-${item.id}`;
-        qtyLabel.textContent = 'Qtd';
+        qtyLabel.textContent = M.orc.qtyLabel;
         const qtyInput = document.createElement('input');
         qtyInput.id = `orc-item-qty-${item.id}`;
         qtyInput.type = 'number';
@@ -1827,7 +2518,7 @@ function setupGeradorOrcamento() {
         subField.className = 'cp-field';
         const subLabel = document.createElement('span');
         subLabel.className = 'cp-label';
-        subLabel.textContent = 'Subtotal';
+        subLabel.textContent = M.orc.subtotalLabel;
         const subVal = document.createElement('div');
         subVal.className = 'cp-orcamento-line-sub';
         const qNum = parseFloat(item.qty);
@@ -1916,7 +2607,7 @@ function setupGeradorOrcamento() {
   addItemBtn.addEventListener('click', addEmptyItem);
   resetBtn.addEventListener('click', () => {
     resetQuoteForm();
-    showToast('Formulário limpo em memória.');
+    showToast(M.orc.clearedToast);
   });
 
   profNameInput.addEventListener('input', () => {
@@ -1944,12 +2635,12 @@ function setupGeradorOrcamento() {
     const file = logoInput.files?.[0];
     if (!file) return;
     if (!file.type.startsWith('image/')) {
-      showToast('Selecione um arquivo de imagem válido (PNG, JPG ou WebP).', 'error');
+      showToast(M.orc.imgInvalid, 'error');
       logoInput.value = '';
       return;
     }
     if (file.size > 2 * 1024 * 1024) {
-      showToast('A logo deve ter no máximo 2 MB.', 'error');
+      showToast(M.orc.imgTooBig, 'error');
       logoInput.value = '';
       return;
     }
@@ -2016,13 +2707,13 @@ function setupGeradorOrcamento() {
       const api = await getLicenseApi();
       const res = await api.activateLicense(licenseInput.value);
       if (!res.valid) {
-        licenseErr.textContent = res.reason || 'Chave inválida.';
+        licenseErr.textContent = res.reason || M.orc.keyInvalid;
         licenseErr.hidden = false;
         return;
       }
       applyPlanUI({ ...res.record, displayId: res.displayId });
       licenseModal.hidden = true;
-      showToast('Versão Pro desbloqueada neste navegador!');
+      showToast(M.orc.proUnlocked);
     } finally {
       licenseSubmitBtn.disabled = false;
     }
@@ -2032,7 +2723,7 @@ function setupGeradorOrcamento() {
     const api = await getLicenseApi();
     await api.deactivateLicense();
     applyPlanUI(null);
-    showToast('Licença removida deste dispositivo.');
+    showToast(M.orc.proDeactivated);
   });
 
   function validateQuoteForm() {
@@ -2042,7 +2733,7 @@ function setupGeradorOrcamento() {
     if (!isSimple) {
       if (!profNameInput.value.trim()) {
         profNameInput.classList.add('cp-input-error');
-        profNameErr.textContent = 'Informe o nome do profissional ou empresa.';
+        profNameErr.textContent = M.orc.errProf;
         profNameErr.hidden = false;
         valid = false;
       } else {
@@ -2052,7 +2743,7 @@ function setupGeradorOrcamento() {
     }
 
     if (items.length === 0) {
-      itemsErrEl.textContent = 'Adicione pelo menos 1 item ao orçamento.';
+      itemsErrEl.textContent = M.orc.errNoItems;
       itemsErrEl.hidden = false;
       valid = false;
     } else {
@@ -2066,21 +2757,17 @@ function setupGeradorOrcamento() {
 
         if (!item.desc.trim()) {
           descEl?.classList.add('cp-input-error');
-          itemIssue = isSimple
-            ? 'Informe o nome de todos os itens.'
-            : 'Preencha a descrição de todos os itens.';
+          itemIssue = isSimple ? M.orc.errSimpleDesc : M.orc.errCompDesc;
           valid = false;
         }
         if (!isSimple && (!Number.isFinite(q) || q <= 0)) {
           qtyEl?.classList.add('cp-input-error');
-          itemIssue = itemIssue || 'Quantidade e valor unitário devem ser maiores que zero.';
+          itemIssue = itemIssue || M.orc.errQtyUnit;
           valid = false;
         }
         if (!Number.isFinite(u) || u <= 0) {
           unitEl?.classList.add('cp-input-error');
-          itemIssue = itemIssue || (isSimple
-            ? 'Informe um valor maior que zero para cada item.'
-            : 'Quantidade e valor unitário devem ser maiores que zero.');
+          itemIssue = itemIssue || (isSimple ? M.orc.errSimpleVal : M.orc.errQtyUnit);
           valid = false;
         }
       }
@@ -2165,7 +2852,7 @@ function setupGeradorOrcamento() {
       doc.text(profNameInput.value.trim(), 20 + drawW + 10, 14);
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(9);
-      doc.text('Proposta Comercial / Orçamento', 20 + drawW + 10, 19.5);
+      doc.text(M.orc.pdfProposal, 20 + drawW + 10, 19.5);
     } else if (useProIdentity) {
       doc.setTextColor(255, 255, 255);
       doc.setFont('helvetica', 'bold');
@@ -2173,18 +2860,18 @@ function setupGeradorOrcamento() {
       doc.text(profNameInput.value.trim(), 20, 14);
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(9.5);
-      doc.text('Orçamento Comercial', 20, 20.5);
+      doc.text(M.orc.pdfQuote, 20, 20.5);
     } else {
       // Identidade oficial F2 APPS
       doc.setTextColor(255, 255, 255);
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(16.5);
-      doc.text('F2 APPS · Soluções para Negócios', 20, 13);
+      doc.text(M.orc.pdfBrandHeading, 20, 13);
 
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(9);
       doc.setTextColor(232, 245, 240);
-      doc.text('Micro e macro soluções para o dia a dia  |  CaixaPrática', 20, 19.5);
+      doc.text(M.orc.pdfBrandSub, 20, 19.5);
 
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(7.5);
@@ -2218,23 +2905,23 @@ function setupGeradorOrcamento() {
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(8.8);
         doc.setTextColor(...F2_DARK_BLUE);
-        doc.text('F2 APPS — Soluções para Negócios', 20, 277.5);
+        doc.text(M.orc.pdfFooterHeading, 20, 277.5);
 
         doc.setFont('helvetica', 'normal');
         doc.setFontSize(8);
         doc.setTextColor(...F2_GRAY_MUTED);
-        doc.text('Micro e macro soluções para o dia a dia  ·  f2apps.com  ·  @f2.apps', 20, 282.2);
+        doc.text(M.orc.pdfFooterSub, 20, 282.2);
 
         const bottomNote = isSimple
-          ? 'Documento gerado 100% no navegador com CaixaPrática (nenhum dado enviado a servidores)'
-          : `Orçamento válido até ${validUntilBr}  ·  Gerado localmente com CaixaPrática`;
+          ? M.orc.pdfFooterSimpleNote
+          : M.orc.pdfFooterValidNote(validUntilBr);
         doc.text(bottomNote, 20, 286.8);
 
         if (qrDataUrl) {
           doc.addImage(qrDataUrl, 'GIF', 176, 274.5, 14, 14);
         }
         if (totalPages > 1) {
-          doc.text(`Página ${pageIdx} de ${totalPages}`, qrDataUrl ? 172 : 190, 277.5, {
+          doc.text(M.orc.pdfPage(pageIdx, totalPages), qrDataUrl ? 172 : 190, 277.5, {
             align: 'right',
           });
         }
@@ -2246,9 +2933,9 @@ function setupGeradorOrcamento() {
           .filter(Boolean)
           .join(' · ');
         doc.text(footerPro, 20, 278.5);
-        doc.text(`Orçamento válido até ${validUntilBr}`, 20, 284);
+        doc.text(M.orc.pdfValidUntil(validUntilBr), 20, 284);
         if (totalPages > 1) {
-          doc.text(`Página ${pageIdx} de ${totalPages}`, 190, 278.5, { align: 'right' });
+          doc.text(M.orc.pdfPage(pageIdx, totalPages), 190, 278.5, { align: 'right' });
         }
       }
     }
@@ -2257,7 +2944,7 @@ function setupGeradorOrcamento() {
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (!validateQuoteForm()) {
-      showToast('Verifique os campos obrigatórios destacados.', 'error');
+      showToast(M.orc.errCheckFields, 'error');
       return;
     }
 
@@ -2265,7 +2952,7 @@ function setupGeradorOrcamento() {
     offlineWarnEl.hidden = true;
     generateBtn.disabled = true;
     const originalBtnLabel = generateBtn.textContent;
-    generateBtn.textContent = '⏳ Gerando PDF...';
+    generateBtn.textContent = M.orc.generatingBtn;
 
     const useProIdentity = !isSimple && isPro;
     const includeF2Footer = isSimple ? true : (isPro ? includeBrandCheckbox.checked : true);
@@ -2313,17 +3000,17 @@ function setupGeradorOrcamento() {
         doc.setTextColor(...darkRgb);
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(13.5);
-        doc.text('ORÇAMENTO', 27, y + 7.8);
+        doc.text(M.orc.pdfDocTitleSimple, 27, y + 7.8);
 
         doc.setFont('helvetica', 'normal');
         doc.setFontSize(9);
         doc.setTextColor(...mutedRgb);
-        doc.text('Documento gerado via CaixaPrática · F2 APPS', 27, y + 13);
+        doc.text(M.orc.pdfSimpleSource, 27, y + 13);
 
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(9.5);
         doc.setTextColor(...darkRgb);
-        doc.text(`Emitido em ${emissionBr}`, 185, y + 9.5, { align: 'right' });
+        doc.text(M.orc.pdfIssuedOn(emissionBr), 185, y + 9.5, { align: 'right' });
 
         y += 23;
 
@@ -2334,8 +3021,8 @@ function setupGeradorOrcamento() {
           doc.setFont('helvetica', 'bold');
           doc.setFontSize(9.2);
           doc.text('#', 24, posY + 6.2);
-          doc.text('Item', 34, posY + 6.2);
-          doc.text('Valor', 186, posY + 6.2, { align: 'right' });
+          doc.text(M.orc.pdfColItem, 34, posY + 6.2);
+          doc.text(M.orc.pdfColValue, 186, posY + 6.2, { align: 'right' });
           return posY + 9.5;
         }
 
@@ -2394,7 +3081,7 @@ function setupGeradorOrcamento() {
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(9.5);
         doc.setTextColor(...mutedRgb);
-        doc.text('VALOR TOTAL', 113, y + 8.5);
+        doc.text(M.orc.pdfTotalBox, 113, y + 8.5);
 
         doc.setFontSize(13.5);
         doc.setTextColor(...darkRgb);
@@ -2409,7 +3096,7 @@ function setupGeradorOrcamento() {
 
         const firstItemSlug = slugify(items[0]?.desc, 'item');
         const dateTag = getLocalDateKey().replace(/-/g, '');
-        doc.save(`orcamento-simples-${dateTag}-${firstItemSlug}.pdf`);
+        doc.save(`${M.orc.pdfSimpleSlug}-${dateTag}-${firstItemSlug}.pdf`);
       } else {
         // ============================================================
         // MODO COMPLETO: Profissional, Cliente, Qtd, Desconto e Notas
@@ -2430,29 +3117,29 @@ function setupGeradorOrcamento() {
         doc.setTextColor(...darkRgb);
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(13);
-        doc.text(`ORÇAMENTO Nº ${quoteNumber}`, 26.5, y + 7.5);
+        doc.text(M.orc.pdfNumTitle(quoteNumber), 26.5, y + 7.5);
 
         doc.setFont('helvetica', 'normal');
         doc.setFontSize(9.2);
         doc.setTextColor(...mutedRgb);
-        doc.text(`Emissão: ${emissionBr}   |   Validade: ${validDays} dias (até ${validUntilBr})`, 26.5, y + 13.5);
+        doc.text(M.orc.pdfIssueValid(emissionBr, validDays, validUntilBr), 26.5, y + 13.5);
 
         y += 24;
 
         // Coluna esquerda: Profissional | Coluna direita: Cliente
         const profLines = [profNameInput.value.trim()];
-        if (profPhoneInput.value.trim()) profLines.push(`Tel/WhatsApp: ${profPhoneInput.value.trim()}`);
-        if (profEmailInput.value.trim()) profLines.push(`E-mail: ${profEmailInput.value.trim()}`);
-        if (profCityInput.value.trim()) profLines.push(`Cidade: ${profCityInput.value.trim()}`);
+        if (profPhoneInput.value.trim()) profLines.push(`${M.orc.pdfTel} ${profPhoneInput.value.trim()}`);
+        if (profEmailInput.value.trim()) profLines.push(`${M.orc.pdfEmail} ${profEmailInput.value.trim()}`);
+        if (profCityInput.value.trim()) profLines.push(`${M.orc.pdfCity} ${profCityInput.value.trim()}`);
 
-        const clientLines = [clientNameInput.value.trim() || 'Cliente não informado'];
-        if (clientContactInput.value.trim()) clientLines.push(`Contato: ${clientContactInput.value.trim()}`);
+        const clientLines = [clientNameInput.value.trim() || M.orc.pdfClientFallback];
+        if (clientContactInput.value.trim()) clientLines.push(`${M.orc.pdfContact} ${clientContactInput.value.trim()}`);
 
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(8.5);
         doc.setTextColor(...accentRgb);
-        doc.text('DE (PROFISSIONAL)', 20, y);
-        doc.text('PARA (CLIENTE)', 110, y);
+        doc.text(M.orc.pdfFrom, 20, y);
+        doc.text(M.orc.pdfTo, 110, y);
 
         y += 4.5;
         doc.setFont('helvetica', 'normal');
@@ -2482,10 +3169,10 @@ function setupGeradorOrcamento() {
           doc.setFont('helvetica', 'bold');
           doc.setFontSize(8.8);
           doc.text('#', 23, posY + 5.7);
-          doc.text('Descrição', 32, posY + 5.7);
-          doc.text('Qtd', 124, posY + 5.7, { align: 'right' });
-          doc.text('Unit.', 154, posY + 5.7, { align: 'right' });
-          doc.text('Subtotal', 187, posY + 5.7, { align: 'right' });
+          doc.text(M.orc.pdfColDesc, 32, posY + 5.7);
+          doc.text(M.orc.pdfColQty, 124, posY + 5.7, { align: 'right' });
+          doc.text(M.orc.pdfColUnit, 154, posY + 5.7, { align: 'right' });
+          doc.text(M.orc.pdfColSub, 187, posY + 5.7, { align: 'right' });
           return posY + 8.5;
         }
 
@@ -2550,7 +3237,7 @@ function setupGeradorOrcamento() {
         doc.setFont('helvetica', 'normal');
         doc.setFontSize(9.5);
         doc.setTextColor(...mutedRgb);
-        doc.text('Subtotal:', 118, y + 7);
+        doc.text(`${M.orc.subtotalLabel}:`, 118, y + 7);
         doc.setTextColor(...darkRgb);
         doc.text(brlFormatter.format(subtotal), 186, y + 7, { align: 'right' });
 
@@ -2558,7 +3245,9 @@ function setupGeradorOrcamento() {
         if (discountAmount > 0) {
           const rawDiscVal = parseFloat(discountValInput.value) || 0;
           const discLabel =
-            discountType === 'percent' ? `Desconto (${numFormatter.format(rawDiscVal)}%):` : 'Desconto:';
+            discountType === 'percent'
+              ? M.orc.pdfDiscountPct(numFormatter.format(rawDiscVal))
+              : M.orc.pdfDiscountFixed;
           doc.setTextColor(...mutedRgb);
           doc.text(discLabel, 118, y + 13);
           doc.setTextColor(185, 28, 28);
@@ -2569,7 +3258,7 @@ function setupGeradorOrcamento() {
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(11.5);
         doc.setTextColor(...darkRgb);
-        doc.text('TOTAL:', 118, totalRowY);
+        doc.text(M.orc.pdfTotalColon, 118, totalRowY);
         doc.setTextColor(...accentRgb);
         doc.text(brlFormatter.format(total), 186, totalRowY, { align: 'right' });
 
@@ -2578,14 +3267,14 @@ function setupGeradorOrcamento() {
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(9.5);
         doc.setTextColor(...darkRgb);
-        doc.text(`Forma de pagamento: ${paymentSelect.value}`, 20, y);
+        doc.text(`${M.orc.pdfPayment} ${paymentSelect.value}`, 20, y);
 
         if (wrappedNotes.length > 0) {
           y += 6.5;
           doc.setFont('helvetica', 'bold');
           doc.setFontSize(9);
           doc.setTextColor(...mutedRgb);
-          doc.text('Observações / condições:', 20, y);
+          doc.text(M.orc.pdfNotes, 20, y);
           y += 4.5;
           doc.setFont('helvetica', 'normal');
           doc.setTextColor(...darkRgb);
@@ -2599,16 +3288,16 @@ function setupGeradorOrcamento() {
           qrDataUrl,
         });
 
-        const fileNumSlug = slugify(quoteNumber, 'orcamento');
-        const clientSlug = slugify(clientNameInput.value, 'cliente');
-        doc.save(`orcamento-${fileNumSlug}-${clientSlug}.pdf`);
+        const fileNumSlug = slugify(quoteNumber, M.orc.pdfCompleteSlug);
+        const clientSlug = slugify(clientNameInput.value, 'client');
+        doc.save(`${M.orc.pdfCompleteSlug}-${fileNumSlug}-${clientSlug}.pdf`);
       }
 
-      showToast('PDF gerado! Nenhum dado foi enviado.');
+      showToast(M.orc.pdfSuccess);
     } catch (err) {
       console.error('Erro ao gerar PDF:', err);
       offlineWarnEl.hidden = false;
-      showToast('Conecte-se à internet uma vez para baixar o gerador de PDF.', 'error');
+      showToast(M.orc.pdfOfflineErr, 'error');
     } finally {
       generateBtn.disabled = false;
       generateBtn.textContent = originalBtnLabel;
@@ -2664,7 +3353,7 @@ function setupCalculadoraImc() {
   let heightUnit = 'cm'; // 'cm' | 'm'
   let lastImcSummary = '';
 
-  const oneDecFormatter = new Intl.NumberFormat('pt-BR', {
+  const oneDecFormatter = new Intl.NumberFormat(CP_INTL, {
     minimumFractionDigits: 1,
     maximumFractionDigits: 1,
   });
@@ -2673,7 +3362,7 @@ function setupCalculadoraImc() {
     if (imc < 18.5) {
       return {
         level: 'under',
-        label: 'Abaixo do peso',
+        label: M.imc.under,
         badgeBg: 'rgba(56, 189, 248, 0.2)',
         badgeColor: '#7dd3fc',
       };
@@ -2681,7 +3370,7 @@ function setupCalculadoraImc() {
     if (imc < 25) {
       return {
         level: 'normal',
-        label: 'Peso normal',
+        label: M.imc.normal,
         badgeBg: 'rgba(16, 185, 129, 0.2)',
         badgeColor: '#6ee7b7',
       };
@@ -2689,7 +3378,7 @@ function setupCalculadoraImc() {
     if (imc < 30) {
       return {
         level: 'over',
-        label: 'Sobrepeso',
+        label: M.imc.over,
         badgeBg: 'rgba(234, 179, 8, 0.2)',
         badgeColor: '#fde047',
       };
@@ -2697,7 +3386,7 @@ function setupCalculadoraImc() {
     if (imc < 35) {
       return {
         level: 'ob1',
-        label: 'Obesidade Grau I',
+        label: M.imc.ob1,
         badgeBg: 'rgba(249, 115, 22, 0.22)',
         badgeColor: '#fdba74',
       };
@@ -2705,14 +3394,14 @@ function setupCalculadoraImc() {
     if (imc < 40) {
       return {
         level: 'ob2',
-        label: 'Obesidade Grau II',
+        label: M.imc.ob2,
         badgeBg: 'rgba(239, 68, 68, 0.22)',
         badgeColor: '#fca5a5',
       };
     }
     return {
       level: 'ob3',
-      label: 'Obesidade Grau III',
+      label: M.imc.ob3,
       badgeBg: 'rgba(220, 38, 38, 0.28)',
       badgeColor: '#fecaca',
     };
@@ -2743,8 +3432,8 @@ function setupCalculadoraImc() {
       }
 
       heightUnit = nextUnit;
-      heightLabel.textContent = heightUnit === 'cm' ? 'Altura (cm)' : 'Altura (m)';
-      heightInput.placeholder = heightUnit === 'cm' ? 'Ex.: 175' : 'Ex.: 1.75';
+      heightLabel.textContent = heightUnit === 'cm' ? M.imc.heightCm : M.imc.heightM;
+      heightInput.placeholder = heightUnit === 'cm' ? M.imc.phCm : M.imc.phM;
 
       document.querySelectorAll('[data-imc-unit]').forEach((b) => {
         const active = b === btn;
@@ -2774,7 +3463,7 @@ function setupCalculadoraImc() {
     let hasError = false;
     if (!Number.isFinite(weight) || weight <= 0 || weight > 500) {
       weightInput.classList.add('cp-input-error');
-      weightErr.textContent = 'Informe um peso válido em kg (ex.: 72).';
+      weightErr.textContent = M.imc.errWeight;
       weightErr.hidden = false;
       hasError = true;
     }
@@ -2782,10 +3471,7 @@ function setupCalculadoraImc() {
     const heightM = heightUnit === 'cm' ? rawHeight / 100 : rawHeight;
     if (!Number.isFinite(heightM) || heightM < 0.4 || heightM > 2.6) {
       heightInput.classList.add('cp-input-error');
-      heightErr.textContent =
-        heightUnit === 'cm'
-          ? 'Informe uma altura válida em centímetros (ex.: 175).'
-          : 'Informe uma altura válida em metros (ex.: 1.75).';
+      heightErr.textContent = heightUnit === 'cm' ? M.imc.errCm : M.imc.errM;
       heightErr.hidden = false;
       hasError = true;
     }
@@ -2810,13 +3496,13 @@ function setupCalculadoraImc() {
     const notes = [];
     if (Number.isInteger(age) && age > 0) {
       if (age < 18) {
-        notes.push('Para menores de 18 anos, a avaliação ideal usa curvas de percentil pediátricas por idade e sexo.');
+        notes.push(M.imc.noteMinor);
       } else if (age >= 60) {
-        notes.push('Para pessoas com 60 anos ou mais, alguns protocolos clínicos adotam faixa eutrófica entre 22 e 27 kg/m².');
+        notes.push(M.imc.noteSenior);
       }
     }
     if (sex) {
-      notes.push(`Contexto informado: ${sex}. O cálculo considera massa total sem diferenciar músculo e gordura.`);
+      notes.push(M.imc.noteSex(sex));
     }
 
     if (notes.length > 0) {
@@ -2826,7 +3512,14 @@ function setupCalculadoraImc() {
       contextNoteEl.hidden = true;
     }
 
-    lastImcSummary = `IMC: ${oneDecFormatter.format(imc)} (${info.label}) | Peso: ${oneDecFormatter.format(weight)} kg | Altura: ${numFormatter.format(heightM)} m | Faixa saudável: ${oneDecFormatter.format(minKg)} kg a ${oneDecFormatter.format(maxKg)} kg`;
+    lastImcSummary = M.imc.summary(
+      oneDecFormatter.format(imc),
+      info.label,
+      oneDecFormatter.format(weight),
+      numFormatter.format(heightM),
+      oneDecFormatter.format(minKg),
+      oneDecFormatter.format(maxKg)
+    );
 
     resultCard.hidden = false;
   });
@@ -2835,9 +3528,9 @@ function setupCalculadoraImc() {
     if (!lastImcSummary) return;
     try {
       await navigator.clipboard.writeText(lastImcSummary);
-      showToast('Resultado do IMC copiado!');
+      showToast(M.imc.copied);
     } catch {
-      showToast('Não foi possível acessar a área de transferência.', 'error');
+      showToast(M.copyErr, 'error');
     }
   });
 }
@@ -2845,6 +3538,7 @@ function setupCalculadoraImc() {
 /* ------------------------------------------------------------
    BOOTSTRAP POR PÁGINA
    ------------------------------------------------------------ */
+initLanguageSwitcher();
 initThemeToggle();
 initConnectivityBadge();
 initPWA();

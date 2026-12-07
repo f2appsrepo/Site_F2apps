@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Free Random Team Generator (Fisher-Yates) | CaixaPrática</title>
+    <meta
+      name="description"
+      content="Split players into 2, 3, or 4 random or skill-balanced teams using Fisher-Yates shuffling. Free, no sign-up, 100% local and offline."
+    />
+    <link rel="canonical" href="https://f2apps.com/en/caixa-pratica/gerador-times" />
+    <link rel="alternate" hreflang="pt-BR" href="https://f2apps.com/caixa-pratica/gerador-times" />
+    <link rel="alternate" hreflang="en" href="https://f2apps.com/en/caixa-pratica/gerador-times" />
+    <link rel="alternate" hreflang="es" href="https://f2apps.com/es/caixa-pratica/gerador-times" />
+    <link rel="alternate" hreflang="x-default" href="https://f2apps.com/caixa-pratica/gerador-times" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="pt_BR" />
+    <meta property="og:locale:alternate" content="es_ES" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CaixaPrática — F2APPS" />
+    <meta property="og:title" content="Free Random Team Generator (Fisher-Yates) | CaixaPrática" />
+    <meta
+      property="og:description"
+      content="Divide participants into 2, 3, or 4 fair teams with Fisher-Yates shuffling and optional skill-level balancing right in your browser."
+    />
+    <meta property="og:url" content="https://f2apps.com/en/caixa-pratica/gerador-times" />
+    <meta property="og:image" content="https://f2apps.com/og/caixa-pratica-gerador-times.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free Random Team Generator | CaixaPrática" />
+    <meta
+      name="twitter:description"
+      content="Fair team picker for soccer, basketball, games, and workshops. Works offline and stores nothing."
+    />
+    <meta name="theme-color" content="#00C9A7" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="CaixaPrática" />
+    <link rel="manifest" href="/caixa-pratica/manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="/caixa-pratica/icon.svg" />
+    <script>(function(){try{var t=localStorage.getItem('cp-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.cpTheme=t;}}catch(e){}})();</script>
+    <link rel="stylesheet" href="/caixa-pratica/styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Random Team Generator — CaixaPrática",
+            "url": "https://f2apps.com/en/caixa-pratica/gerador-times",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "All",
+            "browserRequirements": "Runs 100% offline in browser memory without saving data.",
+            "inLanguage": "en",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How does the random team draw work?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The generator uses the Fisher-Yates algorithm to shuffle names uniformly and then deals them round-robin across 2, 3, or 4 teams."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I enable skill-level balancing?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Turn on 'Balance by level' and tag each player as level 1, 2, or 3. Players in each tier are spread evenly across all teams."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Are the player names saved anywhere?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Everything exists solely in tab memory while open. Closing or refreshing the page discards the entire list."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "F2APPS", "item": "https://f2apps.com/en" },
+              { "@type": "ListItem", "position": 2, "name": "CaixaPrática", "item": "https://f2apps.com/en/caixa-pratica" },
+              { "@type": "ListItem", "position": 3, "name": "Random Team Generator", "item": "https://f2apps.com/en/caixa-pratica/gerador-times" }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+
+  <body data-cp-page="gerador-times">
+    <header class="cp-topbar">
+      <div class="cp-topbar-inner">
+        <div class="cp-topbar-left">
+          <a href="/en/caixa-pratica/" class="cp-back-btn" aria-label="Back to CaixaPrática hub">← Back</a>
+          <a href="/en/caixa-pratica/" class="cp-brand-tag">CaixaPrática</a>
+        </div>
+        <div class="cp-topbar-right">
+          <div id="cp-lang-switch" class="cp-lang-switch" role="group" aria-label="Language">
+            <a class="cp-lang-link" href="/caixa-pratica/gerador-times/" hreflang="pt-BR" lang="pt-BR" title="Português">PT</a>
+            <a class="cp-lang-link" href="/en/caixa-pratica/gerador-times/" hreflang="en" lang="en" title="English" aria-current="page">EN</a>
+            <a class="cp-lang-link" href="/es/caixa-pratica/gerador-times/" hreflang="es" lang="es" title="Español">ES</a>
+          </div>
+          <span id="network-status" class="cp-status-indicator" data-online="true" aria-live="polite">Online</span>
+          <button id="btn-install-pwa" type="button" class="cp-install-btn" hidden>Install app</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="cp-container">
+      <nav aria-label="Breadcrumb" class="cp-breadcrumb">
+        <a href="/en/">F2APPS</a>
+        <span aria-hidden="true">›</span>
+        <a href="/en/caixa-pratica/">CaixaPrática</a>
+        <span aria-hidden="true">›</span>
+        <span aria-current="page">Random team generator</span>
+      </nav>
+
+      <section class="cp-view cp-panel">
+        <div class="cp-privacy-banner" role="note">
+          <span>🔒 This app saves nothing. Your data lives in memory only while this tab is open.</span>
+          <span class="cp-privacy-seal">🔒 100% local — no data leaves your device</span>
+        </div>
+
+        <div class="cp-panel-header">
+          <span class="cp-app-icon" aria-hidden="true">🎲</span>
+          <div>
+            <h1>Random team generator</h1>
+            <p>Fair 2, 3, or 4-team splits powered by Fisher-Yates shuffling</p>
+          </div>
+        </div>
+
+        <!-- Single entry -->
+        <div class="cp-field">
+          <label for="times-single-input" class="cp-label">Add participant one by one</label>
+          <div class="cp-btn-row">
+            <input
+              id="times-single-input"
+              type="text"
+              placeholder="e.g. Jordan Taylor"
+              autocomplete="off"
+              class="cp-input"
+              style="flex: 1; min-width: 200px;"
+            />
+            <button id="times-single-add" type="button" class="cp-primary-btn">Add</button>
+          </div>
+        </div>
+
+        <!-- Paste batch list -->
+        <div class="cp-field" style="margin-top: 16px;">
+          <label for="times-batch-input" class="cp-label">Or paste multiple names (one per line)</label>
+          <textarea
+            id="times-batch-input"
+            class="cp-textarea"
+            placeholder="Alex&#10;Blake&#10;Casey&#10;Devon&#10;Eli&#10;Frankie"
+          ></textarea>
+          <div class="cp-btn-row" style="margin-top: 8px;">
+            <button id="times-batch-add" type="button" class="cp-secondary-btn">➕ Import lines to list</button>
+          </div>
+        </div>
+
+        <!-- Counter & clear -->
+        <div class="cp-times-header-bar">
+          <span id="times-counter" class="cp-times-counter" aria-live="polite">0 names added</span>
+          <button id="times-clear-btn" type="button" class="cp-secondary-btn" style="min-height: 36px; padding: 6px 12px; font-size: 0.8rem;">
+            Clear all
+          </button>
+        </div>
+
+        <div id="times-dup-warn" class="cp-warn-banner" role="status" hidden>
+          ⚠️ Duplicate names found in the list (allowed — players sharing a name can still be drawn onto different teams).
+        </div>
+
+        <div id="times-players-list" class="cp-times-players-list" aria-live="polite"></div>
+
+        <!-- Draw settings -->
+        <div class="cp-form-grid cols-2" style="margin-top: 20px;">
+          <div class="cp-field">
+            <span class="cp-label">Number of teams</span>
+            <div class="cp-btn-row" role="group" aria-label="Number of teams">
+              <button type="button" class="cp-chip-btn active" data-times-count="2" aria-pressed="true">2 teams</button>
+              <button type="button" class="cp-chip-btn" data-times-count="3" aria-pressed="false">3 teams</button>
+              <button type="button" class="cp-chip-btn" data-times-count="4" aria-pressed="false">4 teams</button>
+            </div>
+          </div>
+
+          <div class="cp-field" style="justify-content: flex-end;">
+            <div class="cp-toggle-row">
+              <div>
+                <strong class="cp-label">Balance by level</strong>
+                <div style="font-size: 0.78rem; color: var(--cp-muted);">
+                  Tag each player with level 1, 2, or 3
+                </div>
+              </div>
+              <label class="cp-switch" aria-label="Balance teams by skill level">
+                <input id="times-balance-toggle" type="checkbox" />
+                <span class="cp-slider"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <p id="times-error" class="cp-error-msg" role="alert" hidden></p>
+
+        <div style="margin-top: 20px;">
+          <button id="times-draw-btn" type="button" class="cp-gradient-btn" style="width: 100%;">
+            🎲 Draw Teams
+          </button>
+        </div>
+
+        <div id="times-drawing-state" class="cp-times-drawing-state" hidden aria-live="polite">
+          🎲 Shuffling participants with Fisher-Yates...
+        </div>
+
+        <div id="times-result-box" hidden>
+          <div id="times-grid" class="cp-times-grid"></div>
+
+          <div class="cp-btn-row" style="margin-top: 18px;">
+            <button id="times-redraw-btn" type="button" class="cp-primary-btn">🔁 Redraw teams</button>
+            <button id="times-copy-btn" type="button" class="cp-secondary-btn">📋 Copy result</button>
+            <button id="times-img-btn" type="button" class="cp-secondary-btn">🖼️ Download as image</button>
+          </div>
+        </div>
+      </section>
+
+      <article class="cp-seo-section">
+        <h2>How to draw balanced teams without arguments</h2>
+        <p>
+          Whether for pickup soccer, volleyball, board games, school tournaments, or team-building
+          activities, an impartial draw keeps everyone happy. CaixaPrática's Random Team Generator
+          uses the <strong>Fisher-Yates</strong> shuffle so every permutation has identical probability.
+        </p>
+        <h3>Skill-level balancing (1, 2, and 3)</h3>
+        <p>
+          When your group mixes beginners and experienced players, turn on
+          <strong>Balance by level</strong>. Each skill tier is shuffled independently and dealt
+          round-robin across teams, keeping average strength balanced and headcount within 1 player.
+        </p>
+
+        <h2>Frequently asked questions</h2>
+        <div class="cp-faq-list">
+          <details class="cp-faq-item">
+            <summary>Can I paste an entire chat sign-up list?</summary>
+            <p>Yes. Paste the names one per line and click "Import lines to list". Blank lines are skipped and names are automatically trimmed and capitalized.</p>
+          </details>
+          <details class="cp-faq-item">
+            <summary>Does it work offline and stay private?</summary>
+            <p>Yes. Drawing runs 100% inside your browser, writes nothing to local storage, and never uploads names to a server.</p>
+          </details>
+        </div>
+
+        <div class="cp-related-box">
+          <h2>Other CaixaPrática tools</h2>
+          <div class="cp-related-grid">
+            <a href="/en/caixa-pratica/guias/como-sortear-times/" class="cp-related-link">
+              <strong>📘 Guide: How to draw balanced teams</strong>
+              <span>Learn how Fisher-Yates and tier balancing work.</span>
+            </a>
+            <a href="/en/caixa-pratica/rateio/" class="cp-related-link">
+              <strong>🤝 Bill split calculator</strong>
+              <span>Split court rentals or post-game food and drinks.</span>
+            </a>
+            <a href="/en/caixa-pratica/" class="cp-related-link">
+              <strong>🧰 View all tools</strong>
+              <span>Return to the full CaixaPrática hub.</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <footer class="cp-footer">
+        <span>CaixaPrática · F2APPS</span>
+        <div class="cp-btn-row">
+          <a href="/en/caixa-pratica/">CaixaPrática Hub</a>
+          <a href="/en/">F2APPS Home</a>
+        </div>
+      </footer>
+    </main>
+
+    <div id="toast-stack" class="cp-toast-stack" aria-live="polite"></div>
+
+    <div id="ios-install-modal" class="cp-modal-backdrop" hidden>
+      <div class="cp-modal" role="dialog" aria-modal="true" aria-labelledby="ios-modal-title">
+        <h3 id="ios-modal-title" style="margin: 0 0 8px; font-size: 1.1rem;">Install on iPhone / iPad</h3>
+        <p style="margin: 0 0 14px; font-size: 0.9rem; color: var(--cp-muted);">
+          1. Tap the <strong>Share</strong> button in Safari's toolbar.<br />
+          2. Scroll to <strong>Add to Home Screen</strong> and confirm.
+        </p>
+        <button id="ios-modal-close" type="button" class="cp-primary-btn" style="width: 100%;">Got it</button>
+      </div>
+    </div>
+
+    <script type="module" src="/caixa-pratica/app.js"></script>
+  </body>
+</html>

@@ -204,13 +204,55 @@ a {
   flex-shrink: 0;
 }
 
-@media (max-width: 420px) {
+@media (max-width: 480px) {
+  .cp-topbar-right {
+    gap: 6px;
+  }
+  .cp-status-indicator {
+    display: none;
+  }
   .cp-theme-btn-label {
     display: none;
   }
   .cp-theme-btn {
     padding: 6px 9px;
   }
+}
+
+.cp-lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 10px;
+  border: 1px solid var(--cp-border-strong);
+  background: var(--cp-surface);
+  flex-shrink: 0;
+}
+
+.cp-lang-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 28px;
+  padding: 0 7px;
+  border-radius: 7px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  color: var(--cp-muted);
+  transition: background-color var(--cp-transition), color var(--cp-transition);
+}
+
+.cp-lang-link:hover {
+  color: var(--cp-text);
+  background: var(--cp-card-hover);
+}
+
+.cp-lang-link[aria-current="page"] {
+  background: var(--cp-accent);
+  color: var(--cp-accent-ink);
 }
 
 .cp-install-btn {

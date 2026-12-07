@@ -2,36 +2,13 @@ import { Check, Layers, Workflow } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 import { InView } from './motion-primitives/in-view';
 import { SpotlightCard } from './motion-primitives/spotlight';
+import { useSiteDictionary } from '../i18n/siteTranslations';
 
-const SOLUTIONS = [
-  {
-    index: '01.',
-    title: 'Sistemas de Gestão',
-    icon: Layers,
-    description:
-      'Plataformas completas dentro do WhatsApp para organizar e acelerar as operações do seu negócio com clareza e eficiência.',
-    highlights: [
-      'Centralização de agenda e clientes no WhatsApp',
-      'Acompanhamento de atendimentos realizados e faltas',
-      'Controle financeiro simplificado por período',
-    ],
-  },
-  {
-    index: '02.',
-    title: 'Soluções para Operações',
-    icon: Workflow,
-    description:
-      'Nossas soluções são desenhadas para otimizar os processos internos da sua empresa, unindo tecnologia e automação em fluxos simples e acessíveis.',
-    highlights: [
-      'Confirmações automáticas para evitar esquecimentos',
-      'Padronização de mensagens e respostas rápidas',
-      'Redução imediata de tarefas operacionais manuais',
-    ],
-  },
-];
+const SOLUTION_ICONS = [Layers, Workflow];
 
 export function SolutionsSection() {
   const shouldReduceMotion = useReducedMotion();
+  const dict = useSiteDictionary();
 
   return (
     <section
@@ -42,10 +19,10 @@ export function SolutionsSection() {
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
           <InView className="lg:col-span-6">
             <p className="text-sm font-semibold tracking-wide text-[#4E556B]">
-              Nossas Soluções
+              {dict.solutions.eyebrow}
             </p>
             <h2 className="mt-2 text-balance font-[Poppins] text-3xl font-bold tracking-tight text-[#171A3B] sm:text-4xl">
-              O que desenvolvemos
+              {dict.solutions.title}
             </h2>
           </InView>
 
@@ -53,26 +30,17 @@ export function SolutionsSection() {
             transition={{ duration: 0.45, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
             className="space-y-4 text-base leading-[1.7] text-[#4E556B] lg:col-span-6"
           >
-            <p>
-              Desenvolvemos soluções dentro do WhatsApp para profissões e profissionais
-              com inteligência artificial, focadas em automação de atendimento,
-              organização de clientes e aumento de produtividade.
-            </p>
-            <p>
-              Cada solução da F2 APPS é criada a partir de necessidades reais do mercado,
-              entregando ferramentas que ajudam empresas a responder clientes
-              automaticamente, organizar informações e melhorar seus resultados de forma
-              simples e eficiente.
-            </p>
+            <p>{dict.solutions.intro1}</p>
+            <p>{dict.solutions.intro2}</p>
           </InView>
         </div>
 
         <div className="mt-14 grid grid-cols-1 gap-8 lg:grid-cols-2">
-          {SOLUTIONS.map((solution, idx) => {
-            const Icon = solution.icon;
+          {dict.solutions.cards.map((solution, idx) => {
+            const Icon = SOLUTION_ICONS[idx] ?? Layers;
             return (
               <InView
-                key={solution.title}
+                key={solution.index}
                 transition={{
                   duration: 0.45,
                   delay: idx * 0.12,

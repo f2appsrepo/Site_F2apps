@@ -8,6 +8,7 @@ import {
   RotateCcw,
   Target,
 } from 'lucide-react';
+import { CommissionDictionary } from '../i18n';
 import {
   CommissionFieldErrors,
   CommissionFieldKey,
@@ -23,6 +24,7 @@ interface CommissionCalculatorCardProps {
   onClear: () => void;
   onNewCalculation: () => void;
   firstInputRef: React.RefObject<HTMLInputElement | null>;
+  dict: CommissionDictionary;
 }
 
 export function CommissionCalculatorCard({
@@ -33,6 +35,7 @@ export function CommissionCalculatorCard({
   onClear,
   onNewCalculation,
   firstInputRef,
+  dict,
 }: CommissionCalculatorCardProps) {
   return (
     <section
@@ -45,14 +48,14 @@ export function CommissionCalculatorCard({
             id="calculator-heading"
             className="text-lg font-bold text-[#171A3B] dark:text-[#F3F4F6]"
           >
-            Dados da venda e meta
+            {dict.form.heading}
           </h2>
           <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-            Preencha os 4 campos abaixo para calcular comissão e bônus.
+            {dict.form.subheading}
           </p>
         </div>
         <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
-          Valores em Real (R$)
+          {dict.currencyUnitHint}
         </span>
       </div>
 
@@ -60,47 +63,55 @@ export function CommissionCalculatorCard({
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <FormattedInputField
             id="total-sales"
-            label="Valor total das vendas"
+            label={dict.form.totalSalesLabel}
             value={fields.totalSales}
             onChange={(val) => onFieldChange('totalSales', val)}
-            placeholder="R$ 25.000,00"
+            placeholder={dict.form.totalSalesPlaceholder}
             mode="currency"
             icon={DollarSign}
+            intlLocale={dict.intlLocale}
+            currencyCode={dict.currencyCode}
             error={errors.totalSales}
             inputRef={firstInputRef}
           />
 
           <FormattedInputField
             id="commission-percent"
-            label="Percentual de comissão"
+            label={dict.form.percentLabel}
             value={fields.commissionPercent}
             onChange={(val) => onFieldChange('commissionPercent', val)}
-            placeholder="5%"
+            placeholder={dict.form.percentPlaceholder}
             mode="percent"
             icon={Percent}
+            intlLocale={dict.intlLocale}
+            currencyCode={dict.currencyCode}
             error={errors.commissionPercent}
-            helperText="Aceita decimais (ex: 4,5%)"
+            helperText={dict.form.percentHelper}
           />
 
           <FormattedInputField
             id="bonus-goal"
-            label="Meta de vendas para ganhar bônus"
+            label={dict.form.goalLabel}
             value={fields.bonusGoal}
             onChange={(val) => onFieldChange('bonusGoal', val)}
-            placeholder="R$ 20.000,00"
+            placeholder={dict.form.goalPlaceholder}
             mode="currency"
             icon={Target}
+            intlLocale={dict.intlLocale}
+            currencyCode={dict.currencyCode}
             error={errors.bonusGoal}
           />
 
           <FormattedInputField
             id="bonus-amount"
-            label="Premiação por atingir a meta"
+            label={dict.form.bonusLabel}
             value={fields.bonusAmount}
             onChange={(val) => onFieldChange('bonusAmount', val)}
-            placeholder="R$ 300,00"
+            placeholder={dict.form.bonusPlaceholder}
             mode="currency"
             icon={Award}
+            intlLocale={dict.intlLocale}
+            currencyCode={dict.currencyCode}
             error={errors.bonusAmount}
           />
         </div>
@@ -111,7 +122,7 @@ export function CommissionCalculatorCard({
             className="inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#171A3B] px-6 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#10122B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171A3B] dark:bg-[#00C9A7] dark:text-[#06211C] dark:hover:bg-[#00B395] dark:focus-visible:outline-[#00C9A7] sm:w-auto whitespace-nowrap"
           >
             <Calculator className="h-4 w-4" aria-hidden="true" />
-            <span>Calcular comissão</span>
+            <span>{dict.form.calculateBtn}</span>
           </button>
 
           <div className="flex flex-wrap items-center gap-2.5">
@@ -124,7 +135,7 @@ export function CommissionCalculatorCard({
                 className="h-4 w-4 text-slate-500 dark:text-slate-400"
                 aria-hidden="true"
               />
-              <span>Limpar campos</span>
+              <span>{dict.form.clearBtn}</span>
             </button>
 
             <button
@@ -136,7 +147,7 @@ export function CommissionCalculatorCard({
                 className="h-4 w-4 text-[#171A3B] dark:text-[#00C9A7]"
                 aria-hidden="true"
               />
-              <span>Novo cálculo</span>
+              <span>{dict.form.newCalcBtn}</span>
             </button>
           </div>
         </div>

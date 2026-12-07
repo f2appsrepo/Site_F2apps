@@ -3,31 +3,11 @@ import { motion, useReducedMotion } from 'motion/react';
 import { InView } from './motion-primitives/in-view';
 import { SpotlightCard } from './motion-primitives/spotlight';
 import { BrandGeometricFrames } from './BrandGeometricFrames';
-
-interface Founder {
-  name: string;
-  role: string;
-  bio: string;
-  photo: string;
-}
-
-const FOUNDERS: Founder[] = [
-  {
-    name: 'Felipe Fortunato',
-    role: 'Direção de Negócios e Design',
-    bio: 'Empreendedor e Analista de Marketing Sênior, com graduação em Administração e pós-graduação em Marketing. Responsável pela estratégia de mercado, gestão comercial e direção de UX/UI, integrando a identidade visual à eficácia das nossas soluções.',
-    photo: '/assets/aistudio/Felipe_Fortunato_0e31a3f5.png',
-  },
-  {
-    name: 'André Fortunato',
-    role: 'Tecnologia e Desenvolvimento',
-    bio: 'Analista de Sistemas, graduado em Análise de Sistemas e pós-graduado em Banco de Dados, com 27 anos de experiência na USP. Responsável pela base tecnológica e pelo desenvolvimento das soluções da F2 APPS.',
-    photo: '/assets/aistudio/Andr__Fortunato_SEM_fundo_56d0e9bb.png',
-  },
-];
+import { useSiteDictionary } from '../i18n/siteTranslations';
 
 export function FoundersSection() {
   const shouldReduceMotion = useReducedMotion();
+  const dict = useSiteDictionary();
 
   return (
     <section
@@ -42,13 +22,12 @@ export function FoundersSection() {
       <div className="relative z-10 mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
         <InView className="mx-auto max-w-3xl text-center">
           <p className="text-sm font-semibold tracking-wide text-[#4E556B]">
-            Origem e Liderança
+            {dict.founders.eyebrow}
           </p>
           <h2 className="mt-2 text-balance font-[Poppins] text-3xl font-bold tracking-tight text-[#171A3B] sm:text-4xl">
-            O que é F2?
+            {dict.founders.title}
           </h2>
 
-          {/* Brand Manual Page 5 visual origin diagram with spring pop */}
           <div className="mt-8 flex flex-col items-center">
             <motion.div
               initial={shouldReduceMotion ? false : { scale: 0.85, opacity: 0 }}
@@ -85,16 +64,12 @@ export function FoundersSection() {
           </div>
 
           <p className="mt-7 text-base leading-[1.75] text-[#4E556B] sm:text-lg">
-            O nome F2 nasce da história dos fundadores Felipe Fortunato e André
-            Fortunato. Representa a união de dois Fortunatos com uma visão em comum:
-            desenvolver soluções digitais com inteligência artificial para automatizar
-            processos e facilitar a rotina de empresas e profissionais.
+            {dict.founders.intro}
           </p>
         </InView>
 
-        {/* Spotlight Founder Cards with Kinetic Brand-Framed Cutout Portraits */}
         <div className="mt-14 grid grid-cols-1 gap-8 md:grid-cols-2">
-          {FOUNDERS.map((founder, idx) => (
+          {dict.founders.items.map((founder, idx) => (
             <InView
               key={founder.name}
               transition={{
@@ -109,7 +84,6 @@ export function FoundersSection() {
                 className="group h-full rounded-2xl border border-[#171A3B]/12 bg-[#F5F5F4] p-7 transition-transform duration-200 hover:-translate-y-1 sm:p-8"
               >
                 <div className="flex h-full flex-col gap-6 sm:flex-row sm:items-start">
-                  {/* Brand Manual inspired portrait frame with hover geometric rotation */}
                   <div className="relative mx-auto h-52 w-44 shrink-0 overflow-hidden rounded-xl border border-[#171A3B]/15 bg-[#171A3B] sm:mx-0">
                     <svg
                       viewBox="0 0 180 210"
@@ -172,7 +146,7 @@ export function FoundersSection() {
             transition={{ duration: 0.15 }}
             className="group inline-flex min-h-[44px] items-center gap-2.5 rounded-lg bg-[#171A3B] px-6 py-3 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#10122B] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171A3B]"
           >
-            <span>Tirar minhas dúvidas</span>
+            <span>{dict.founders.cta}</span>
             <ArrowRight className="h-4 w-4 text-[#7FC6A4] transition-transform duration-200 group-hover:translate-x-1" />
           </motion.a>
         </InView>

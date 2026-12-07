@@ -1,141 +1,739 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <!-- Homepage (PT-BR, EN, ES) -->
   <url>
     <loc>https://f2apps.com/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://f2apps.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://f2apps.com/en" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://f2apps.com/es" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://f2apps.com/" />
   </url>
+  <url>
+    <loc>https://f2apps.com/en</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://f2apps.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://f2apps.com/en" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://f2apps.com/es" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://f2apps.com/" />
+  </url>
+  <url>
+    <loc>https://f2apps.com/es</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://f2apps.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://f2apps.com/en" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://f2apps.com/es" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://f2apps.com/" />
+  </url>
+
+  <!-- CaixaPrática Hub (PT-BR, EN, ES) -->
   <url>
     <loc>https://f2apps.com/caixa-pratica</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://f2apps.com/caixa-pratica" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://f2apps.com/en/caixa-pratica" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://f2apps.com/es/caixa-pratica" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://f2apps.com/caixa-pratica" />
   </url>
+  <url>
+    <loc>https://f2apps.com/en/caixa-pratica</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://f2apps.com/caixa-pratica" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://f2apps.com/en/caixa-pratica" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://f2apps.com/es/caixa-pratica" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://f2apps.com/caixa-pratica" />
+  </url>
+  <url>
+    <loc>https://f2apps.com/es/caixa-pratica</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://f2apps.com/caixa-pratica" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://f2apps.com/en/caixa-pratica" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://f2apps.com/es/caixa-pratica" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://f2apps.com/caixa-pratica" />
+  </url>
+
+  <!-- Rateio / Bill Split (PT-BR, EN, ES) -->
   <url>
     <loc>https://f2apps.com/caixa-pratica/rateio</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://f2apps.com/caixa-pratica/rateio" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://f2apps.com/en/caixa-pratica/rateio" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://f2apps.com/es/caixa-pratica/rateio" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://f2apps.com/caixa-pratica/rateio" />
   </url>
+  <url>
+    <loc>https://f2apps.com/en/caixa-pratica/rateio</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://f2apps.com/caixa-pratica/rateio" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://f2apps.com/en/caixa-pratica/rateio" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://f2apps.com/es/caixa-pratica/rateio" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://f2apps.com/caixa-pratica/rateio" />
+  </url>
+  <url>
+    <loc>https://f2apps.com/es/caixa-pratica/rateio</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://f2apps.com/caixa-pratica/rateio" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://f2apps.com/en/caixa-pratica/rateio" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://f2apps.com/es/caixa-pratica/rateio" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://f2apps.com/caixa-pratica/rateio" />
+  </url>
+
+  <!-- Termômetro de Humor / Mood Tracker (PT-BR, EN, ES) -->
   <url>
     <loc>https://f2apps.com/caixa-pratica/termometro-humor</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://f2apps.com/caixa-pratica/termometro-humor" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://f2apps.com/en/caixa-pratica/termometro-humor" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://f2apps.com/es/caixa-pratica/termometro-humor" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://f2apps.com/caixa-pratica/termometro-humor" />
   </url>
+  <url>
+    <loc>https://f2apps.com/en/caixa-pratica/termometro-humor</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://f2apps.com/caixa-pratica/termometro-humor" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://f2apps.com/en/caixa-pratica/termometro-humor" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://f2apps.com/es/caixa-pratica/termometro-humor" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://f2apps.com/caixa-pratica/termometro-humor" />
+  </url>
+  <url>
+    <loc>https://f2apps.com/es/caixa-pratica/termometro-humor</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://f2apps.com/caixa-pratica/termometro-humor" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://f2apps.com/en/caixa-pratica/termometro-humor" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://f2apps.com/es/caixa-pratica/termometro-humor" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://f2apps.com/caixa-pratica/termometro-humor" />
+  </url>
+
+  <!-- Última Vez / Last Time (PT-BR, EN, ES) -->
   <url>
     <loc>https://f2apps.com/caixa-pratica/ultima-vez</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://f2apps.com/caixa-pratica/ultima-vez" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://f2apps.com/en/caixa-pratica/ultima-vez" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://f2apps.com/es/caixa-pratica/ultima-vez" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://f2apps.com/caixa-pratica/ultima-vez" />
   </url>
+  <url>
+    <loc>https://f2apps.com/en/caixa-pratica/ultima-vez</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://f2apps.com/caixa-pratica/ultima-vez" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://f2apps.com/en/caixa-pratica/ultima-vez" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://f2apps.com/es/caixa-pratica/ultima-vez" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://f2apps.com/caixa-pratica/ultima-vez" />
+  </url>
+  <url>
+    <loc>https://f2apps.com/es/caixa-pratica/ultima-vez</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://f2apps.com/caixa-pratica/ultima-vez" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://f2apps.com/en/caixa-pratica/ultima-vez" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://f2apps.com/es/caixa-pratica/ultima-vez" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://f2apps.com/caixa-pratica/ultima-vez" />
+  </url>
+
+  <!-- Porcentagem / Percentage (PT-BR, EN, ES) -->
   <url>
     <loc>https://f2apps.com/caixa-pratica/porcentagem</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://f2apps.com/caixa-pratica/porcentagem" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://f2apps.com/en/caixa-pratica/porcentagem" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://f2apps.com/es/caixa-pratica/porcentagem" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://f2apps.com/caixa-pratica/porcentagem" />
   </url>
+  <url>
+    <loc>https://f2apps.com/en/caixa-pratica/porcentagem</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://f2apps.com/caixa-pratica/porcentagem" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://f2apps.com/en/caixa-pratica/porcentagem" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://f2apps.com/es/caixa-pratica/porcentagem" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://f2apps.com/caixa-pratica/porcentagem" />
+  </url>
+  <url>
+    <loc>https://f2apps.com/es/caixa-pratica/porcentagem</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://f2apps.com/caixa-pratica/porcentagem" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://f2apps.com/en/caixa-pratica/porcentagem" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://f2apps.com/es/caixa-pratica/porcentagem" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://f2apps.com/caixa-pratica/porcentagem" />
+  </url>
+
+  <!-- Juros / Interest (PT-BR, EN, ES) -->
   <url>
     <loc>https://f2apps.com/caixa-pratica/juros</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://f2apps.com/caixa-pratica/juros" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://f2apps.com/en/caixa-pratica/juros" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://f2apps.com/es/caixa-pratica/juros" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://f2apps.com/caixa-pratica/juros" />
   </url>
+  <url>
+    <loc>https://f2apps.com/en/caixa-pratica/juros</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://f2apps.com/caixa-pratica/juros" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://f2apps.com/en/caixa-pratica/juros" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://f2apps.com/es/caixa-pratica/juros" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://f2apps.com/caixa-pratica/juros" />
+  </url>
+  <url>
+    <loc>https://f2apps.com/es/caixa-pratica/juros</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://f2apps.com/caixa-pratica/juros" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://f2apps.com/en/caixa-pratica/juros" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://f2apps.com/es/caixa-pratica/juros" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://f2apps.com/caixa-pratica/juros" />
+  </url>
+
+  <!-- Idade / Exact Age (PT-BR, EN, ES) -->
   <url>
     <loc>https://f2apps.com/caixa-pratica/idade</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://f2apps.com/caixa-pratica/idade" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://f2apps.com/en/caixa-pratica/idade" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://f2apps.com/es/caixa-pratica/idade" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://f2apps.com/caixa-pratica/idade" />
   </url>
+  <url>
+    <loc>https://f2apps.com/en/caixa-pratica/idade</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://f2apps.com/caixa-pratica/idade" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://f2apps.com/en/caixa-pratica/idade" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://f2apps.com/es/caixa-pratica/idade" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://f2apps.com/caixa-pratica/idade" />
+  </url>
+  <url>
+    <loc>https://f2apps.com/es/caixa-pratica/idade</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://f2apps.com/caixa-pratica/idade" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://f2apps.com/en/caixa-pratica/idade" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://f2apps.com/es/caixa-pratica/idade" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://f2apps.com/caixa-pratica/idade" />
+  </url>
+
+  <!-- Gerador de Times / Random Teams (PT-BR, EN, ES) -->
   <url>
     <loc>https://f2apps.com/caixa-pratica/gerador-times</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://f2apps.com/caixa-pratica/gerador-times" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://f2apps.com/en/caixa-pratica/gerador-times" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://f2apps.com/es/caixa-pratica/gerador-times" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://f2apps.com/caixa-pratica/gerador-times" />
   </url>
+  <url>
+    <loc>https://f2apps.com/en/caixa-pratica/gerador-times</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://f2apps.com/caixa-pratica/gerador-times" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://f2apps.com/en/caixa-pratica/gerador-times" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://f2apps.com/es/caixa-pratica/gerador-times" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://f2apps.com/caixa-pratica/gerador-times" />
+  </url>
+  <url>
+    <loc>https://f2apps.com/es/caixa-pratica/gerador-times</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://f2apps.com/caixa-pratica/gerador-times" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://f2apps.com/en/caixa-pratica/gerador-times" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://f2apps.com/es/caixa-pratica/gerador-times" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://f2apps.com/caixa-pratica/gerador-times" />
+  </url>
+
+  <!-- Gerador de Orçamento PDF / PDF Quote Generator (PT-BR, EN, ES) -->
   <url>
     <loc>https://f2apps.com/caixa-pratica/gerador-orcamento</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://f2apps.com/caixa-pratica/gerador-orcamento" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://f2apps.com/en/caixa-pratica/gerador-orcamento" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://f2apps.com/es/caixa-pratica/gerador-orcamento" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://f2apps.com/caixa-pratica/gerador-orcamento" />
   </url>
   <url>
-    <loc>https://f2apps.com/caixa-pratica/calculadora-imc</loc>
-    <lastmod>2026-12-02</lastmod>
+    <loc>https://f2apps.com/en/caixa-pratica/gerador-orcamento</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://f2apps.com/caixa-pratica/gerador-orcamento" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://f2apps.com/en/caixa-pratica/gerador-orcamento" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://f2apps.com/es/caixa-pratica/gerador-orcamento" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://f2apps.com/caixa-pratica/gerador-orcamento" />
   </url>
+  <url>
+    <loc>https://f2apps.com/es/caixa-pratica/gerador-orcamento</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://f2apps.com/caixa-pratica/gerador-orcamento" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://f2apps.com/en/caixa-pratica/gerador-orcamento" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://f2apps.com/es/caixa-pratica/gerador-orcamento" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://f2apps.com/caixa-pratica/gerador-orcamento" />
+  </url>
+
+  <!-- Calculadora IMC / BMI Calculator (PT-BR, EN, ES) -->
+  <url>
+    <loc>https://f2apps.com/caixa-pratica/calculadora-imc</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://f2apps.com/caixa-pratica/calculadora-imc" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://f2apps.com/en/caixa-pratica/calculadora-imc" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://f2apps.com/es/caixa-pratica/calculadora-imc" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://f2apps.com/caixa-pratica/calculadora-imc" />
+  </url>
+  <url>
+    <loc>https://f2apps.com/en/caixa-pratica/calculadora-imc</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://f2apps.com/caixa-pratica/calculadora-imc" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://f2apps.com/en/caixa-pratica/calculadora-imc" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://f2apps.com/es/caixa-pratica/calculadora-imc" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://f2apps.com/caixa-pratica/calculadora-imc" />
+  </url>
+  <url>
+    <loc>https://f2apps.com/es/caixa-pratica/calculadora-imc</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://f2apps.com/caixa-pratica/calculadora-imc" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://f2apps.com/en/caixa-pratica/calculadora-imc" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://f2apps.com/es/caixa-pratica/calculadora-imc" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://f2apps.com/caixa-pratica/calculadora-imc" />
+  </url>
+
+  <!-- CalculaComissão (PT-BR, EN, ES) -->
   <url>
     <loc>https://f2apps.com/caixa-pratica/calcula-comissao</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://f2apps.com/caixa-pratica/calcula-comissao" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://f2apps.com/en/caixa-pratica/calcula-comissao" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://f2apps.com/es/caixa-pratica/calcula-comissao" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://f2apps.com/caixa-pratica/calcula-comissao" />
   </url>
+  <url>
+    <loc>https://f2apps.com/en/caixa-pratica/calcula-comissao</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://f2apps.com/caixa-pratica/calcula-comissao" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://f2apps.com/en/caixa-pratica/calcula-comissao" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://f2apps.com/es/caixa-pratica/calcula-comissao" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://f2apps.com/caixa-pratica/calcula-comissao" />
+  </url>
+  <url>
+    <loc>https://f2apps.com/es/caixa-pratica/calcula-comissao</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://f2apps.com/caixa-pratica/calcula-comissao" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://f2apps.com/en/caixa-pratica/calcula-comissao" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://f2apps.com/es/caixa-pratica/calcula-comissao" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://f2apps.com/caixa-pratica/calcula-comissao" />
+  </url>
+
+  <!-- Guias Index (PT-BR, EN, ES) -->
   <url>
     <loc>https://f2apps.com/caixa-pratica/guias</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://f2apps.com/caixa-pratica/guias" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://f2apps.com/en/caixa-pratica/guias" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://f2apps.com/es/caixa-pratica/guias" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://f2apps.com/caixa-pratica/guias" />
   </url>
+  <url>
+    <loc>https://f2apps.com/en/caixa-pratica/guias</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://f2apps.com/caixa-pratica/guias" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://f2apps.com/en/caixa-pratica/guias" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://f2apps.com/es/caixa-pratica/guias" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://f2apps.com/caixa-pratica/guias" />
+  </url>
+  <url>
+    <loc>https://f2apps.com/es/caixa-pratica/guias</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://f2apps.com/caixa-pratica/guias" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://f2apps.com/en/caixa-pratica/guias" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://f2apps.com/es/caixa-pratica/guias" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://f2apps.com/caixa-pratica/guias" />
+  </url>
+
+  <!-- Guia: Como fazer orçamento PDF (PT-BR, EN, ES) -->
   <url>
     <loc>https://f2apps.com/caixa-pratica/guias/como-fazer-orcamento</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://f2apps.com/caixa-pratica/guias/como-fazer-orcamento" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://f2apps.com/en/caixa-pratica/guias/como-fazer-orcamento" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://f2apps.com/es/caixa-pratica/guias/como-fazer-orcamento" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://f2apps.com/caixa-pratica/guias/como-fazer-orcamento" />
   </url>
+  <url>
+    <loc>https://f2apps.com/en/caixa-pratica/guias/como-fazer-orcamento</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://f2apps.com/caixa-pratica/guias/como-fazer-orcamento" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://f2apps.com/en/caixa-pratica/guias/como-fazer-orcamento" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://f2apps.com/es/caixa-pratica/guias/como-fazer-orcamento" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://f2apps.com/caixa-pratica/guias/como-fazer-orcamento" />
+  </url>
+  <url>
+    <loc>https://f2apps.com/es/caixa-pratica/guias/como-fazer-orcamento</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://f2apps.com/caixa-pratica/guias/como-fazer-orcamento" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://f2apps.com/en/caixa-pratica/guias/como-fazer-orcamento" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://f2apps.com/es/caixa-pratica/guias/como-fazer-orcamento" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://f2apps.com/caixa-pratica/guias/como-fazer-orcamento" />
+  </url>
+
+  <!-- Guia: Tabela IMC (PT-BR, EN, ES) -->
   <url>
     <loc>https://f2apps.com/caixa-pratica/guias/tabela-imc</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://f2apps.com/caixa-pratica/guias/tabela-imc" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://f2apps.com/en/caixa-pratica/guias/tabela-imc" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://f2apps.com/es/caixa-pratica/guias/tabela-imc" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://f2apps.com/caixa-pratica/guias/tabela-imc" />
   </url>
+  <url>
+    <loc>https://f2apps.com/en/caixa-pratica/guias/tabela-imc</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://f2apps.com/caixa-pratica/guias/tabela-imc" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://f2apps.com/en/caixa-pratica/guias/tabela-imc" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://f2apps.com/es/caixa-pratica/guias/tabela-imc" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://f2apps.com/caixa-pratica/guias/tabela-imc" />
+  </url>
+  <url>
+    <loc>https://f2apps.com/es/caixa-pratica/guias/tabela-imc</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://f2apps.com/caixa-pratica/guias/tabela-imc" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://f2apps.com/en/caixa-pratica/guias/tabela-imc" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://f2apps.com/es/caixa-pratica/guias/tabela-imc" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://f2apps.com/caixa-pratica/guias/tabela-imc" />
+  </url>
+
+  <!-- Guia: Como sortear times (PT-BR, EN, ES) -->
   <url>
     <loc>https://f2apps.com/caixa-pratica/guias/como-sortear-times</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://f2apps.com/caixa-pratica/guias/como-sortear-times" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://f2apps.com/en/caixa-pratica/guias/como-sortear-times" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://f2apps.com/es/caixa-pratica/guias/como-sortear-times" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://f2apps.com/caixa-pratica/guias/como-sortear-times" />
   </url>
+  <url>
+    <loc>https://f2apps.com/en/caixa-pratica/guias/como-sortear-times</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://f2apps.com/caixa-pratica/guias/como-sortear-times" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://f2apps.com/en/caixa-pratica/guias/como-sortear-times" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://f2apps.com/es/caixa-pratica/guias/como-sortear-times" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://f2apps.com/caixa-pratica/guias/como-sortear-times" />
+  </url>
+  <url>
+    <loc>https://f2apps.com/es/caixa-pratica/guias/como-sortear-times</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://f2apps.com/caixa-pratica/guias/como-sortear-times" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://f2apps.com/en/caixa-pratica/guias/como-sortear-times" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://f2apps.com/es/caixa-pratica/guias/como-sortear-times" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://f2apps.com/caixa-pratica/guias/como-sortear-times" />
+  </url>
+
+  <!-- Guia: Como dividir conta (PT-BR, EN, ES) -->
   <url>
     <loc>https://f2apps.com/caixa-pratica/guias/como-dividir-conta</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://f2apps.com/caixa-pratica/guias/como-dividir-conta" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://f2apps.com/en/caixa-pratica/guias/como-dividir-conta" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://f2apps.com/es/caixa-pratica/guias/como-dividir-conta" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://f2apps.com/caixa-pratica/guias/como-dividir-conta" />
   </url>
+  <url>
+    <loc>https://f2apps.com/en/caixa-pratica/guias/como-dividir-conta</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://f2apps.com/caixa-pratica/guias/como-dividir-conta" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://f2apps.com/en/caixa-pratica/guias/como-dividir-conta" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://f2apps.com/es/caixa-pratica/guias/como-dividir-conta" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://f2apps.com/caixa-pratica/guias/como-dividir-conta" />
+  </url>
+  <url>
+    <loc>https://f2apps.com/es/caixa-pratica/guias/como-dividir-conta</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://f2apps.com/caixa-pratica/guias/como-dividir-conta" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://f2apps.com/en/caixa-pratica/guias/como-dividir-conta" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://f2apps.com/es/caixa-pratica/guias/como-dividir-conta" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://f2apps.com/caixa-pratica/guias/como-dividir-conta" />
+  </url>
+
+  <!-- Guia: Controle tarefas recorrentes (PT-BR, EN, ES) -->
   <url>
     <loc>https://f2apps.com/caixa-pratica/guias/controle-tarefas-recorrentes</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://f2apps.com/caixa-pratica/guias/controle-tarefas-recorrentes" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://f2apps.com/en/caixa-pratica/guias/controle-tarefas-recorrentes" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://f2apps.com/es/caixa-pratica/guias/controle-tarefas-recorrentes" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://f2apps.com/caixa-pratica/guias/controle-tarefas-recorrentes" />
   </url>
+  <url>
+    <loc>https://f2apps.com/en/caixa-pratica/guias/controle-tarefas-recorrentes</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://f2apps.com/caixa-pratica/guias/controle-tarefas-recorrentes" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://f2apps.com/en/caixa-pratica/guias/controle-tarefas-recorrentes" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://f2apps.com/es/caixa-pratica/guias/controle-tarefas-recorrentes" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://f2apps.com/caixa-pratica/guias/controle-tarefas-recorrentes" />
+  </url>
+  <url>
+    <loc>https://f2apps.com/es/caixa-pratica/guias/controle-tarefas-recorrentes</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://f2apps.com/caixa-pratica/guias/controle-tarefas-recorrentes" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://f2apps.com/en/caixa-pratica/guias/controle-tarefas-recorrentes" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://f2apps.com/es/caixa-pratica/guias/controle-tarefas-recorrentes" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://f2apps.com/caixa-pratica/guias/controle-tarefas-recorrentes" />
+  </url>
+
+  <!-- Guia: Acompanhar humor (PT-BR, EN, ES) -->
   <url>
     <loc>https://f2apps.com/caixa-pratica/guias/acompanhar-humor</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://f2apps.com/caixa-pratica/guias/acompanhar-humor" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://f2apps.com/en/caixa-pratica/guias/acompanhar-humor" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://f2apps.com/es/caixa-pratica/guias/acompanhar-humor" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://f2apps.com/caixa-pratica/guias/acompanhar-humor" />
   </url>
+  <url>
+    <loc>https://f2apps.com/en/caixa-pratica/guias/acompanhar-humor</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://f2apps.com/caixa-pratica/guias/acompanhar-humor" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://f2apps.com/en/caixa-pratica/guias/acompanhar-humor" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://f2apps.com/es/caixa-pratica/guias/acompanhar-humor" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://f2apps.com/caixa-pratica/guias/acompanhar-humor" />
+  </url>
+  <url>
+    <loc>https://f2apps.com/es/caixa-pratica/guias/acompanhar-humor</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://f2apps.com/caixa-pratica/guias/acompanhar-humor" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://f2apps.com/en/caixa-pratica/guias/acompanhar-humor" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://f2apps.com/es/caixa-pratica/guias/acompanhar-humor" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://f2apps.com/caixa-pratica/guias/acompanhar-humor" />
+  </url>
+
+  <!-- Guia: Ferramentas privadas offline (PT-BR, EN, ES) -->
   <url>
     <loc>https://f2apps.com/caixa-pratica/guias/ferramentas-privadas-offline</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://f2apps.com/caixa-pratica/guias/ferramentas-privadas-offline" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://f2apps.com/en/caixa-pratica/guias/ferramentas-privadas-offline" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://f2apps.com/es/caixa-pratica/guias/ferramentas-privadas-offline" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://f2apps.com/caixa-pratica/guias/ferramentas-privadas-offline" />
   </url>
+  <url>
+    <loc>https://f2apps.com/en/caixa-pratica/guias/ferramentas-privadas-offline</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://f2apps.com/caixa-pratica/guias/ferramentas-privadas-offline" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://f2apps.com/en/caixa-pratica/guias/ferramentas-privadas-offline" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://f2apps.com/es/caixa-pratica/guias/ferramentas-privadas-offline" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://f2apps.com/caixa-pratica/guias/ferramentas-privadas-offline" />
+  </url>
+  <url>
+    <loc>https://f2apps.com/es/caixa-pratica/guias/ferramentas-privadas-offline</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://f2apps.com/caixa-pratica/guias/ferramentas-privadas-offline" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://f2apps.com/en/caixa-pratica/guias/ferramentas-privadas-offline" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://f2apps.com/es/caixa-pratica/guias/ferramentas-privadas-offline" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://f2apps.com/caixa-pratica/guias/ferramentas-privadas-offline" />
+  </url>
+
+  <!-- Guia: Porcentagem (PT-BR, EN, ES) -->
   <url>
     <loc>https://f2apps.com/caixa-pratica/guias/porcentagem</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://f2apps.com/caixa-pratica/guias/porcentagem" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://f2apps.com/en/caixa-pratica/guias/porcentagem" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://f2apps.com/es/caixa-pratica/guias/porcentagem" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://f2apps.com/caixa-pratica/guias/porcentagem" />
   </url>
+  <url>
+    <loc>https://f2apps.com/en/caixa-pratica/guias/porcentagem</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://f2apps.com/caixa-pratica/guias/porcentagem" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://f2apps.com/en/caixa-pratica/guias/porcentagem" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://f2apps.com/es/caixa-pratica/guias/porcentagem" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://f2apps.com/caixa-pratica/guias/porcentagem" />
+  </url>
+  <url>
+    <loc>https://f2apps.com/es/caixa-pratica/guias/porcentagem</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://f2apps.com/caixa-pratica/guias/porcentagem" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://f2apps.com/en/caixa-pratica/guias/porcentagem" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://f2apps.com/es/caixa-pratica/guias/porcentagem" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://f2apps.com/caixa-pratica/guias/porcentagem" />
+  </url>
+
+  <!-- Guia: Juros compostos (PT-BR, EN, ES) -->
   <url>
     <loc>https://f2apps.com/caixa-pratica/guias/juros-compostos</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://f2apps.com/caixa-pratica/guias/juros-compostos" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://f2apps.com/en/caixa-pratica/guias/juros-compostos" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://f2apps.com/es/caixa-pratica/guias/juros-compostos" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://f2apps.com/caixa-pratica/guias/juros-compostos" />
   </url>
   <url>
-    <loc>https://f2apps.com/caixa-pratica/guias/idade-exata</loc>
-    <lastmod>2026-12-02</lastmod>
+    <loc>https://f2apps.com/en/caixa-pratica/guias/juros-compostos</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://f2apps.com/caixa-pratica/guias/juros-compostos" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://f2apps.com/en/caixa-pratica/guias/juros-compostos" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://f2apps.com/es/caixa-pratica/guias/juros-compostos" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://f2apps.com/caixa-pratica/guias/juros-compostos" />
+  </url>
+  <url>
+    <loc>https://f2apps.com/es/caixa-pratica/guias/juros-compostos</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://f2apps.com/caixa-pratica/guias/juros-compostos" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://f2apps.com/en/caixa-pratica/guias/juros-compostos" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://f2apps.com/es/caixa-pratica/guias/juros-compostos" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://f2apps.com/caixa-pratica/guias/juros-compostos" />
+  </url>
+
+  <!-- Guia: Idade exata (PT-BR, EN, ES) -->
+  <url>
+    <loc>https://f2apps.com/caixa-pratica/guias/idade-exata</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://f2apps.com/caixa-pratica/guias/idade-exata" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://f2apps.com/en/caixa-pratica/guias/idade-exata" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://f2apps.com/es/caixa-pratica/guias/idade-exata" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://f2apps.com/caixa-pratica/guias/idade-exata" />
+  </url>
+  <url>
+    <loc>https://f2apps.com/en/caixa-pratica/guias/idade-exata</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://f2apps.com/caixa-pratica/guias/idade-exata" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://f2apps.com/en/caixa-pratica/guias/idade-exata" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://f2apps.com/es/caixa-pratica/guias/idade-exata" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://f2apps.com/caixa-pratica/guias/idade-exata" />
+  </url>
+  <url>
+    <loc>https://f2apps.com/es/caixa-pratica/guias/idade-exata</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://f2apps.com/caixa-pratica/guias/idade-exata" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://f2apps.com/en/caixa-pratica/guias/idade-exata" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://f2apps.com/es/caixa-pratica/guias/idade-exata" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://f2apps.com/caixa-pratica/guias/idade-exata" />
   </url>
 </urlset>

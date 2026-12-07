@@ -19,60 +19,14 @@ import { AnimatedBackground } from './motion-primitives/animated-background';
 import { SpotlightCard } from './motion-primitives/spotlight';
 import { BrandGeometricFrames } from './BrandGeometricFrames';
 import { TechInteractiveBackground } from './TechInteractiveBackground';
-
-interface WorkflowScenario {
-  id: string;
-  label: string;
-  title: string;
-  incoming: string;
-  outgoing: string;
-  summaryTitle: string;
-  summaryDetail: string;
-  time: string;
-}
-
-const WORKFLOW_SCENARIOS: WorkflowScenario[] = [
-  {
-    id: 'agendamentos',
-    label: 'Agendamentos',
-    title: 'Organização automática de horários',
-    incoming: 'Olá, gostaria de remarcar meu horário de quinta para sexta às 15h.',
-    outgoing:
-      'Horário atualizado para sexta-feira, 15h00. Agenda sincronizada e registro salvo no controle de atendimentos.',
-    summaryTitle: 'Compromisso confirmado',
-    summaryDetail: 'Sexta-feira · 15:00 · Lembrete automático ativo',
-    time: '09:42',
-  },
-  {
-    id: 'confirmacoes',
-    label: 'Confirmações',
-    title: 'Redução de faltas e esquecimentos',
-    incoming: 'Confirmado! Estarei presente na sessão de amanhã às 10h.',
-    outgoing:
-      'Presença confirmada com sucesso. Seu atendimento de amanhã às 10h00 está garantido no painel diário.',
-    summaryTitle: 'Taxa de comparecimento',
-    summaryDetail: 'Confirmação automática enviada 24h antes',
-    time: '14:15',
-  },
-  {
-    id: 'financeiro',
-    label: 'Financeiro',
-    title: 'Clareza sobre atendimentos e ganhos',
-    incoming: 'Resumo semanal dos meus atendimentos e faturamento.',
-    outgoing:
-      'Nesta semana foram 24 atendimentos realizados, 2 faltas registradas e receita consolidada de R$ 4.320,00.',
-    summaryTitle: 'Desempenho do período',
-    summaryDetail: '24 atendimentos · Controle financeiro em dia',
-    time: '18:05',
-  },
-];
+import { useSiteDictionary } from '../i18n/siteTranslations';
 
 export function HeroSection() {
+  const dict = useSiteDictionary();
   const [activeScenarioId, setActiveScenarioId] = useState<string>('agendamentos');
   const heroRef = useRef<HTMLElement>(null);
   const shouldReduceMotion = useReducedMotion();
 
-  // Normalized pointer tracking for geometric parallax layers
   const pointerNormX = useMotionValue(0);
   const pointerNormY = useMotionValue(0);
   const smoothX = useSpring(pointerNormX, { stiffness: 120, damping: 24, mass: 0.6 });
@@ -98,9 +52,9 @@ export function HeroSection() {
     pointerNormY.set(0);
   };
 
+  const scenarios = dict.hero.scenarios;
   const activeScenario =
-    WORKFLOW_SCENARIOS.find((item) => item.id === activeScenarioId) ??
-    WORKFLOW_SCENARIOS[0];
+    scenarios.find((item) => item.id === activeScenarioId) ?? scenarios[0];
 
   return (
     <section
@@ -110,10 +64,8 @@ export function HeroSection() {
       onPointerLeave={handlePointerLeave}
       className="relative overflow-hidden bg-[#171A3B] pb-20 pt-14 text-white sm:pb-24 sm:pt-20 lg:pb-28 lg:pt-24"
     >
-      {/* Pointer-responsive technological lattice & neural grid canvas */}
       <TechInteractiveBackground />
 
-      {/* Subtle architectural grid overlay */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-[0.035]"
@@ -124,7 +76,6 @@ export function HeroSection() {
         }}
       />
 
-      {/* Brand Manual corner geometric accents with smooth mouse parallax */}
       <motion.div
         aria-hidden="true"
         style={
@@ -159,7 +110,7 @@ export function HeroSection() {
               transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
               className="mb-4 text-sm font-medium tracking-wide text-[#7FC6A4]"
             >
-              Soluções para negócios
+              {dict.hero.eyebrow}
             </motion.p>
 
             <TextEffect
@@ -168,7 +119,7 @@ export function HeroSection() {
               preset="fade-in-blur"
               className="max-w-2xl text-balance font-[Poppins] text-[clamp(2.15rem,4vw,3.5rem)] font-bold leading-[1.12] tracking-tight text-white"
             >
-              Micro e Macro soluções para o dia a dia
+              {dict.hero.title}
             </TextEffect>
 
             <motion.p
@@ -177,11 +128,7 @@ export function HeroSection() {
               transition={{ duration: 0.45, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
               className="mt-6 max-w-[62ch] text-base leading-[1.7] text-[#CBD2E1] sm:text-lg"
             >
-              Desenvolvemos sistemas prontos com inteligência artificial integrados ao
-              WhatsApp, focados em automatizar atendimentos, otimizar processos e aumentar
-              a produtividade de empresas e profissionais. Nossas soluções ajudam a
-              reduzir tarefas operacionais, melhorar a comunicação com clientes e gerar
-              mais eficiência no dia a dia do seu negócio.
+              {dict.hero.description}
             </motion.p>
 
             <motion.div
@@ -197,7 +144,7 @@ export function HeroSection() {
                 transition={{ duration: 0.15 }}
                 className="group inline-flex min-h-[44px] items-center gap-2.5 rounded-lg bg-[#7FC6A4] px-6 py-3 text-sm font-semibold text-[#171A3B] transition-colors duration-150 hover:bg-[#6AB591] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
-                <span>Conheça nossas soluções</span>
+                <span>{dict.hero.ctaPrimary}</span>
                 <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
               </motion.a>
 
@@ -208,7 +155,7 @@ export function HeroSection() {
                 transition={{ duration: 0.15 }}
                 className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-white/20 bg-[#171A3B]/60 px-5 py-3 text-sm font-medium text-white backdrop-blur-sm transition-colors duration-150 hover:border-[#7FC6A4] hover:text-[#7FC6A4] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7FC6A4]"
               >
-                Explorar produtos
+                {dict.hero.ctaSecondary}
               </motion.a>
             </motion.div>
           </div>
@@ -228,10 +175,10 @@ export function HeroSection() {
                 <div className="mb-4 flex items-center justify-between border-b border-white/10 pb-4">
                   <div>
                     <p className="font-[Poppins] text-sm font-semibold text-white">
-                      Fluxo integrado ao WhatsApp
+                      {dict.hero.simHeaderTitle}
                     </p>
                     <p className="text-xs text-[#A8B0C4]">
-                      Rotina organizada sem sistemas complexos
+                      {dict.hero.simHeaderSubtitle}
                     </p>
                   </div>
                   <motion.div
@@ -252,10 +199,9 @@ export function HeroSection() {
                   </motion.div>
                 </div>
 
-                {/* AnimatedBackground interactive scenario tabs */}
                 <div
                   role="tablist"
-                  aria-label="Exemplos de automação no WhatsApp"
+                  aria-label={dict.hero.simTabsAria}
                   className="mb-5 grid grid-cols-3 gap-1 rounded-lg bg-white/5 p-1"
                 >
                   <AnimatedBackground
@@ -265,7 +211,7 @@ export function HeroSection() {
                     }}
                     className="rounded-md bg-[#7FC6A4]"
                   >
-                    {WORKFLOW_SCENARIOS.map((scenario) => (
+                    {scenarios.map((scenario) => (
                       <button
                         key={scenario.id}
                         type="button"
@@ -284,7 +230,6 @@ export function HeroSection() {
                   </AnimatedBackground>
                 </div>
 
-                {/* Animated Conversation Simulation */}
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={activeScenario.id}
@@ -323,7 +268,6 @@ export function HeroSection() {
                       </div>
                     </motion.div>
 
-                    {/* Structured outcome bar */}
                     <motion.div
                       initial={{ opacity: 0, y: 8 }}
                       animate={{ opacity: 1, y: 0 }}

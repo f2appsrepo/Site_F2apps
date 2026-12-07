@@ -17,7 +17,13 @@ export default defineConfig(() => {
               return next();
             }
             const urlPath = req.url.split('?')[0];
-            if (!urlPath.startsWith('/caixa-pratica')) {
+            const isTrackedRoute =
+              urlPath === '/en' ||
+              urlPath === '/es' ||
+              urlPath.startsWith('/en/') ||
+              urlPath.startsWith('/es/') ||
+              urlPath.startsWith('/caixa-pratica');
+            if (!isTrackedRoute) {
               return next();
             }
             if (path.extname(urlPath) && !urlPath.endsWith('.html')) {
@@ -41,7 +47,7 @@ export default defineConfig(() => {
               : path.resolve(__dirname, cleanRel, 'index.html');
 
             if (fs.existsSync(mpaCandidate) && fs.statSync(mpaCandidate).isFile()) {
-              if (!urlPath.endsWith('/index.html')) {
+              if (!urlPath.endsWith('.html')) {
                 const qsIndex = req.url.indexOf('?');
                 const qs = qsIndex !== -1 ? req.url.slice(qsIndex) : '';
                 req.url = `/${cleanRel}/index.html${qs}`;
@@ -57,7 +63,13 @@ export default defineConfig(() => {
               return next();
             }
             const urlPath = req.url.split('?')[0];
-            if (!urlPath.startsWith('/caixa-pratica')) {
+            const isTrackedRoute =
+              urlPath === '/en' ||
+              urlPath === '/es' ||
+              urlPath.startsWith('/en/') ||
+              urlPath.startsWith('/es/') ||
+              urlPath.startsWith('/caixa-pratica');
+            if (!isTrackedRoute) {
               return next();
             }
             if (path.extname(urlPath) && !urlPath.endsWith('.html')) {
@@ -101,9 +113,19 @@ export default defineConfig(() => {
       rollupOptions: {
         input: {
           main: path.resolve(__dirname, 'index.html'),
+          enMain: path.resolve(__dirname, 'en/index.html'),
+          esMain: path.resolve(__dirname, 'es/index.html'),
           calculaComissao: path.resolve(
             __dirname,
             'caixa-pratica/calcula-comissao/index.html',
+          ),
+          enCalculaComissao: path.resolve(
+            __dirname,
+            'en/caixa-pratica/calcula-comissao/index.html',
+          ),
+          esCalculaComissao: path.resolve(
+            __dirname,
+            'es/caixa-pratica/calcula-comissao/index.html',
           ),
         },
       },

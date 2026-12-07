@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Check, CheckCircle2, Copy, Info } from 'lucide-react';
+import { CommissionDictionary } from '../i18n';
 import {
   CommissionResult,
   formatBrlCurrency,
@@ -8,20 +9,29 @@ import {
 
 interface CommissionResultCardProps {
   result: CommissionResult;
+  dict: CommissionDictionary;
 }
 
-export function CommissionResultCard({ result }: CommissionResultCardProps) {
+export function CommissionResultCard({
+  result,
+  dict,
+}: CommissionResultCardProps) {
   const [copied, setCopied] = useState(false);
+
+  const fmtCurrency = (val: number) =>
+    formatBrlCurrency(val, dict.intlLocale, dict.currencyCode);
+  const fmtPercent = (val: number) =>
+    formatPercentDisplay(val, dict.intlLocale);
 
   const handleCopySummary = async () => {
     const lines = [
-      'Resumo — CalculaComissão (F2apps)',
-      `Vendas totais: ${formatBrlCurrency(result.totalSales)}`,
-      `Comissão (${formatPercentDisplay(result.commissionPercent)}): ${formatBrlCurrency(result.commissionValue)}`,
-      `Meta de vendas: ${formatBrlCurrency(result.bonusGoal)}`,
-      `Premiação recebida: ${formatBrlCurrency(result.bonusEarned)}`,
-      `Situação da meta: ${result.statusMessage}`,
-      `TOTAL A RECEBER: ${formatBrlCurrency(result.totalReceivable)}`,
+      dict.result.summaryTitle,
+      `${dict.result.summarySales}: ${fmtCurrency(result.totalSales)}`,
+      `${dict.result.summaryCommission} (${fmtPercent(result.commissionPercent)}): ${fmtCurrency(result.commissionValue)}`,
+      `${dict.result.summaryGoal}: ${fmtCurrency(result.bonusGoal)}`,
+      `${dict.result.summaryBonus}: ${fmtCurrency(result.bonusEarned)}`,
+      `${dict.result.summaryStatus}: ${result.statusMessage}`,
+      `${dict.result.summaryTotal}: ${fmtCurrency(result.totalReceivable)}`,
     ].join('\n');
 
     try {
@@ -45,10 +55,10 @@ export function CommissionResultCard({ result }: CommissionResultCardProps) {
             id="result-heading"
             className="text-xs font-bold tracking-wider text-slate-500 uppercase dark:text-slate-400"
           >
-            TOTAL A RECEBER
+            {dict.result.heading}
           </p>
           <p className="mt-1.5 font-mono text-4xl font-extrabold tracking-tight text-[#059669] tabular-nums sm:text-5xl dark:text-[#34D399]">
-            {formatBrlCurrency(result.totalReceivable)}
+            {fmtCurrency(result.totalReceivable)}
           </p>
         </div>
 
@@ -63,7 +73,7 @@ export function CommissionResultCard({ result }: CommissionResultCardProps) {
                 className="h-3.5 w-3.5 text-[#059669] dark:text-[#34D399]"
                 aria-hidden="true"
               />
-              <span>Resumo copiado</span>
+              <span>{dict.result.copiedBtn}</span>
             </>
           ) : (
             <>
@@ -71,13 +81,13 @@ export function CommissionResultCard({ result }: CommissionResultCardProps) {
                 className="h-3.5 w-3.5 text-slate-500 dark:text-slate-400"
                 aria-hidden="true"
               />
-              <span>Copiar resultado</span>
+              <span>{dict.result.copyBtn}</span>
             </>
           )}
         </button>
       </div>
 
-      {/* Situação da meta banner */}
+      {/* Goal banner */}
       <div
         className={`mt-5 flex items-start gap-3 rounded-xl border p-4 ${
           result.goalMet
@@ -100,31 +110,32 @@ export function CommissionResultCard({ result }: CommissionResultCardProps) {
           <p className="text-sm font-semibold">{result.statusMessage}</p>
           {!result.goalMet && result.remainingToGoal > 0 && (
             <p className="mt-0.5 text-xs text-slate-600 tabular-nums dark:text-slate-400">
-              Faltaram {formatBrlCurrency(result.remainingToGoal)} em vendas para
-              alcançar a meta de {formatBrlCurrency(result.bonusGoal)}.
+              {dict.result.missingPrefix}{' '}
+              {fmtCurrency(result.remainingToGoal)} {dict.result.missingSuffix}{' '}
+              {fmtCurrency(result.bonusGoal)}.
             </p>
           )}
         </div>
       </div>
 
-      {/* Detalhamento */}
+      {/* Breakdown */}
       <dl className="mt-5 grid grid-cols-1 divide-y divide-slate-100 rounded-xl border border-slate-200 bg-slate-50/50 sm:grid-cols-3 sm:divide-x sm:divide-y-0 dark:divide-white/10 dark:border-white/10 dark:bg-[#11141C]">
         <div className="p-4">
           <dt className="text-xs font-medium text-slate-500 dark:text-slate-400">
-            Comissão calculada
+            {dict.result.commissionLabel}
           </dt>
           <dd className="mt-1 font-mono text-lg font-bold text-[#171A3B] tabular-nums dark:text-[#F3F4F6]">
-            {formatBrlCurrency(result.commissionValue)}
+            {fmtCurrency(result.commissionValue)}
           </dd>
           <dd className="mt-0.5 text-xs text-slate-500 tabular-nums dark:text-slate-400">
-            {formatPercentDisplay(result.commissionPercent)} de{' '}
-            {formatBrlCurrency(result.totalSales)}
+            {fmtPercent(result.commissionPercent)} {dict.result.ofWord}{' '}
+            {fmtCurrency(result.totalSales)}
           </dd>
         </div>
 
         <div className="p-4">
           <dt className="text-xs font-medium text-slate-500 dark:text-slate-400">
-            Premiação recebida
+            {dict.result.bonusLabel}
           </dt>
           <dd
             className={`mt-1 font-mono text-lg font-bold tabular-nums ${
@@ -133,16 +144,16 @@ export function CommissionResultCard({ result }: CommissionResultCardProps) {
                 : 'text-slate-600 dark:text-slate-300'
             }`}
           >
-            {formatBrlCurrency(result.bonusEarned)}
+            {fmtCurrency(result.bonusEarned)}
           </dd>
           <dd className="mt-0.5 text-xs text-slate-500 tabular-nums dark:text-slate-400">
-            Meta: {formatBrlCurrency(result.bonusGoal)}
+            {dict.result.goalWord}: {fmtCurrency(result.bonusGoal)}
           </dd>
         </div>
 
         <div className="p-4">
           <dt className="text-xs font-medium text-slate-500 dark:text-slate-400">
-            Situação da meta
+            {dict.result.goalStatusLabel}
           </dt>
           <dd
             className={`mt-1 text-base font-bold ${
@@ -151,12 +162,10 @@ export function CommissionResultCard({ result }: CommissionResultCardProps) {
                 : 'text-slate-700 dark:text-slate-300'
             }`}
           >
-            {result.goalMet ? 'Meta atingida' : 'Meta não atingida'}
+            {result.goalMet ? dict.result.goalHitShort : dict.result.goalMissShort}
           </dd>
           <dd className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-            {result.goalMet
-              ? 'Bônus somado ao total'
-              : 'Apenas comissão aplicada'}
+            {result.goalMet ? dict.result.goalHitHint : dict.result.goalMissHint}
           </dd>
         </div>
       </dl>

@@ -9,56 +9,27 @@ import {
 import { motion, useReducedMotion } from 'motion/react';
 import { InView } from './motion-primitives/in-view';
 import { SpotlightCard } from './motion-primitives/spotlight';
+import { useSiteDictionary } from '../i18n/siteTranslations';
 
-const BENEFITS = [
+const BENEFIT_META = [
+  { icon: Clock, iconHoverClass: 'group-hover:rotate-12 group-hover:scale-110' },
+  { icon: Zap, iconHoverClass: 'group-hover:-rotate-12 group-hover:scale-110' },
   {
-    index: '01.',
-    title: 'Economia de Tempo',
-    description: 'Processos que antes levavam horas, agora são feitos em minutos.',
-    icon: Clock,
-    iconHoverClass: 'group-hover:rotate-12 group-hover:scale-110',
-  },
-  {
-    index: '02.',
-    title: 'Mais Produtividade',
-    description: 'Ferramentas pensadas para acelerar o dia a dia da sua equipe.',
-    icon: Zap,
-    iconHoverClass: 'group-hover:-rotate-12 group-hover:scale-110',
-  },
-  {
-    index: '03.',
-    title: 'Segurança e Confiança',
-    description: 'Dados protegidos com tecnologia moderna e confiável.',
     icon: ShieldCheck,
     iconHoverClass: 'group-hover:-translate-y-0.5 group-hover:scale-110',
   },
   {
-    index: '04.',
-    title: 'Facilidade de Uso',
-    description:
-      'Interfaces simples e intuitivas que qualquer pessoa domina rapidamente.',
     icon: MousePointerClick,
-    iconHoverClass: 'group-hover:translate-x-0.5 group-hover:translate-y-0.5 group-hover:scale-105',
+    iconHoverClass:
+      'group-hover:translate-x-0.5 group-hover:translate-y-0.5 group-hover:scale-105',
   },
-  {
-    index: '05.',
-    title: 'Resultados Reais',
-    description:
-      'Soluções focadas em resolver problemas reais de maneira simples e prática.',
-    icon: Target,
-    iconHoverClass: 'group-hover:scale-115',
-  },
-  {
-    index: '06.',
-    title: 'Organização Total',
-    description: 'Tudo no lugar certo, ao alcance de poucos cliques.',
-    icon: FolderKanban,
-    iconHoverClass: 'group-hover:rotate-6 group-hover:scale-110',
-  },
+  { icon: Target, iconHoverClass: 'group-hover:scale-115' },
+  { icon: FolderKanban, iconHoverClass: 'group-hover:rotate-6 group-hover:scale-110' },
 ];
 
 export function BenefitsSection() {
   const shouldReduceMotion = useReducedMotion();
+  const dict = useSiteDictionary();
 
   return (
     <section
@@ -68,23 +39,23 @@ export function BenefitsSection() {
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
         <InView className="max-w-2xl">
           <p className="text-sm font-semibold tracking-wide text-[#4E556B]">
-            Benefícios
+            {dict.benefits.eyebrow}
           </p>
           <h2 className="mt-2 text-balance font-[Poppins] text-3xl font-bold tracking-tight text-[#171A3B] sm:text-4xl">
-            Por que escolher a F2 APPS?
+            {dict.benefits.title}
           </h2>
           <p className="mt-4 text-base leading-[1.7] text-[#4E556B] sm:text-lg">
-            Tecnologia que faz a diferença no seu dia a dia, com foco em praticidade e
-            resultados.
+            {dict.benefits.subtitle}
           </p>
         </InView>
 
         <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {BENEFITS.map((benefit, idx) => {
-            const Icon = benefit.icon;
+          {dict.benefits.items.map((benefit, idx) => {
+            const meta = BENEFIT_META[idx] ?? BENEFIT_META[0];
+            const Icon = meta.icon;
             return (
               <InView
-                key={benefit.title}
+                key={benefit.index}
                 transition={{
                   duration: 0.42,
                   delay: idx * 0.07,
@@ -108,7 +79,7 @@ export function BenefitsSection() {
                         </span>
                         <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F5F5F4] text-[#171A3B] transition-colors duration-200 group-hover:bg-[#171A3B] group-hover:text-[#7FC6A4]">
                           <Icon
-                            className={`h-5 w-5 transition-transform duration-300 ease-out ${benefit.iconHoverClass}`}
+                            className={`h-5 w-5 transition-transform duration-300 ease-out ${meta.iconHoverClass}`}
                             aria-hidden="true"
                           />
                         </div>

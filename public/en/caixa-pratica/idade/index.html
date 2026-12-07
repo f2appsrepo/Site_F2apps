@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Exact Age Calculator: Days Lived &amp; Zodiac Sign | CaixaPrática</title>
+    <meta
+      name="description"
+      content="Find your exact age in years, months, and days, total days lived, countdown to your next birthday, birth weekday, and zodiac sign."
+    />
+    <link rel="canonical" href="https://f2apps.com/en/caixa-pratica/idade" />
+    <link rel="alternate" hreflang="pt-BR" href="https://f2apps.com/caixa-pratica/idade" />
+    <link rel="alternate" hreflang="en" href="https://f2apps.com/en/caixa-pratica/idade" />
+    <link rel="alternate" hreflang="es" href="https://f2apps.com/es/caixa-pratica/idade" />
+    <link rel="alternate" hreflang="x-default" href="https://f2apps.com/caixa-pratica/idade" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="pt_BR" />
+    <meta property="og:locale:alternate" content="es_ES" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CaixaPrática — F2APPS" />
+    <meta property="og:title" content="Exact Age Calculator: Days Lived &amp; Zodiac Sign | CaixaPrática" />
+    <meta
+      property="og:description"
+      content="Calculate exact years, months, and days since birth, total days lived, birth day of the week, next birthday, and zodiac sign."
+    />
+    <meta property="og:url" content="https://f2apps.com/en/caixa-pratica/idade" />
+    <meta property="og:image" content="https://f2apps.com/og/caixa-pratica-idade.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Exact Age Calculator: Days Lived &amp; Zodiac Sign | CaixaPrática" />
+    <meta
+      name="twitter:description"
+      content="Exact age in years, months, and days, days lived, birth weekday, and zodiac sign. Free and offline."
+    />
+    <meta name="theme-color" content="#00C9A7" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="CaixaPrática" />
+    <link rel="manifest" href="/caixa-pratica/manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="/caixa-pratica/icon.svg" />
+    <script>(function(){try{var t=localStorage.getItem('cp-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.cpTheme=t;}}catch(e){}})();</script>
+    <link rel="stylesheet" href="/caixa-pratica/styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Exact Age Calculator — CaixaPrática",
+            "url": "https://f2apps.com/en/caixa-pratica/idade",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "All",
+            "browserRequirements": "Works offline in the browser.",
+            "inLanguage": "en",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Does the calculator account for leap years and 28, 30, and 31-day months?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. It uses the real calendar, counting leap years in total days lived and borrowing the exact length of the preceding month when computing remaining days."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How can I find out what day of the week I was born?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Pick your date of birth and click Calculate age. The tool immediately displays the birth weekday, total days lived, next birthday countdown, and zodiac sign."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "F2APPS", "item": "https://f2apps.com/en" },
+              { "@type": "ListItem", "position": 2, "name": "CaixaPrática", "item": "https://f2apps.com/en/caixa-pratica" },
+              { "@type": "ListItem", "position": 3, "name": "Exact Age Calculator", "item": "https://f2apps.com/en/caixa-pratica/idade" }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+
+  <body data-cp-page="idade">
+    <header class="cp-topbar">
+      <div class="cp-topbar-inner">
+        <div class="cp-topbar-left">
+          <a href="/en/caixa-pratica/" class="cp-back-btn" aria-label="Back to CaixaPrática hub">← Back</a>
+          <a href="/en/caixa-pratica/" class="cp-brand-tag">CaixaPrática</a>
+        </div>
+        <div class="cp-topbar-right">
+          <div id="cp-lang-switch" class="cp-lang-switch" role="group" aria-label="Language">
+            <a class="cp-lang-link" href="/caixa-pratica/idade/" hreflang="pt-BR" lang="pt-BR" title="Português">PT</a>
+            <a class="cp-lang-link" href="/en/caixa-pratica/idade/" hreflang="en" lang="en" title="English" aria-current="page">EN</a>
+            <a class="cp-lang-link" href="/es/caixa-pratica/idade/" hreflang="es" lang="es" title="Español">ES</a>
+          </div>
+          <span id="network-status" class="cp-status-indicator" data-online="true" aria-live="polite">Online</span>
+          <button id="btn-install-pwa" type="button" class="cp-install-btn" hidden>Install app</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="cp-container">
+      <nav aria-label="Breadcrumb" class="cp-breadcrumb">
+        <a href="/en/">F2APPS</a>
+        <span aria-hidden="true">›</span>
+        <a href="/en/caixa-pratica/">CaixaPrática</a>
+        <span aria-hidden="true">›</span>
+        <span aria-current="page">Age calculator</span>
+      </nav>
+
+      <section class="cp-view cp-panel">
+        <div class="cp-panel-header">
+          <span class="cp-app-icon" aria-hidden="true">🎂</span>
+          <div>
+            <h1>Exact age calculator</h1>
+            <p>Exact age, total days lived, next birthday, and zodiac sign</p>
+          </div>
+        </div>
+
+        <form id="idade-form" class="cp-form-grid cols-2" novalidate>
+          <div class="cp-field">
+            <label for="idade-dob" class="cp-label">Date of birth</label>
+            <input id="idade-dob" type="date" class="cp-input" required />
+          </div>
+          <div class="cp-field" style="justify-content: flex-end;">
+            <button type="submit" class="cp-primary-btn">Calculate age</button>
+          </div>
+        </form>
+
+        <p id="idade-error" class="cp-error-msg" role="alert" hidden></p>
+
+        <div id="idade-result-box" class="cp-result-box" hidden>
+          <span class="cp-result-main-label">Exact age</span>
+          <p class="cp-result-main-value" id="idade-exact">—</p>
+
+          <div class="cp-metrics-grid">
+            <div class="cp-metric-card">
+              <span>Total days lived</span>
+              <strong id="idade-days-lived">—</strong>
+            </div>
+            <div class="cp-metric-card">
+              <span>Next birthday</span>
+              <strong id="idade-next-bday">—</strong>
+            </div>
+            <div class="cp-metric-card">
+              <span>Birth weekday</span>
+              <strong id="idade-weekday">—</strong>
+            </div>
+            <div class="cp-metric-card">
+              <span>Zodiac sign</span>
+              <strong id="idade-zodiac">—</strong>
+            </div>
+          </div>
+
+          <div style="margin-top: 16px;">
+            <button id="idade-save-btn" type="button" class="cp-primary-btn">Save to history</button>
+          </div>
+        </div>
+
+        <div class="cp-history-box">
+          <h2 class="cp-history-title">Saved history</h2>
+          <div id="idade-history-list" class="cp-history-list"></div>
+        </div>
+      </section>
+
+      <article class="cp-seo-section">
+        <h2>How exact age is calculated</h2>
+        <p>
+          Unlike rough estimates that only subtract years, the Exact Age Calculator uses the true
+          length of every calendar month (28, 29, 30, or 31 days) and every leap year between your
+          birth date and today to compute exact years, months, and days.
+        </p>
+
+        <p style="margin-top: 14px;">
+          Want to see the manual math behind it? Read our
+          <a href="/en/caixa-pratica/guias/idade-exata/" style="color: var(--cp-accent); font-weight: 600;">Complete Guide: How to calculate exact age</a>.
+        </p>
+
+        <h2>Frequently asked questions</h2>
+        <div class="cp-faq-list">
+          <details class="cp-faq-item">
+            <summary>Can I calculate the age of other people or historical dates?</summary>
+            <p>Yes. You can enter any past birth date and save multiple entries locally for quick lookup.</p>
+          </details>
+          <details class="cp-faq-item">
+            <summary>Is the date I enter shared anywhere?</summary>
+            <p>No. Every calculation runs strictly inside your browser without transmitting data over the network.</p>
+          </details>
+        </div>
+
+        <div class="cp-related-box">
+          <h2>Related tools &amp; guides</h2>
+          <div class="cp-related-grid">
+            <a href="/en/caixa-pratica/guias/idade-exata/" class="cp-related-link">
+              <strong>📘 Guide: Calculate exact age</strong>
+              <span>Short months and leap-year rules explained.</span>
+            </a>
+            <a href="/en/caixa-pratica/ultima-vez/" class="cp-related-link">
+              <strong>⏱️ Last Time tracker</strong>
+              <span>Count how many days passed since an event.</span>
+            </a>
+            <a href="/en/caixa-pratica/" class="cp-related-link">
+              <strong>🧰 View all tools</strong>
+              <span>Return to the CaixaPrática hub.</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <footer class="cp-footer">
+        <span>CaixaPrática · F2APPS</span>
+        <div class="cp-btn-row">
+          <a href="/en/caixa-pratica/">CaixaPrática Hub</a>
+          <a href="/en/">F2APPS Home</a>
+        </div>
+      </footer>
+    </main>
+
+    <div id="toast-stack" class="cp-toast-stack" aria-live="polite"></div>
+
+    <div id="ios-install-modal" class="cp-modal-backdrop" hidden>
+      <div class="cp-modal" role="dialog" aria-modal="true" aria-labelledby="ios-modal-title">
+        <h3 id="ios-modal-title" style="margin: 0 0 8px; font-size: 1.1rem;">Install on iPhone / iPad</h3>
+        <p style="margin: 0 0 14px; font-size: 0.9rem; color: var(--cp-muted);">
+          1. Tap the <strong>Share</strong> button in Safari's toolbar.<br />
+          2. Scroll to <strong>Add to Home Screen</strong> and confirm.
+        </p>
+        <button id="ios-modal-close" type="button" class="cp-primary-btn" style="width: 100%;">Got it</button>
+      </div>
+    </div>
+
+    <script type="module" src="/caixa-pratica/app.js"></script>
+  </body>
+</html>

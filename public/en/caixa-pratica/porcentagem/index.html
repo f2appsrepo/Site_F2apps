@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Online Percentage Calculator: Discounts &amp; Increases | CaixaPrática</title>
+    <meta
+      name="description"
+      content="Calculate X% of Y, find what percentage one number is of another, and compute discounts or increases instantly. Free, fast, and works offline."
+    />
+    <link rel="canonical" href="https://f2apps.com/en/caixa-pratica/porcentagem" />
+    <link rel="alternate" hreflang="pt-BR" href="https://f2apps.com/caixa-pratica/porcentagem" />
+    <link rel="alternate" hreflang="en" href="https://f2apps.com/en/caixa-pratica/porcentagem" />
+    <link rel="alternate" hreflang="es" href="https://f2apps.com/es/caixa-pratica/porcentagem" />
+    <link rel="alternate" hreflang="x-default" href="https://f2apps.com/caixa-pratica/porcentagem" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="pt_BR" />
+    <meta property="og:locale:alternate" content="es_ES" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CaixaPrática — F2APPS" />
+    <meta property="og:title" content="Online Percentage Calculator: Discounts &amp; Increases | CaixaPrática" />
+    <meta
+      property="og:description"
+      content="Calculate X% of Y, value ratios, markups, and discounts instantly inside your browser, even offline."
+    />
+    <meta property="og:url" content="https://f2apps.com/en/caixa-pratica/porcentagem" />
+    <meta property="og:image" content="https://f2apps.com/og/caixa-pratica-porcentagem.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Online Percentage Calculator: Discounts &amp; Increases | CaixaPrática" />
+    <meta
+      name="twitter:description"
+      content="Three modes in one calculator: X% of Y, percentage ratio, and markup or discount. Free and offline."
+    />
+    <meta name="theme-color" content="#00C9A7" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="CaixaPrática" />
+    <link rel="manifest" href="/caixa-pratica/manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="/caixa-pratica/icon.svg" />
+    <script>(function(){try{var t=localStorage.getItem('cp-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.cpTheme=t;}}catch(e){}})();</script>
+    <link rel="stylesheet" href="/caixa-pratica/styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Online Percentage Calculator — CaixaPrática",
+            "url": "https://f2apps.com/en/caixa-pratica/porcentagem",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "All",
+            "browserRequirements": "Works offline in the browser.",
+            "inLanguage": "en",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do you calculate X% of a number Y?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Multiply the percentage X by the value Y and divide by 100. For example, 15% of 200 equals (15 × 200) / 100 = 30."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do you find what percentage one number is of another?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Select the 'X is what % of Y' tab, enter part X and total Y. The formula applied is (X / Y) × 100."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do you apply a percentage increase or discount?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Use the 'Increase / Discount' tab, enter the percentage and original amount, and choose '+ Increase' or '- Discount' to see the final result and difference."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "F2APPS", "item": "https://f2apps.com/en" },
+              { "@type": "ListItem", "position": 2, "name": "CaixaPrática", "item": "https://f2apps.com/en/caixa-pratica" },
+              { "@type": "ListItem", "position": 3, "name": "Percentage Calculator", "item": "https://f2apps.com/en/caixa-pratica/porcentagem" }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+
+  <body data-cp-page="porcentagem">
+    <header class="cp-topbar">
+      <div class="cp-topbar-inner">
+        <div class="cp-topbar-left">
+          <a href="/en/caixa-pratica/" class="cp-back-btn" aria-label="Back to CaixaPrática hub">← Back</a>
+          <a href="/en/caixa-pratica/" class="cp-brand-tag">CaixaPrática</a>
+        </div>
+        <div class="cp-topbar-right">
+          <div id="cp-lang-switch" class="cp-lang-switch" role="group" aria-label="Language">
+            <a class="cp-lang-link" href="/caixa-pratica/porcentagem/" hreflang="pt-BR" lang="pt-BR" title="Português">PT</a>
+            <a class="cp-lang-link" href="/en/caixa-pratica/porcentagem/" hreflang="en" lang="en" title="English" aria-current="page">EN</a>
+            <a class="cp-lang-link" href="/es/caixa-pratica/porcentagem/" hreflang="es" lang="es" title="Español">ES</a>
+          </div>
+          <span id="network-status" class="cp-status-indicator" data-online="true" aria-live="polite">Online</span>
+          <button id="btn-install-pwa" type="button" class="cp-install-btn" hidden>Install app</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="cp-container">
+      <nav aria-label="Breadcrumb" class="cp-breadcrumb">
+        <a href="/en/">F2APPS</a>
+        <span aria-hidden="true">›</span>
+        <a href="/en/caixa-pratica/">CaixaPrática</a>
+        <span aria-hidden="true">›</span>
+        <span aria-current="page">Percentage calculator</span>
+      </nav>
+
+      <section class="cp-view cp-panel">
+        <div class="cp-panel-header">
+          <span class="cp-app-icon" aria-hidden="true">🔢</span>
+          <div>
+            <h1>Percentage calculator</h1>
+            <p>Three practical modes for everyday math</p>
+          </div>
+        </div>
+
+        <div class="cp-tabs" role="tablist" aria-label="Percentage modes">
+          <button type="button" class="cp-chip-btn active" role="tab" aria-selected="true" data-pct-tab="of">X% of Y</button>
+          <button type="button" class="cp-chip-btn" role="tab" aria-selected="false" data-pct-tab="is">X is what % of Y</button>
+          <button type="button" class="cp-chip-btn" role="tab" aria-selected="false" data-pct-tab="change">Increase / Discount</button>
+        </div>
+
+        <form id="pct-form" novalidate>
+          <div class="cp-form-grid cols-2">
+            <div class="cp-field">
+              <label id="pct-label-x" for="pct-x" class="cp-label">Percentage X (%)</label>
+              <input id="pct-x" type="number" step="any" value="15" class="cp-input" required />
+            </div>
+            <div class="cp-field">
+              <label id="pct-label-y" for="pct-y" class="cp-label">Value Y</label>
+              <input id="pct-y" type="number" step="any" value="200" class="cp-input" required />
+            </div>
+          </div>
+
+          <div id="pct-change-mode-row" class="cp-btn-row" style="margin-top: 14px;" hidden>
+            <button type="button" class="cp-chip-btn active" data-pct-dir="up">+ Increase</button>
+            <button type="button" class="cp-chip-btn" data-pct-dir="down">- Discount</button>
+          </div>
+
+          <p id="pct-error" class="cp-error-msg" role="alert" hidden></p>
+
+          <div style="margin-top: 16px;">
+            <button type="submit" class="cp-primary-btn">Calculate</button>
+          </div>
+        </form>
+
+        <div id="pct-result-box" class="cp-result-box" hidden>
+          <span class="cp-result-main-label" id="pct-result-label">Result</span>
+          <p class="cp-result-main-value" id="pct-result-value">30</p>
+          <p id="pct-result-detail" style="margin: 6px 0 0; font-size: 0.875rem; color: var(--cp-muted);"></p>
+          <div style="margin-top: 14px;">
+            <button id="pct-save-btn" type="button" class="cp-primary-btn">Save to history</button>
+          </div>
+        </div>
+
+        <div class="cp-history-box">
+          <h2 class="cp-history-title">Saved history</h2>
+          <div id="pct-history-list" class="cp-history-list"></div>
+        </div>
+      </section>
+
+      <article class="cp-seo-section">
+        <h2>Quick percentage formulas</h2>
+        <p>
+          Whether you are checking a cash discount, estimating sales commissions, adjusting prices,
+          or tracking monthly targets, these three modes cover every common percentage calculation:
+        </p>
+        <ul>
+          <li><strong>X% of Y:</strong> <span class="cp-formula">(X / 100) × Y</span> — ideal for taxes, fees, or commissions.</li>
+          <li><strong>X is what % of Y:</strong> <span class="cp-formula">(X / Y) × 100</span> — great for share of total or target progress.</li>
+          <li><strong>Increase or discount:</strong> <span class="cp-formula">Y ± (Y × X / 100)</span> — displays the final price after markup or markdown.</li>
+        </ul>
+
+        <p style="margin-top: 14px;">
+          Want step-by-step worked examples? Read our
+          <a href="/en/caixa-pratica/guias/porcentagem/" style="color: var(--cp-accent); font-weight: 600;">Complete Guide: How to calculate percentages</a>.
+        </p>
+
+        <h2>Frequently asked questions</h2>
+        <div class="cp-faq-list">
+          <details class="cp-faq-item">
+            <summary>Can I use decimal values or cents?</summary>
+            <p>Yes. All inputs accept positive or negative decimals and display cleanly formatted outputs.</p>
+          </details>
+          <details class="cp-faq-item">
+            <summary>Are calculations saved for later?</summary>
+            <p>Yes. Clicking <strong>Save to history</strong> stores the entry locally inside your browser.</p>
+          </details>
+        </div>
+
+        <div class="cp-related-box">
+          <h2>Related tools &amp; guides</h2>
+          <div class="cp-related-grid">
+            <a href="/en/caixa-pratica/guias/porcentagem/" class="cp-related-link">
+              <strong>📘 Guide: Percentage formulas</strong>
+              <span>Step-by-step rules and real examples.</span>
+            </a>
+            <a href="/en/caixa-pratica/juros/" class="cp-related-link">
+              <strong>📈 Interest calculator</strong>
+              <span>Simulate simple and compound interest monthly.</span>
+            </a>
+            <a href="/en/caixa-pratica/rateio/" class="cp-related-link">
+              <strong>🤝 Bill split calculator</strong>
+              <span>Split restaurant bills with tip among friends.</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <footer class="cp-footer">
+        <span>CaixaPrática · F2APPS</span>
+        <div class="cp-btn-row">
+          <a href="/en/caixa-pratica/">CaixaPrática Hub</a>
+          <a href="/en/">F2APPS Home</a>
+        </div>
+      </footer>
+    </main>
+
+    <div id="toast-stack" class="cp-toast-stack" aria-live="polite"></div>
+
+    <div id="ios-install-modal" class="cp-modal-backdrop" hidden>
+      <div class="cp-modal" role="dialog" aria-modal="true" aria-labelledby="ios-modal-title">
+        <h3 id="ios-modal-title" style="margin: 0 0 8px; font-size: 1.1rem;">Install on iPhone / iPad</h3>
+        <p style="margin: 0 0 14px; font-size: 0.9rem; color: var(--cp-muted);">
+          1. Tap the <strong>Share</strong> button in Safari's toolbar.<br />
+          2. Scroll to <strong>Add to Home Screen</strong> and confirm.
+        </p>
+        <button id="ios-modal-close" type="button" class="cp-primary-btn" style="width: 100%;">Got it</button>
+      </div>
+    </div>
+
+    <script type="module" src="/caixa-pratica/app.js"></script>
+  </body>
+</html>

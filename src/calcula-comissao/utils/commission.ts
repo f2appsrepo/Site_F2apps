@@ -1,3 +1,5 @@
+import { COMMISSION_DICTIONARIES, CommissionDictionary } from '../i18n';
+
 export interface CommissionInputValues {
   totalSales: number;
   commissionPercent: number;
@@ -35,18 +37,17 @@ export const GOAL_MISSED_MESSAGE =
 
 /**
  * Parses Brazilian/international numeric or currency strings cleanly.
- * Supports: "25000", "25.000,00", "R$ 25.000,00", "5,5%", "-100".
+ * Supports: "25000", "25.000,00", "R$ 25.000,00", "$25,000.00", "5,5%", "-100".
  */
 export function parseBrazilianNumber(raw: string): number | null {
   const cleaned = raw
     .trim()
-    .replace(/R\$/gi, '')
+    .replace(/US\$|R\$|\$|€/gi, '')
     .replace(/%/g, '')
     .replace(/\s+/g, '');
 
   if (!cleaned) return null;
 
-  // Reject anything containing invalid characters beyond digits, dots, commas, and leading minus
   if (!/^-?[\d.,]+$/.test(cleaned)) {
     return Number.NaN;
   }
@@ -64,22 +65,24 @@ export function parseBrazilianNumber(raw: string): number | null {
   let normalized = unsigned;
 
   if (lastComma !== -1 && lastDot !== -1) {
-    // Whichever separator appears last is the decimal separator
     if (lastComma > lastDot) {
       normalized = unsigned.replace(/\./g, '').replace(',', '.');
     } else {
       normalized = unsigned.replace(/,/g, '');
     }
   } else if (lastComma !== -1) {
-    // Single or multiple commas: treat last comma as decimal separator
     const parts = unsigned.split(',');
-    const decimalPart = parts.pop() ?? '';
-    normalized = `${parts.join('')}.${decimalPart}`;
+    const lastPart = parts[parts.length - 1] ?? '';
+    if (parts.length > 2) {
+      // Multiple commas -> US thousand separators
+      normalized = unsigned.replace(/,/g, '');
+    } else if (lastPart.length === 3 && parts[0].length >= 1) {
+      // Ambiguous "25,000": treat 3 trailing digits after single comma as thousands
+      normalized = unsigned.replace(/,/g, '');
+    } else {
+      normalized = `${parts[0]}.${lastPart}`;
+    }
   } else if (lastDot !== -1) {
-    // Dot without comma:
-    // - Multiple dots (e.g. "1.250.000") -> thousand separators
-    // - Single dot with exactly 3 digits after it (e.g. "25.000") -> thousand separator in pt-BR
-    // - Single dot with 1-2 or !=3 digits (e.g. "5.5" or "300.50") -> decimal separator
     const dotCount = (unsigned.match(/\./g) || []).length;
     if (dotCount > 1) {
       normalized = unsigned.replace(/\./g, '');
@@ -97,25 +100,35 @@ export function parseBrazilianNumber(raw: string): number | null {
   return Number.isFinite(parsed) ? parsed : Number.NaN;
 }
 
-export function formatBrlCurrency(value: number): string {
-  return new Intl.NumberFormat('pt-BR', {
+export function formatBrlCurrency(
+  value: number,
+  intlLocale = 'pt-BR',
+  currency = 'BRL',
+): string {
+  return new Intl.NumberFormat(intlLocale, {
     style: 'currency',
-    currency: 'BRL',
+    currency,
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   }).format(value);
 }
 
-export function formatPercentDisplay(value: number): string {
-  const formatted = new Intl.NumberFormat('pt-BR', {
+export function formatPercentDisplay(
+  value: number,
+  intlLocale = 'pt-BR',
+): string {
+  const formatted = new Intl.NumberFormat(intlLocale, {
     minimumFractionDigits: 0,
     maximumFractionDigits: 4,
   }).format(value);
   return `${formatted}%`;
 }
 
-export function formatEditableNumber(value: number): string {
-  return new Intl.NumberFormat('pt-BR', {
+export function formatEditableNumber(
+  value: number,
+  intlLocale = 'pt-BR',
+): string {
+  return new Intl.NumberFormat(intlLocale, {
     useGrouping: false,
     minimumFractionDigits: 0,
     maximumFractionDigits: 4,
@@ -126,7 +139,10 @@ export function roundCurrency(value: number): number {
   return Math.round((value + Number.EPSILON) * 100) / 100;
 }
 
-export function validateCommissionFields(raw: CommissionRawFields): {
+export function validateCommissionFields(
+  raw: CommissionRawFields,
+  dict: CommissionDictionary = COMMISSION_DICTIONARIES.pt,
+): {
   isValid: boolean;
   errors: CommissionFieldErrors;
   parsedValues: CommissionInputValues | null;
@@ -139,36 +155,35 @@ export function validateCommissionFields(raw: CommissionRawFields): {
   const bonus = parseBrazilianNumber(raw.bonusAmount);
 
   if (sales === null) {
-    errors.totalSales = 'Informe o valor total das vendas.';
+    errors.totalSales = dict.errors.salesRequired;
   } else if (Number.isNaN(sales)) {
-    errors.totalSales = 'Digite um valor numérico válido.';
+    errors.totalSales = dict.errors.salesInvalid;
   } else if (sales < 0) {
-    errors.totalSales = 'O valor das vendas não pode ser negativo.';
+    errors.totalSales = dict.errors.salesNegative;
   }
 
   if (percent === null) {
-    errors.commissionPercent = 'Informe o percentual de comissão.';
+    errors.commissionPercent = dict.errors.percentRequired;
   } else if (Number.isNaN(percent)) {
-    errors.commissionPercent = 'Digite um percentual válido (ex: 5 ou 5,5).';
+    errors.commissionPercent = dict.errors.percentInvalid;
   } else if (percent < 0) {
-    errors.commissionPercent = 'O percentual de comissão não pode ser negativo.';
+    errors.commissionPercent = dict.errors.percentNegative;
   }
 
   if (goal === null) {
-    errors.bonusGoal = 'Informe a meta de vendas (use 0 se não houver meta).';
+    errors.bonusGoal = dict.errors.goalRequired;
   } else if (Number.isNaN(goal)) {
-    errors.bonusGoal = 'Digite um valor numérico válido para a meta.';
+    errors.bonusGoal = dict.errors.goalInvalid;
   } else if (goal < 0) {
-    errors.bonusGoal = 'A meta de vendas não pode ser negativa.';
+    errors.bonusGoal = dict.errors.goalNegative;
   }
 
   if (bonus === null) {
-    errors.bonusAmount =
-      'Informe a premiação da meta (use 0 se não houver bônus).';
+    errors.bonusAmount = dict.errors.bonusRequired;
   } else if (Number.isNaN(bonus)) {
-    errors.bonusAmount = 'Digite um valor numérico válido para a premiação.';
+    errors.bonusAmount = dict.errors.bonusInvalid;
   } else if (bonus < 0) {
-    errors.bonusAmount = 'O valor da premiação não pode ser negativo.';
+    errors.bonusAmount = dict.errors.bonusNegative;
   }
 
   const isValid = Object.keys(errors).length === 0;
@@ -197,6 +212,7 @@ export function validateCommissionFields(raw: CommissionRawFields): {
 
 export function calculateCommission(
   input: CommissionInputValues,
+  dict: CommissionDictionary = COMMISSION_DICTIONARIES.pt,
 ): CommissionResult {
   const commissionValue = roundCurrency(
     (input.totalSales * input.commissionPercent) / 100,
@@ -217,7 +233,9 @@ export function calculateCommission(
     bonusEarned,
     totalReceivable,
     goalMet,
-    statusMessage: goalMet ? GOAL_MET_MESSAGE : GOAL_MISSED_MESSAGE,
+    statusMessage: goalMet
+      ? dict.result.goalMetMsg
+      : dict.result.goalMissedMsg,
     remainingToGoal,
   };
 }

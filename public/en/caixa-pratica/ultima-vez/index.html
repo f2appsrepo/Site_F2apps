@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Last Time Tracker: Recurring Chores &amp; Habits | CaixaPrática</title>
+    <meta
+      name="description"
+      content="Know how many days ago you changed your toothbrush, watered plants, or did maintenance. Set target intervals and spot overdue chores without creating an account."
+    />
+    <link rel="canonical" href="https://f2apps.com/en/caixa-pratica/ultima-vez" />
+    <link rel="alternate" hreflang="pt-BR" href="https://f2apps.com/caixa-pratica/ultima-vez" />
+    <link rel="alternate" hreflang="en" href="https://f2apps.com/en/caixa-pratica/ultima-vez" />
+    <link rel="alternate" hreflang="es" href="https://f2apps.com/es/caixa-pratica/ultima-vez" />
+    <link rel="alternate" hreflang="x-default" href="https://f2apps.com/caixa-pratica/ultima-vez" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="pt_BR" />
+    <meta property="og:locale:alternate" content="es_ES" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CaixaPrática — F2APPS" />
+    <meta property="og:title" content="Last Time Tracker: Recurring Chores &amp; Habits | CaixaPrática" />
+    <meta
+      property="og:description"
+      content="Log recurring chores and see exactly how many days have passed since each task was last done, 100% offline."
+    />
+    <meta property="og:url" content="https://f2apps.com/en/caixa-pratica/ultima-vez" />
+    <meta property="og:image" content="https://f2apps.com/og/caixa-pratica-ultima-vez.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Last Time Tracker: Recurring Chores &amp; Habits | CaixaPrática" />
+    <meta
+      name="twitter:description"
+      content="Track days since household chores, personal care, or work routines with zero sign-up."
+    />
+    <meta name="theme-color" content="#00C9A7" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="CaixaPrática" />
+    <link rel="manifest" href="/caixa-pratica/manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="/caixa-pratica/icon.svg" />
+    <script>(function(){try{var t=localStorage.getItem('cp-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.cpTheme=t;}}catch(e){}})();</script>
+    <link rel="stylesheet" href="/caixa-pratica/styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Last Time — Habit & Chore Tracker | CaixaPrática",
+            "url": "https://f2apps.com/en/caixa-pratica/ultima-vez",
+            "applicationCategory": "ProductivityApplication",
+            "operatingSystem": "All",
+            "browserRequirements": "Works offline in the browser.",
+            "inLanguage": "en",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What is the Last Time tracker used for?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "It helps you remember when you last handled spaced-out tasks like swapping a toothbrush, cleaning AC filters, changing car oil, or calling family."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do suggested intervals work?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "When adding an item, you can optionally specify a day interval. Once that target is exceeded, the row highlights automatically at the top of the list."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "F2APPS", "item": "https://f2apps.com/en" },
+              { "@type": "ListItem", "position": 2, "name": "CaixaPrática", "item": "https://f2apps.com/en/caixa-pratica" },
+              { "@type": "ListItem", "position": 3, "name": "Last Time", "item": "https://f2apps.com/en/caixa-pratica/ultima-vez" }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+
+  <body data-cp-page="lasttime">
+    <header class="cp-topbar">
+      <div class="cp-topbar-inner">
+        <div class="cp-topbar-left">
+          <a href="/en/caixa-pratica/" class="cp-back-btn" aria-label="Back to CaixaPrática hub">← Back</a>
+          <a href="/en/caixa-pratica/" class="cp-brand-tag">CaixaPrática</a>
+        </div>
+        <div class="cp-topbar-right">
+          <div id="cp-lang-switch" class="cp-lang-switch" role="group" aria-label="Language">
+            <a class="cp-lang-link" href="/caixa-pratica/ultima-vez/" hreflang="pt-BR" lang="pt-BR" title="Português">PT</a>
+            <a class="cp-lang-link" href="/en/caixa-pratica/ultima-vez/" hreflang="en" lang="en" title="English" aria-current="page">EN</a>
+            <a class="cp-lang-link" href="/es/caixa-pratica/ultima-vez/" hreflang="es" lang="es" title="Español">ES</a>
+          </div>
+          <span id="network-status" class="cp-status-indicator" data-online="true" aria-live="polite">Online</span>
+          <button id="btn-install-pwa" type="button" class="cp-install-btn" hidden>Install app</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="cp-container">
+      <nav aria-label="Breadcrumb" class="cp-breadcrumb">
+        <a href="/en/">F2APPS</a>
+        <span aria-hidden="true">›</span>
+        <a href="/en/caixa-pratica/">CaixaPrática</a>
+        <span aria-hidden="true">›</span>
+        <span aria-current="page">Last time</span>
+      </nav>
+
+      <section class="cp-view cp-panel">
+        <div class="cp-panel-header">
+          <span class="cp-app-icon" aria-hidden="true">⏱️</span>
+          <div>
+            <h1>Last Time — Habit &amp; chore tracker</h1>
+            <p>Track how many days have passed since your recurring tasks</p>
+          </div>
+        </div>
+
+        <form id="lasttime-form" class="cp-form-grid cols-3" novalidate>
+          <div class="cp-field" style="grid-column: span 1;">
+            <label for="lasttime-item" class="cp-label">New item</label>
+            <input
+              id="lasttime-item"
+              type="text"
+              placeholder="e.g. Replace toothbrush"
+              class="cp-input"
+              required
+            />
+          </div>
+
+          <div class="cp-field">
+            <label for="lasttime-interval" class="cp-label">Remind every (days, optional)</label>
+            <input
+              id="lasttime-interval"
+              type="number"
+              min="1"
+              max="3650"
+              placeholder="e.g. 90"
+              class="cp-input"
+            />
+          </div>
+
+          <div class="cp-field" style="justify-content: flex-end;">
+            <button type="submit" class="cp-primary-btn">Add item</button>
+          </div>
+        </form>
+
+        <div id="lasttime-suggestions" class="cp-btn-row" style="margin-top: 12px;" hidden>
+          <span style="font-size: 0.78rem; color: var(--cp-muted); align-self: center;">Quick suggestions:</span>
+          <button type="button" class="cp-chip-btn" data-suggest-item="Replace toothbrush" data-suggest-days="90">+ Replace toothbrush (90d)</button>
+          <button type="button" class="cp-chip-btn" data-suggest-item="Water plants" data-suggest-days="7">+ Water plants (7d)</button>
+          <button type="button" class="cp-chip-btn" data-suggest-item="Call family" data-suggest-days="14">+ Call family (14d)</button>
+        </div>
+
+        <div id="lasttime-list" class="cp-lasttime-list"></div>
+      </section>
+
+      <article class="cp-seo-section">
+        <h2>Great things to track with Last Time</h2>
+        <p>
+          Unlike standard daily to-do checklists, Last Time focuses on chores that do not have a fixed
+          calendar slot but need to happen periodically. The oldest items stay pinned at the top.
+        </p>
+        <ul>
+          <li><strong>Home &amp; upkeep:</strong> clean AC filter (30 days), replace water filter (180 days), water plants (7 days).</li>
+          <li><strong>Health &amp; routine:</strong> replace toothbrush (90 days), dental checkup (180 days), vehicle servicing.</li>
+          <li><strong>Work &amp; business:</strong> back up important files (14 days), audit SaaS subscriptions (30 days).</li>
+        </ul>
+
+        <h2>Frequently asked questions</h2>
+        <div class="cp-faq-list">
+          <details class="cp-faq-item">
+            <summary>How do I log that I completed a task today?</summary>
+            <p>Click <strong>Done today</strong> next to the item. The day counter immediately resets to "Done today".</p>
+          </details>
+          <details class="cp-faq-item">
+            <summary>Do items stay saved if I close the browser?</summary>
+            <p>Yes. All items remain stored locally on your device and load even without an internet connection.</p>
+          </details>
+        </div>
+
+        <div class="cp-related-box">
+          <h2>Other CaixaPrática tools</h2>
+          <div class="cp-related-grid">
+            <a href="/en/caixa-pratica/guias/controle-tarefas-recorrentes/" class="cp-related-link">
+              <strong>📘 Guide: Maintenance intervals</strong>
+              <span>Recommended schedules for filters, servicing, and home care.</span>
+            </a>
+            <a href="/en/caixa-pratica/termometro-humor/" class="cp-related-link">
+              <strong>😊 Mood tracker</strong>
+              <span>Track your daily mood in 1 click.</span>
+            </a>
+            <a href="/en/caixa-pratica/" class="cp-related-link">
+              <strong>🧰 View all tools</strong>
+              <span>Return to the CaixaPrática hub.</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <footer class="cp-footer">
+        <span>CaixaPrática · F2APPS</span>
+        <div class="cp-btn-row">
+          <a href="/en/caixa-pratica/">CaixaPrática Hub</a>
+          <a href="/en/">F2APPS Home</a>
+        </div>
+      </footer>
+    </main>
+
+    <div id="toast-stack" class="cp-toast-stack" aria-live="polite"></div>
+
+    <div id="ios-install-modal" class="cp-modal-backdrop" hidden>
+      <div class="cp-modal" role="dialog" aria-modal="true" aria-labelledby="ios-modal-title">
+        <h3 id="ios-modal-title" style="margin: 0 0 8px; font-size: 1.1rem;">Install on iPhone / iPad</h3>
+        <p style="margin: 0 0 14px; font-size: 0.9rem; color: var(--cp-muted);">
+          1. Tap the <strong>Share</strong> button in Safari's toolbar.<br />
+          2. Scroll to <strong>Add to Home Screen</strong> and confirm.
+        </p>
+        <button id="ios-modal-close" type="button" class="cp-primary-btn" style="width: 100%;">Got it</button>
+      </div>
+    </div>
+
+    <script type="module" src="/caixa-pratica/app.js"></script>
+  </body>
+</html>

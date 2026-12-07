@@ -5,8 +5,8 @@ import {
   CheckCircle2,
   FileText,
   Globe,
-  MessageSquare,
   Sparkles,
+  WifiOff,
   Wrench,
 } from 'lucide-react';
 import { InView } from './motion-primitives/in-view';
@@ -21,34 +21,15 @@ import {
   MorphingDialogTitle,
   MorphingDialogTrigger,
 } from './motion-primitives/morphing-dialog';
+import { getLocalizedCaixaPraticaPath } from '../i18n/locale';
+import { useSiteDictionary } from '../i18n/siteTranslations';
 
-const PSAI_FEATURES = [
-  'Automatizar confirmações de consulta',
-  'Gerenciar agendamentos automaticamente',
-  'Acompanhar sessões realizadas e faltas',
-  'Controlar ganhos e informações financeiras',
-  'Organizar pacientes de forma prática e segura',
-];
-
-const CAIXAPRATICA_TOOLS = [
-  {
-    icon: FileText,
-    label: 'Orçamentos rápidos',
-    detail: 'Estruture propostas claras em segundos.',
-  },
-  {
-    icon: Calculator,
-    label: 'Cálculos do dia a dia',
-    detail: 'Precificação, margens e valores sem planilhas complexas.',
-  },
-  {
-    icon: MessageSquare,
-    label: 'Textos para WhatsApp',
-    detail: 'Mensagens prontas para atendimento, cobrança e retorno.',
-  },
-];
+const TOOL_ICONS = [FileText, Calculator, WifiOff];
 
 export function ProductsSection() {
+  const dict = useSiteDictionary();
+  const caixaPraticaHref = getLocalizedCaixaPraticaPath(dict.locale);
+
   const [psaiEmail, setPsaiEmail] = useState('');
   const [psaiSent, setPsaiSent] = useState(false);
   const [psaiError, setPsaiError] = useState('');
@@ -70,7 +51,7 @@ export function ProductsSection() {
     e.preventDefault();
     const trimmed = email.trim();
     if (!trimmed || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
-      setError('Informe um e-mail válido para receber mais informações.');
+      setError(dict.products.emailError);
       return;
     }
     setError('');
@@ -85,19 +66,18 @@ export function ProductsSection() {
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
         <InView className="max-w-2xl">
           <p className="text-sm font-semibold tracking-wide text-[#7FC6A4]">
-            Produtos
+            {dict.products.eyebrow}
           </p>
           <h2 className="mt-2 text-balance font-[Poppins] text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            Tecnologia aplicada à prática profissional
+            {dict.products.title}
           </h2>
           <p className="mt-4 text-base leading-[1.7] text-[#CBD2E1]">
-            Conheça as soluções desenvolvidas pela F2 APPS para simplificar rotinas reais
-            diretamente no ambiente em que você já trabalha.
+            {dict.products.subtitle}
           </p>
         </InView>
 
         <div className="mt-14 grid grid-cols-1 gap-8 lg:grid-cols-12">
-          {/* PS.AÍ - Flagship Product Card (12 cols split) */}
+          {/* PS.AÍ */}
           <InView className="lg:col-span-12">
             <SpotlightCard
               spotlightColor="rgba(127, 198, 164, 0.16)"
@@ -109,7 +89,7 @@ export function ProductsSection() {
                   <div className="flex items-center gap-3">
                     <Sparkles className="h-5 w-5 text-[#F4DC4C]" aria-hidden="true" />
                     <p className="text-xs font-medium text-[#7FC6A4]">
-                      IA para Psicólogos · Integrada ao WhatsApp
+                      {dict.products.psai.tag}
                     </p>
                   </div>
 
@@ -118,20 +98,17 @@ export function ProductsSection() {
                   </h3>
 
                   <p className="mt-4 text-base leading-[1.7] text-[#E5E8F0]">
-                    O PSAÍ é uma inteligência artificial para psicólogos integrada ao
-                    WhatsApp, desenvolvida para organizar atendimentos e rotina clínica.
+                    {dict.products.psai.description1}
                   </p>
 
                   <p className="mt-4 text-sm leading-[1.7] text-[#CBD2E1]">
-                    Tudo isso em um único ambiente, direto no WhatsApp, trazendo mais
-                    produtividade, organização e eficiência para psicólogos que desejam
-                    otimizar seu atendimento.
+                    {dict.products.psai.description2}
                   </p>
 
                   <div className="mt-7">
                     <MorphingDialog>
                       <MorphingDialogTrigger className="inline-flex min-h-[44px] cursor-pointer items-center gap-2.5 rounded-lg bg-[#7FC6A4] px-6 py-3 text-sm font-semibold text-[#171A3B] transition-colors duration-150 hover:bg-[#6AB591] whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
-                        <span>Conheça o PSAÍ</span>
+                        <span>{dict.products.psai.cta}</span>
                         <ArrowRight className="h-4 w-4" />
                       </MorphingDialogTrigger>
 
@@ -140,29 +117,29 @@ export function ProductsSection() {
                           <div className="flex items-start justify-between gap-4">
                             <div>
                               <MorphingDialogSubtitle className="text-xs font-medium text-[#7FC6A4]">
-                                IA para Psicólogos · WhatsApp
+                                {dict.products.psai.modalSubtitle}
                               </MorphingDialogSubtitle>
                               <MorphingDialogTitle className="mt-1 font-[Poppins] text-2xl font-bold text-white sm:text-3xl">
-                                PS.AÍ — Gestão Clínica pelo WhatsApp
+                                {dict.products.psai.modalTitle}
                               </MorphingDialogTitle>
                             </div>
-                            <MorphingDialogClose className="text-white" />
+                            <MorphingDialogClose
+                              className="text-white"
+                              aria-label={dict.products.psai.closeLabel}
+                            />
                           </div>
 
                           <MorphingDialogDescription className="mt-5 space-y-5">
                             <p className="text-base leading-[1.7] text-[#CBD2E1]">
-                              Desenvolvido para psicólogos que desejam centralizar a
-                              rotina clínica sem sair do WhatsApp, o PSAÍ combina
-                              automação de mensagens, controle de agenda e visibilidade
-                              financeira.
+                              {dict.products.psai.modalBody}
                             </p>
 
                             <div className="rounded-xl border border-white/10 bg-[#10122B] p-5">
                               <h4 className="font-[Poppins] text-sm font-semibold text-white">
-                                O que o PSAÍ automatiza na sua rotina
+                                {dict.products.psai.modalListTitle}
                               </h4>
                               <ul className="mt-3 space-y-2.5">
-                                {PSAI_FEATURES.map((item) => (
+                                {dict.products.psai.features.map((item) => (
                                   <li
                                     key={item}
                                     className="flex items-center gap-2.5 text-sm text-[#E5E8F0]"
@@ -179,9 +156,9 @@ export function ProductsSection() {
 
                             {psaiSent ? (
                               <div className="rounded-xl border border-[#7FC6A4]/40 bg-[#7FC6A4]/15 p-4 text-sm text-white">
-                                Solicitação registrada para <strong>{psaiEmail}</strong>.
-                                Nossa equipe entrará em contato com os detalhes de acesso
-                                ao PSAÍ.
+                                {dict.products.psai.modalSuccessPrefix}{' '}
+                                <strong>{psaiEmail}</strong>.{' '}
+                                {dict.products.psai.modalSuccessSuffix}
                               </div>
                             ) : (
                               <form
@@ -200,7 +177,7 @@ export function ProductsSection() {
                                   htmlFor="psai-email"
                                   className="block text-sm font-medium text-white"
                                 >
-                                  Receber apresentação do PSAÍ por e-mail
+                                  {dict.products.psai.modalEmailLabel}
                                 </label>
                                 <div className="flex flex-col gap-3 sm:flex-row">
                                   <input
@@ -208,14 +185,14 @@ export function ProductsSection() {
                                     type="email"
                                     value={psaiEmail}
                                     onChange={(e) => setPsaiEmail(e.target.value)}
-                                    placeholder="seuemail@consultorio.com.br"
+                                    placeholder={dict.products.psai.modalEmailPlaceholder}
                                     className="min-h-[44px] flex-1 rounded-lg border border-white/20 bg-[#10122B] px-4 text-sm text-white placeholder:text-[#7E869D] focus:border-[#7FC6A4] focus:outline-none"
                                   />
                                   <button
                                     type="submit"
                                     className="min-h-[44px] cursor-pointer rounded-lg bg-[#7FC6A4] px-5 py-2.5 text-sm font-semibold text-[#171A3B] transition-colors hover:bg-[#6AB591] whitespace-nowrap shrink-0"
                                   >
-                                    Solicitar apresentação
+                                    {dict.products.psai.modalSubmit}
                                   </button>
                                 </div>
                                 {psaiError && (
@@ -234,10 +211,10 @@ export function ProductsSection() {
 
                 <div className="rounded-xl border border-white/10 bg-[#171A3B]/80 p-6 lg:col-span-5">
                   <p className="font-[Poppins] text-sm font-semibold text-white">
-                    Com o PSAÍ, é possível:
+                    {dict.products.psai.listHeading}
                   </p>
                   <ul className="mt-4 space-y-3">
-                    {PSAI_FEATURES.map((feature) => (
+                    {dict.products.psai.features.map((feature) => (
                       <li
                         key={feature}
                         className="flex items-start gap-2.5 text-sm leading-relaxed text-[#CBD2E1]"
@@ -255,7 +232,7 @@ export function ProductsSection() {
             </SpotlightCard>
           </InView>
 
-          {/* CaixaPrática - In Development Utility Hub (6 cols) */}
+          {/* CaixaPrática */}
           <InView
             transition={{ duration: 0.45, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-6"
@@ -269,7 +246,7 @@ export function ProductsSection() {
                 <div>
                   <div className="flex items-center justify-between gap-2">
                     <p className="text-xs font-medium text-[#7FC6A4]">
-                      PWA Offline-First · Hub de Micro-soluções
+                      {dict.products.caixa.tag}
                     </p>
                     <Wrench className="h-5 w-5 text-[#7FC6A4]" aria-hidden="true" />
                   </div>
@@ -279,19 +256,16 @@ export function ProductsSection() {
                   </h3>
 
                   <p className="mt-2 font-[Poppins] text-sm font-medium text-[#F4DC4C]">
-                    Caixa de ferramentas práticas para o seu negócio
+                    {dict.products.caixa.tagline}
                   </p>
 
                   <p className="mt-4 text-base leading-[1.7] text-[#CBD2E1]">
-                    Hub de 10 micro-apps rápidos (comissão de vendas, orçamento em PDF,
-                    times aleatórios, IMC, rateio, humor, última vez, porcentagem, juros e
-                    idade) rodando 100% no navegador e funcionando offline.
+                    {dict.products.caixa.description}
                   </p>
 
-                  {/* Modern utility mini-grid */}
                   <div className="mt-6 grid grid-cols-1 gap-3 border-t border-white/10 pt-5 sm:grid-cols-3">
-                    {CAIXAPRATICA_TOOLS.map((tool) => {
-                      const ToolIcon = tool.icon;
+                    {dict.products.caixa.tools.map((tool, idx) => {
+                      const ToolIcon = TOOL_ICONS[idx] ?? FileText;
                       return (
                         <div
                           key={tool.label}
@@ -313,23 +287,22 @@ export function ProductsSection() {
                   </div>
 
                   <p className="mt-5 text-xs leading-relaxed text-[#A8B0C4]">
-                    Para freelancers, autônomos, pequenas empresas e profissionais
-                    liberais (psicólogos, designers e prestadores de serviço).
+                    {dict.products.caixa.audience}
                   </p>
                 </div>
 
                 <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-white/10 pt-6">
                   <a
-                    href="/caixa-pratica/"
+                    href={caixaPraticaHref}
                     className="inline-flex min-h-[44px] items-center gap-2.5 rounded-lg bg-[#7FC6A4] px-5 py-3 text-sm font-semibold text-[#171A3B] transition-colors duration-150 hover:bg-[#6AB591] whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                   >
-                    <span>Abrir CaixaPrática</span>
+                    <span>{dict.products.caixa.ctaOpen}</span>
                     <ArrowRight className="h-4 w-4" />
                   </a>
 
                   <MorphingDialog>
                     <MorphingDialogTrigger className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-lg border border-white/20 bg-transparent px-4 py-3 text-sm font-semibold text-white transition-colors duration-150 hover:border-[#7FC6A4] hover:text-[#7FC6A4] whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7FC6A4]">
-                      <span>Detalhes</span>
+                      <span>{dict.products.caixa.ctaDetails}</span>
                     </MorphingDialogTrigger>
 
                     <MorphingDialogContainer>
@@ -337,29 +310,29 @@ export function ProductsSection() {
                         <div className="flex items-start justify-between gap-4">
                           <div>
                             <MorphingDialogSubtitle className="text-xs font-medium text-[#7FC6A4]">
-                              PWA Offline-First · Armazenamento Local
+                              {dict.products.caixa.modalSubtitle}
                             </MorphingDialogSubtitle>
                             <MorphingDialogTitle className="mt-1 font-[Poppins] text-2xl font-bold text-white sm:text-3xl">
                               CaixaPrática
                             </MorphingDialogTitle>
                           </div>
-                          <MorphingDialogClose className="text-white" />
+                          <MorphingDialogClose
+                            className="text-white"
+                            aria-label={dict.products.psai.closeLabel}
+                          />
                         </div>
 
                         <MorphingDialogDescription className="mt-5 space-y-5">
                           <p className="font-[Poppins] text-sm font-semibold text-[#F4DC4C]">
-                            Caixa de ferramentas práticas para o seu negócio
+                            {dict.products.caixa.tagline}
                           </p>
                           <p className="text-base leading-[1.7] text-[#CBD2E1]">
-                            Inclui CalculaComissão, Gerador de orçamento em PDF, Gerador de
-                            times aleatório, Calculadora de IMC, Rateio, Termômetro de
-                            humor, Última vez, Porcentagem, Juros e Idade — 100% no seu
-                            navegador e offline.
+                            {dict.products.caixa.modalDescription}
                           </p>
 
                           <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-                            {CAIXAPRATICA_TOOLS.map((tool) => {
-                              const ToolIcon = tool.icon;
+                            {dict.products.caixa.tools.map((tool, idx) => {
+                              const ToolIcon = TOOL_ICONS[idx] ?? FileText;
                               return (
                                 <div
                                   key={tool.label}
@@ -382,18 +355,19 @@ export function ProductsSection() {
 
                           <div className="pt-2">
                             <a
-                              href="/caixa-pratica/"
+                              href={caixaPraticaHref}
                               className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#7FC6A4] px-5 py-2.5 text-sm font-semibold text-[#171A3B] transition-colors hover:bg-[#6AB591]"
                             >
-                              <span>Acessar hub CaixaPrática</span>
+                              <span>{dict.products.caixa.modalCtaOpen}</span>
                               <ArrowRight className="h-4 w-4" />
                             </a>
                           </div>
 
                           {caixaSent ? (
                             <div className="rounded-xl border border-[#7FC6A4]/40 bg-[#7FC6A4]/15 p-4 text-sm text-white">
-                              E-mail <strong>{caixaEmail}</strong> cadastrado. Avisaremos
-                              quando o hub CaixaPrática entrar no ar.
+                              {dict.products.caixa.modalSuccessPrefix}{' '}
+                              <strong>{caixaEmail}</strong>.{' '}
+                              {dict.products.caixa.modalSuccessSuffix}
                             </div>
                           ) : (
                             <form
@@ -412,7 +386,7 @@ export function ProductsSection() {
                                 htmlFor="caixa-email"
                                 className="block text-sm font-medium text-white"
                               >
-                                Receber aviso de lançamento do CaixaPrática
+                                {dict.products.caixa.modalEmailLabel}
                               </label>
                               <div className="flex flex-col gap-3 sm:flex-row">
                                 <input
@@ -420,14 +394,14 @@ export function ProductsSection() {
                                   type="email"
                                   value={caixaEmail}
                                   onChange={(e) => setCaixaEmail(e.target.value)}
-                                  placeholder="seuemail@negocio.com.br"
+                                  placeholder={dict.products.caixa.modalEmailPlaceholder}
                                   className="min-h-[44px] flex-1 rounded-lg border border-white/20 bg-[#10122B] px-4 text-sm text-white placeholder:text-[#7E869D] focus:border-[#7FC6A4] focus:outline-none"
                                 />
                                 <button
                                   type="submit"
                                   className="min-h-[44px] cursor-pointer rounded-lg bg-[#7FC6A4] px-5 py-2.5 text-sm font-semibold text-[#171A3B] transition-colors hover:bg-[#6AB591] whitespace-nowrap shrink-0"
                                 >
-                                  Entrar na lista
+                                  {dict.products.caixa.modalSubmit}
                                 </button>
                               </div>
                               {caixaError && (
@@ -446,7 +420,7 @@ export function ProductsSection() {
             </SpotlightCard>
           </InView>
 
-          {/* Mini.Bio - In Construction Product Card (6 cols) */}
+          {/* Mini.Bio */}
           <InView
             transition={{ duration: 0.45, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-6"
@@ -460,7 +434,7 @@ export function ProductsSection() {
                 <div>
                   <div className="flex items-center justify-between gap-2">
                     <p className="text-xs font-medium text-[#F4DC4C]">
-                      Em construção · Presença Digital
+                      {dict.products.minibio.tag}
                     </p>
                     <Globe className="h-5 w-5 text-[#7E869D]" aria-hidden="true" />
                   </div>
@@ -470,22 +444,20 @@ export function ProductsSection() {
                   </h3>
 
                   <p className="mt-4 text-base leading-[1.7] text-[#CBD2E1]">
-                    Produto em construção voltado para organização de informações e
-                    presença digital de profissionais, com foco em praticidade,
-                    acessibilidade e integração com ferramentas digitais.
+                    {dict.products.minibio.description}
                   </p>
 
                   <div className="mt-6 space-y-3 border-t border-white/10 pt-5 text-sm text-[#CBD2E1]">
-                    <p>· Centralização de links, serviços e contatos</p>
-                    <p>· Conexão direta com fluxos de atendimento no WhatsApp</p>
-                    <p>· Estrutura leve e objetiva para profissionais autônomos</p>
+                    {dict.products.minibio.bullets.map((bullet) => (
+                      <p key={bullet}>{bullet}</p>
+                    ))}
                   </div>
                 </div>
 
                 <div className="mt-8 border-t border-white/10 pt-6">
                   <MorphingDialog>
                     <MorphingDialogTrigger className="inline-flex min-h-[44px] cursor-pointer items-center gap-2.5 rounded-lg border border-white/25 bg-transparent px-5 py-3 text-sm font-semibold text-white transition-colors duration-150 hover:border-[#F4DC4C] hover:text-[#F4DC4C] whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F4DC4C]">
-                      <span>Saiba mais sobre o Mini.Bio</span>
+                      <span>{dict.products.minibio.cta}</span>
                       <ArrowRight className="h-4 w-4" />
                     </MorphingDialogTrigger>
 
@@ -494,27 +466,28 @@ export function ProductsSection() {
                         <div className="flex items-start justify-between gap-4">
                           <div>
                             <MorphingDialogSubtitle className="text-xs font-medium text-[#F4DC4C]">
-                              Em construção · Presença Digital
+                              {dict.products.minibio.tag}
                             </MorphingDialogSubtitle>
                             <MorphingDialogTitle className="mt-1 font-[Poppins] text-2xl font-bold text-white sm:text-3xl">
                               Mini.Bio
                             </MorphingDialogTitle>
                           </div>
-                          <MorphingDialogClose className="text-white" />
+                          <MorphingDialogClose
+                            className="text-white"
+                            aria-label={dict.products.psai.closeLabel}
+                          />
                         </div>
 
                         <MorphingDialogDescription className="mt-5 space-y-5">
                           <p className="text-base leading-[1.7] text-[#CBD2E1]">
-                            O Mini.Bio está sendo desenvolvido para oferecer a
-                            profissionais e empresas uma página de presença digital
-                            objetiva, organizada e integrada diretamente às ferramentas de
-                            rotina da F2 APPS.
+                            {dict.products.minibio.modalBody}
                           </p>
 
                           {miniBioSent ? (
                             <div className="rounded-xl border border-[#7FC6A4]/40 bg-[#7FC6A4]/15 p-4 text-sm text-white">
-                              E-mail <strong>{miniBioEmail}</strong> cadastrado. Avisaremos
-                              assim que o Mini.Bio estiver disponível.
+                              {dict.products.minibio.modalSuccessPrefix}{' '}
+                              <strong>{miniBioEmail}</strong>.{' '}
+                              {dict.products.minibio.modalSuccessSuffix}
                             </div>
                           ) : (
                             <form
@@ -533,7 +506,7 @@ export function ProductsSection() {
                                 htmlFor="minibio-email"
                                 className="block text-sm font-medium text-white"
                               >
-                                Avise-me quando o Mini.Bio for lançado
+                                {dict.products.minibio.modalEmailLabel}
                               </label>
                               <div className="flex flex-col gap-3 sm:flex-row">
                                 <input
@@ -541,14 +514,14 @@ export function ProductsSection() {
                                   type="email"
                                   value={miniBioEmail}
                                   onChange={(e) => setMiniBioEmail(e.target.value)}
-                                  placeholder="seuemail@exemplo.com"
+                                  placeholder={dict.products.minibio.modalEmailPlaceholder}
                                   className="min-h-[44px] flex-1 rounded-lg border border-white/20 bg-[#10122B] px-4 text-sm text-white placeholder:text-[#7E869D] focus:border-[#F4DC4C] focus:outline-none"
                                 />
                                 <button
                                   type="submit"
                                   className="min-h-[44px] cursor-pointer rounded-lg bg-[#F4DC4C] px-5 py-2.5 text-sm font-semibold text-[#171A3B] transition-colors hover:bg-[#e8ce35] whitespace-nowrap shrink-0"
                                 >
-                                  Entrar na lista
+                                  {dict.products.minibio.modalSubmit}
                                 </button>
                               </div>
                               {miniBioError && (

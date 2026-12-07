@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>How Compound Interest Works: Formula &amp; Examples | CaixaPrática</title>
+    <meta
+      name="description"
+      content="Understand compound interest, see the formula M = C × (1 + i)^t, compare it with simple interest, and simulate returns month by month."
+    />
+    <link rel="canonical" href="https://f2apps.com/en/caixa-pratica/guias/juros-compostos" />
+    <link rel="alternate" hreflang="pt-BR" href="https://f2apps.com/caixa-pratica/guias/juros-compostos" />
+    <link rel="alternate" hreflang="en" href="https://f2apps.com/en/caixa-pratica/guias/juros-compostos" />
+    <link rel="alternate" hreflang="es" href="https://f2apps.com/es/caixa-pratica/guias/juros-compostos" />
+    <link rel="alternate" hreflang="x-default" href="https://f2apps.com/caixa-pratica/guias/juros-compostos" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="pt_BR" />
+    <meta property="og:locale:alternate" content="es_ES" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="CaixaPrática — F2APPS" />
+    <meta property="og:title" content="How Compound Interest Works: Formula &amp; Examples | CaixaPrática" />
+    <meta
+      property="og:description"
+      content="Understand interest on interest, compare simple vs compound scenarios at 12, 24, and 60 months, and simulate free."
+    />
+    <meta property="og:url" content="https://f2apps.com/en/caixa-pratica/guias/juros-compostos" />
+    <meta property="og:image" content="https://f2apps.com/og/caixa-pratica-juros.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="How Compound Interest Works: Formula &amp; Examples | CaixaPrática" />
+    <meta
+      name="twitter:description"
+      content="Formula M = C × (1 + i)^t explained with practical examples and comparison table."
+    />
+    <meta name="theme-color" content="#00C9A7" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="CaixaPrática" />
+    <link rel="manifest" href="/caixa-pratica/manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="/caixa-pratica/icon.svg" />
+    <script>(function(){try{var t=localStorage.getItem('cp-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.cpTheme=t;}}catch(e){}})();</script>
+    <link rel="stylesheet" href="/caixa-pratica/styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "How compound interest works: formula and comparison with simple interest",
+            "description": "Clear explanation of the compound interest formula M = C × (1 + i)^t with practical monthly examples.",
+            "inLanguage": "en",
+            "mainEntityOfPage": "https://f2apps.com/en/caixa-pratica/guias/juros-compostos",
+            "author": {
+              "@type": "Organization",
+              "name": "F2 APPS"
+            },
+            "publisher": {
+              "@type": "Organization",
+              "name": "F2 APPS",
+              "url": "https://f2apps.com/en"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "F2APPS", "item": "https://f2apps.com/en" },
+              { "@type": "ListItem", "position": 2, "name": "CaixaPrática", "item": "https://f2apps.com/en/caixa-pratica" },
+              { "@type": "ListItem", "position": 3, "name": "Guides", "item": "https://f2apps.com/en/caixa-pratica/guias" },
+              { "@type": "ListItem", "position": 4, "name": "How compound interest works", "item": "https://f2apps.com/en/caixa-pratica/guias/juros-compostos" }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+
+  <body data-cp-page="guide">
+    <header class="cp-topbar">
+      <div class="cp-topbar-inner">
+        <div class="cp-topbar-left">
+          <a href="/en/caixa-pratica/guias/" class="cp-back-btn" aria-label="Back to guides">← Guides</a>
+          <a href="/en/caixa-pratica/" class="cp-brand-tag">CaixaPrática</a>
+        </div>
+        <div class="cp-topbar-right">
+          <div id="cp-lang-switch" class="cp-lang-switch" role="group" aria-label="Language">
+            <a class="cp-lang-link" href="/caixa-pratica/guias/juros-compostos/" hreflang="pt-BR" lang="pt-BR" title="Português">PT</a>
+            <a class="cp-lang-link" href="/en/caixa-pratica/guias/juros-compostos/" hreflang="en" lang="en" title="English" aria-current="page">EN</a>
+            <a class="cp-lang-link" href="/es/caixa-pratica/guias/juros-compostos/" hreflang="es" lang="es" title="Español">ES</a>
+          </div>
+          <span id="network-status" class="cp-status-indicator" data-online="true" aria-live="polite">Online</span>
+          <button id="btn-install-pwa" type="button" class="cp-install-btn" hidden>Install app</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="cp-container">
+      <nav aria-label="Breadcrumb" class="cp-breadcrumb">
+        <a href="/en/">F2APPS</a>
+        <span aria-hidden="true">›</span>
+        <a href="/en/caixa-pratica/">CaixaPrática</a>
+        <span aria-hidden="true">›</span>
+        <span aria-current="page">Guide: Compound interest</span>
+      </nav>
+
+      <article class="cp-seo-section" style="margin-top: 0;">
+        <p class="cp-kicker">Practical Guide · Financial Literacy</p>
+        <h1 class="cp-title" style="margin-bottom: 12px;">How compound interest works</h1>
+        <p>
+          With <strong>simple interest</strong> (<span class="cp-formula">M = C × (1 + i × t)</span>),
+          interest is calculated solely on the original principal. With <strong>compound interest</strong>
+          (<span class="cp-formula">M = C × (1 + i)^t</span>), earned interest is added to the balance
+          each period and earns interest in following periods—commonly called "interest on interest."
+        </p>
+
+        <h2>Practical comparison: $1,000.00 at 1% per month</h2>
+        <div class="cp-table-scroll">
+          <table class="cp-table" aria-label="Comparison between simple and compound interest">
+            <thead>
+              <tr>
+                <th>Term</th>
+                <th>Simple Interest</th>
+                <th>Compound Interest</th>
+                <th>Difference</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>12 months</td>
+                <td>$1,120.00</td>
+                <td>$1,126.83</td>
+                <td>+ $6.83</td>
+              </tr>
+              <tr>
+                <td>24 months</td>
+                <td>$1,240.00</td>
+                <td>$1,269.73</td>
+                <td>+ $29.73</td>
+              </tr>
+              <tr>
+                <td>60 months</td>
+                <td>$1,600.00</td>
+                <td>$1,816.70</td>
+                <td>+ $216.70</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Watch your time units</h2>
+        <p>
+          The interest rate <strong>i</strong> and duration <strong>t</strong> must match the same unit:
+          if the term is in months, convert an annual rate using the equivalent formula
+          <span class="cp-formula">(1 + i_annual)^(1/12) - 1</span>.
+        </p>
+
+        <div style="margin-top: 24px;">
+          <a href="/en/caixa-pratica/juros/" class="cp-primary-btn">Open Interest Calculator →</a>
+        </div>
+
+        <div class="cp-related-box">
+          <h2>Keep exploring</h2>
+          <div class="cp-related-grid">
+            <a href="/en/caixa-pratica/juros/" class="cp-related-link">
+              <strong>📈 Interest simulator</strong>
+              <span>Inspect the complete month-by-month table.</span>
+            </a>
+            <a href="/en/caixa-pratica/porcentagem/" class="cp-related-link">
+              <strong>🔢 Percentage calculator</strong>
+              <span>Calculate discounts and price changes fast.</span>
+            </a>
+            <a href="/en/caixa-pratica/guias/porcentagem/" class="cp-related-link">
+              <strong>📘 Guide: Percentages</strong>
+              <span>Master the 3 core formulas.</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <footer class="cp-footer">
+        <span>CaixaPrática · F2APPS</span>
+        <div class="cp-btn-row">
+          <a href="/en/caixa-pratica/">CaixaPrática Hub</a>
+          <a href="/en/">F2APPS Home</a>
+        </div>
+      </footer>
+    </main>
+
+    <div id="toast-stack" class="cp-toast-stack" aria-live="polite"></div>
+
+    <div id="ios-install-modal" class="cp-modal-backdrop" hidden>
+      <div class="cp-modal" role="dialog" aria-modal="true" aria-labelledby="ios-modal-title">
+        <h3 id="ios-modal-title" style="margin: 0 0 8px; font-size: 1.1rem;">Install on iPhone / iPad</h3>
+        <p style="margin: 0 0 14px; font-size: 0.9rem; color: var(--cp-muted);">
+          1. Tap the <strong>Share</strong> button in Safari's toolbar.<br />
+          2. Scroll to <strong>Add to Home Screen</strong> and confirm.
+        </p>
+        <button id="ios-modal-close" type="button" class="cp-primary-btn" style="width: 100%;">Got it</button>
+      </div>
+    </div>
+
+    <script type="module" src="/caixa-pratica/app.js"></script>
+  </body>
+</html>

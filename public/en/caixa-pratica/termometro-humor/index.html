@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Private Offline Daily Mood Tracker | CaixaPrática</title>
+    <meta
+      name="description"
+      content="Log your mood in 1 click a day, build your streak, and track your 7-day moving average with 100% browser privacy."
+    />
+    <link rel="canonical" href="https://f2apps.com/en/caixa-pratica/termometro-humor" />
+    <link rel="alternate" hreflang="pt-BR" href="https://f2apps.com/caixa-pratica/termometro-humor" />
+    <link rel="alternate" hreflang="en" href="https://f2apps.com/en/caixa-pratica/termometro-humor" />
+    <link rel="alternate" hreflang="es" href="https://f2apps.com/es/caixa-pratica/termometro-humor" />
+    <link rel="alternate" hreflang="x-default" href="https://f2apps.com/caixa-pratica/termometro-humor" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="pt_BR" />
+    <meta property="og:locale:alternate" content="es_ES" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CaixaPrática — F2APPS" />
+    <meta property="og:title" content="Private Offline Daily Mood Tracker | CaixaPrática" />
+    <meta
+      property="og:description"
+      content="Track daily wellbeing in 1 click with day streaks and a 30-day chart saved strictly on your own device."
+    />
+    <meta property="og:url" content="https://f2apps.com/en/caixa-pratica/termometro-humor" />
+    <meta property="og:image" content="https://f2apps.com/og/caixa-pratica-humor.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Private Offline Daily Mood Tracker | CaixaPrática" />
+    <meta
+      name="twitter:description"
+      content="1-click daily mood check-in with 7-day moving average and 30-day chart with no account needed."
+    />
+    <meta name="theme-color" content="#00C9A7" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="CaixaPrática" />
+    <link rel="manifest" href="/caixa-pratica/manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="/caixa-pratica/icon.svg" />
+    <script>(function(){try{var t=localStorage.getItem('cp-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.cpTheme=t;}}catch(e){}})();</script>
+    <link rel="stylesheet" href="/caixa-pratica/styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Daily Mood Tracker — CaixaPrática",
+            "url": "https://f2apps.com/en/caixa-pratica/termometro-humor",
+            "applicationCategory": "HealthApplication",
+            "operatingSystem": "All",
+            "browserRequirements": "Works offline in the browser.",
+            "inLanguage": "en",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Are my mood entries kept private?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Your daily emotional check-ins never leave your phone or computer. There is no login, cloud sync, or third-party data transfer."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I update today's mood later?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Just tap another emoji on the same day to overwrite today's check-in automatically."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "F2APPS", "item": "https://f2apps.com/en" },
+              { "@type": "ListItem", "position": 2, "name": "CaixaPrática", "item": "https://f2apps.com/en/caixa-pratica" },
+              { "@type": "ListItem", "position": 3, "name": "Mood Tracker", "item": "https://f2apps.com/en/caixa-pratica/termometro-humor" }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+
+  <body data-cp-page="mood">
+    <header class="cp-topbar">
+      <div class="cp-topbar-inner">
+        <div class="cp-topbar-left">
+          <a href="/en/caixa-pratica/" class="cp-back-btn" aria-label="Back to CaixaPrática hub">← Back</a>
+          <a href="/en/caixa-pratica/" class="cp-brand-tag">CaixaPrática</a>
+        </div>
+        <div class="cp-topbar-right">
+          <div id="cp-lang-switch" class="cp-lang-switch" role="group" aria-label="Language">
+            <a class="cp-lang-link" href="/caixa-pratica/termometro-humor/" hreflang="pt-BR" lang="pt-BR" title="Português">PT</a>
+            <a class="cp-lang-link" href="/en/caixa-pratica/termometro-humor/" hreflang="en" lang="en" title="English" aria-current="page">EN</a>
+            <a class="cp-lang-link" href="/es/caixa-pratica/termometro-humor/" hreflang="es" lang="es" title="Español">ES</a>
+          </div>
+          <span id="network-status" class="cp-status-indicator" data-online="true" aria-live="polite">Online</span>
+          <button id="btn-install-pwa" type="button" class="cp-install-btn" hidden>Install app</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="cp-container">
+      <nav aria-label="Breadcrumb" class="cp-breadcrumb">
+        <a href="/en/">F2APPS</a>
+        <span aria-hidden="true">›</span>
+        <a href="/en/caixa-pratica/">CaixaPrática</a>
+        <span aria-hidden="true">›</span>
+        <span aria-current="page">Mood tracker</span>
+      </nav>
+
+      <section class="cp-view cp-panel">
+        <div class="cp-panel-header">
+          <span class="cp-app-icon" aria-hidden="true">😊</span>
+          <div>
+            <h1>Daily mood tracker</h1>
+            <p id="mood-today-status">Tap an emoji to log your day</p>
+          </div>
+        </div>
+
+        <div class="cp-mood-grid" role="group" aria-label="Choose today's mood">
+          <button type="button" class="cp-mood-btn" data-score="1" data-emoji="😞" aria-label="Very bad (1)">😞</button>
+          <button type="button" class="cp-mood-btn" data-score="2" data-emoji="😕" aria-label="Bad (2)">😕</button>
+          <button type="button" class="cp-mood-btn" data-score="3" data-emoji="😐" aria-label="Neutral (3)">😐</button>
+          <button type="button" class="cp-mood-btn" data-score="4" data-emoji="🙂" aria-label="Good (4)">🙂</button>
+          <button type="button" class="cp-mood-btn" data-score="5" data-emoji="😄" aria-label="Great (5)">😄</button>
+        </div>
+
+        <div class="cp-metrics-grid" style="margin-top: 20px;">
+          <div class="cp-metric-card">
+            <span>Current streak</span>
+            <strong id="mood-streak">0 days</strong>
+          </div>
+          <div class="cp-metric-card">
+            <span>7-day moving average</span>
+            <strong id="mood-avg-7d">—</strong>
+          </div>
+        </div>
+
+        <div class="cp-mood-chart-wrap">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+            <span class="cp-label">Last 30 days</span>
+            <span style="font-size: 0.75rem; color: var(--cp-muted);" id="mood-count-label">0 entries</span>
+          </div>
+          <svg
+            id="mood-chart-svg"
+            viewBox="0 0 600 130"
+            width="100%"
+            height="130"
+            role="img"
+            aria-label="Mood chart for the last 30 days"
+          ></svg>
+        </div>
+      </section>
+
+      <article class="cp-seo-section">
+        <h2>Why log your mood in 1 click each day</h2>
+        <p>
+          Quick daily emotional check-ins reveal patterns in energy, work stress, and sleep quality
+          without requiring long journal entries. With a single tap per day, the Mood Tracker builds
+          a clean 30-day visual trend right in your browser.
+        </p>
+
+        <h2>How the 7-day moving average works</h2>
+        <p>
+          The moving average looks at your last seven entries to smooth out isolated highs or lows,
+          showing your true weekly wellbeing direction on a 1-to-5 scale.
+        </p>
+
+        <h2>Frequently asked questions</h2>
+        <div class="cp-faq-list">
+          <details class="cp-faq-item">
+            <summary>Do I need an account to save my mood history?</summary>
+            <p>No. Everything is saved locally in your browser database so your personal logs stay completely private.</p>
+          </details>
+          <details class="cp-faq-item">
+            <summary>What if my mood changes later in the day?</summary>
+            <p>You can tap a different emoji at any time to update today's rating without creating duplicate entries.</p>
+          </details>
+        </div>
+
+        <div class="cp-related-box">
+          <h2>Other CaixaPrática tools</h2>
+          <div class="cp-related-grid">
+            <a href="/en/caixa-pratica/guias/acompanhar-humor/" class="cp-related-link">
+              <strong>📘 Guide: Tracking mood privately</strong>
+              <span>How the 7-day moving average works locally.</span>
+            </a>
+            <a href="/en/caixa-pratica/ultima-vez/" class="cp-related-link">
+              <strong>⏱️ Last Time tracker</strong>
+              <span>Keep track of recurring habits and self-care.</span>
+            </a>
+            <a href="/en/caixa-pratica/" class="cp-related-link">
+              <strong>🧰 View all tools</strong>
+              <span>Return to the CaixaPrática hub.</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <footer class="cp-footer">
+        <span>CaixaPrática · F2APPS</span>
+        <div class="cp-btn-row">
+          <a href="/en/caixa-pratica/">CaixaPrática Hub</a>
+          <a href="/en/">F2APPS Home</a>
+        </div>
+      </footer>
+    </main>
+
+    <div id="toast-stack" class="cp-toast-stack" aria-live="polite"></div>
+
+    <div id="ios-install-modal" class="cp-modal-backdrop" hidden>
+      <div class="cp-modal" role="dialog" aria-modal="true" aria-labelledby="ios-modal-title">
+        <h3 id="ios-modal-title" style="margin: 0 0 8px; font-size: 1.1rem;">Install on iPhone / iPad</h3>
+        <p style="margin: 0 0 14px; font-size: 0.9rem; color: var(--cp-muted);">
+          1. Tap the <strong>Share</strong> button in Safari's toolbar.<br />
+          2. Scroll to <strong>Add to Home Screen</strong> and confirm.
+        </p>
+        <button id="ios-modal-close" type="button" class="cp-primary-btn" style="width: 100%;">Got it</button>
+      </div>
+    </div>
+
+    <script type="module" src="/caixa-pratica/app.js"></script>
+  </body>
+</html>

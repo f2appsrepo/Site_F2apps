@@ -204,7 +204,375 @@
       "destination": "/caixa-pratica/guias/ferramentas-privadas-offline/index.html"
     },
     {
-      "source": "/((?!caixa-pratica|assets|sitemap\\.xml|robots\\.txt|favicon\\.ico|favicon-.*\\.png|apple-touch-icon\\.png).*)",
+      "source": "/en",
+      "destination": "/en/index.html"
+    },
+    {
+      "source": "/en/",
+      "destination": "/en/index.html"
+    },
+    {
+      "source": "/es",
+      "destination": "/es/index.html"
+    },
+    {
+      "source": "/es/",
+      "destination": "/es/index.html"
+    },
+    {
+      "source": "/en/caixa-pratica",
+      "destination": "/en/caixa-pratica/index.html"
+    },
+    {
+      "source": "/en/caixa-pratica/",
+      "destination": "/en/caixa-pratica/index.html"
+    },
+    {
+      "source": "/en/caixa-pratica/rateio",
+      "destination": "/en/caixa-pratica/rateio/index.html"
+    },
+    {
+      "source": "/en/caixa-pratica/rateio/",
+      "destination": "/en/caixa-pratica/rateio/index.html"
+    },
+    {
+      "source": "/en/caixa-pratica/termometro-humor",
+      "destination": "/en/caixa-pratica/termometro-humor/index.html"
+    },
+    {
+      "source": "/en/caixa-pratica/termometro-humor/",
+      "destination": "/en/caixa-pratica/termometro-humor/index.html"
+    },
+    {
+      "source": "/en/caixa-pratica/ultima-vez",
+      "destination": "/en/caixa-pratica/ultima-vez/index.html"
+    },
+    {
+      "source": "/en/caixa-pratica/ultima-vez/",
+      "destination": "/en/caixa-pratica/ultima-vez/index.html"
+    },
+    {
+      "source": "/en/caixa-pratica/porcentagem",
+      "destination": "/en/caixa-pratica/porcentagem/index.html"
+    },
+    {
+      "source": "/en/caixa-pratica/porcentagem/",
+      "destination": "/en/caixa-pratica/porcentagem/index.html"
+    },
+    {
+      "source": "/en/caixa-pratica/juros",
+      "destination": "/en/caixa-pratica/juros/index.html"
+    },
+    {
+      "source": "/en/caixa-pratica/juros/",
+      "destination": "/en/caixa-pratica/juros/index.html"
+    },
+    {
+      "source": "/en/caixa-pratica/idade",
+      "destination": "/en/caixa-pratica/idade/index.html"
+    },
+    {
+      "source": "/en/caixa-pratica/idade/",
+      "destination": "/en/caixa-pratica/idade/index.html"
+    },
+    {
+      "source": "/en/caixa-pratica/gerador-times",
+      "destination": "/en/caixa-pratica/gerador-times/index.html"
+    },
+    {
+      "source": "/en/caixa-pratica/gerador-times/",
+      "destination": "/en/caixa-pratica/gerador-times/index.html"
+    },
+    {
+      "source": "/en/caixa-pratica/gerador-orcamento",
+      "destination": "/en/caixa-pratica/gerador-orcamento/index.html"
+    },
+    {
+      "source": "/en/caixa-pratica/gerador-orcamento/",
+      "destination": "/en/caixa-pratica/gerador-orcamento/index.html"
+    },
+    {
+      "source": "/en/caixa-pratica/calculadora-imc",
+      "destination": "/en/caixa-pratica/calculadora-imc/index.html"
+    },
+    {
+      "source": "/en/caixa-pratica/calculadora-imc/",
+      "destination": "/en/caixa-pratica/calculadora-imc/index.html"
+    },
+    {
+      "source": "/en/caixa-pratica/calcula-comissao",
+      "destination": "/en/caixa-pratica/calcula-comissao/index.html"
+    },
+    {
+      "source": "/en/caixa-pratica/calcula-comissao/",
+      "destination": "/en/caixa-pratica/calcula-comissao/index.html"
+    },
+    {
+      "source": "/en/caixa-pratica/guias",
+      "destination": "/en/caixa-pratica/guias/index.html"
+    },
+    {
+      "source": "/en/caixa-pratica/guias/",
+      "destination": "/en/caixa-pratica/guias/index.html"
+    },
+    {
+      "source": "/en/caixa-pratica/guias/porcentagem",
+      "destination": "/en/caixa-pratica/guias/porcentagem/index.html"
+    },
+    {
+      "source": "/en/caixa-pratica/guias/porcentagem/",
+      "destination": "/en/caixa-pratica/guias/porcentagem/index.html"
+    },
+    {
+      "source": "/en/caixa-pratica/guias/juros-compostos",
+      "destination": "/en/caixa-pratica/guias/juros-compostos/index.html"
+    },
+    {
+      "source": "/en/caixa-pratica/guias/juros-compostos/",
+      "destination": "/en/caixa-pratica/guias/juros-compostos/index.html"
+    },
+    {
+      "source": "/en/caixa-pratica/guias/idade-exata",
+      "destination": "/en/caixa-pratica/guias/idade-exata/index.html"
+    },
+    {
+      "source": "/en/caixa-pratica/guias/idade-exata/",
+      "destination": "/en/caixa-pratica/guias/idade-exata/index.html"
+    },
+    {
+      "source": "/en/caixa-pratica/guias/como-fazer-orcamento",
+      "destination": "/en/caixa-pratica/guias/como-fazer-orcamento/index.html"
+    },
+    {
+      "source": "/en/caixa-pratica/guias/como-fazer-orcamento/",
+      "destination": "/en/caixa-pratica/guias/como-fazer-orcamento/index.html"
+    },
+    {
+      "source": "/en/caixa-pratica/guias/tabela-imc",
+      "destination": "/en/caixa-pratica/guias/tabela-imc/index.html"
+    },
+    {
+      "source": "/en/caixa-pratica/guias/tabela-imc/",
+      "destination": "/en/caixa-pratica/guias/tabela-imc/index.html"
+    },
+    {
+      "source": "/en/caixa-pratica/guias/como-sortear-times",
+      "destination": "/en/caixa-pratica/guias/como-sortear-times/index.html"
+    },
+    {
+      "source": "/en/caixa-pratica/guias/como-sortear-times/",
+      "destination": "/en/caixa-pratica/guias/como-sortear-times/index.html"
+    },
+    {
+      "source": "/en/caixa-pratica/guias/como-dividir-conta",
+      "destination": "/en/caixa-pratica/guias/como-dividir-conta/index.html"
+    },
+    {
+      "source": "/en/caixa-pratica/guias/como-dividir-conta/",
+      "destination": "/en/caixa-pratica/guias/como-dividir-conta/index.html"
+    },
+    {
+      "source": "/en/caixa-pratica/guias/controle-tarefas-recorrentes",
+      "destination": "/en/caixa-pratica/guias/controle-tarefas-recorrentes/index.html"
+    },
+    {
+      "source": "/en/caixa-pratica/guias/controle-tarefas-recorrentes/",
+      "destination": "/en/caixa-pratica/guias/controle-tarefas-recorrentes/index.html"
+    },
+    {
+      "source": "/en/caixa-pratica/guias/acompanhar-humor",
+      "destination": "/en/caixa-pratica/guias/acompanhar-humor/index.html"
+    },
+    {
+      "source": "/en/caixa-pratica/guias/acompanhar-humor/",
+      "destination": "/en/caixa-pratica/guias/acompanhar-humor/index.html"
+    },
+    {
+      "source": "/en/caixa-pratica/guias/ferramentas-privadas-offline",
+      "destination": "/en/caixa-pratica/guias/ferramentas-privadas-offline/index.html"
+    },
+    {
+      "source": "/en/caixa-pratica/guias/ferramentas-privadas-offline/",
+      "destination": "/en/caixa-pratica/guias/ferramentas-privadas-offline/index.html"
+    },
+    {
+      "source": "/es/caixa-pratica",
+      "destination": "/es/caixa-pratica/index.html"
+    },
+    {
+      "source": "/es/caixa-pratica/",
+      "destination": "/es/caixa-pratica/index.html"
+    },
+    {
+      "source": "/es/caixa-pratica/rateio",
+      "destination": "/es/caixa-pratica/rateio/index.html"
+    },
+    {
+      "source": "/es/caixa-pratica/rateio/",
+      "destination": "/es/caixa-pratica/rateio/index.html"
+    },
+    {
+      "source": "/es/caixa-pratica/termometro-humor",
+      "destination": "/es/caixa-pratica/termometro-humor/index.html"
+    },
+    {
+      "source": "/es/caixa-pratica/termometro-humor/",
+      "destination": "/es/caixa-pratica/termometro-humor/index.html"
+    },
+    {
+      "source": "/es/caixa-pratica/ultima-vez",
+      "destination": "/es/caixa-pratica/ultima-vez/index.html"
+    },
+    {
+      "source": "/es/caixa-pratica/ultima-vez/",
+      "destination": "/es/caixa-pratica/ultima-vez/index.html"
+    },
+    {
+      "source": "/es/caixa-pratica/porcentagem",
+      "destination": "/es/caixa-pratica/porcentagem/index.html"
+    },
+    {
+      "source": "/es/caixa-pratica/porcentagem/",
+      "destination": "/es/caixa-pratica/porcentagem/index.html"
+    },
+    {
+      "source": "/es/caixa-pratica/juros",
+      "destination": "/es/caixa-pratica/juros/index.html"
+    },
+    {
+      "source": "/es/caixa-pratica/juros/",
+      "destination": "/es/caixa-pratica/juros/index.html"
+    },
+    {
+      "source": "/es/caixa-pratica/idade",
+      "destination": "/es/caixa-pratica/idade/index.html"
+    },
+    {
+      "source": "/es/caixa-pratica/idade/",
+      "destination": "/es/caixa-pratica/idade/index.html"
+    },
+    {
+      "source": "/es/caixa-pratica/gerador-times",
+      "destination": "/es/caixa-pratica/gerador-times/index.html"
+    },
+    {
+      "source": "/es/caixa-pratica/gerador-times/",
+      "destination": "/es/caixa-pratica/gerador-times/index.html"
+    },
+    {
+      "source": "/es/caixa-pratica/gerador-orcamento",
+      "destination": "/es/caixa-pratica/gerador-orcamento/index.html"
+    },
+    {
+      "source": "/es/caixa-pratica/gerador-orcamento/",
+      "destination": "/es/caixa-pratica/gerador-orcamento/index.html"
+    },
+    {
+      "source": "/es/caixa-pratica/calculadora-imc",
+      "destination": "/es/caixa-pratica/calculadora-imc/index.html"
+    },
+    {
+      "source": "/es/caixa-pratica/calculadora-imc/",
+      "destination": "/es/caixa-pratica/calculadora-imc/index.html"
+    },
+    {
+      "source": "/es/caixa-pratica/calcula-comissao",
+      "destination": "/es/caixa-pratica/calcula-comissao/index.html"
+    },
+    {
+      "source": "/es/caixa-pratica/calcula-comissao/",
+      "destination": "/es/caixa-pratica/calcula-comissao/index.html"
+    },
+    {
+      "source": "/es/caixa-pratica/guias",
+      "destination": "/es/caixa-pratica/guias/index.html"
+    },
+    {
+      "source": "/es/caixa-pratica/guias/",
+      "destination": "/es/caixa-pratica/guias/index.html"
+    },
+    {
+      "source": "/es/caixa-pratica/guias/porcentagem",
+      "destination": "/es/caixa-pratica/guias/porcentagem/index.html"
+    },
+    {
+      "source": "/es/caixa-pratica/guias/porcentagem/",
+      "destination": "/es/caixa-pratica/guias/porcentagem/index.html"
+    },
+    {
+      "source": "/es/caixa-pratica/guias/juros-compostos",
+      "destination": "/es/caixa-pratica/guias/juros-compostos/index.html"
+    },
+    {
+      "source": "/es/caixa-pratica/guias/juros-compostos/",
+      "destination": "/es/caixa-pratica/guias/juros-compostos/index.html"
+    },
+    {
+      "source": "/es/caixa-pratica/guias/idade-exata",
+      "destination": "/es/caixa-pratica/guias/idade-exata/index.html"
+    },
+    {
+      "source": "/es/caixa-pratica/guias/idade-exata/",
+      "destination": "/es/caixa-pratica/guias/idade-exata/index.html"
+    },
+    {
+      "source": "/es/caixa-pratica/guias/como-fazer-orcamento",
+      "destination": "/es/caixa-pratica/guias/como-fazer-orcamento/index.html"
+    },
+    {
+      "source": "/es/caixa-pratica/guias/como-fazer-orcamento/",
+      "destination": "/es/caixa-pratica/guias/como-fazer-orcamento/index.html"
+    },
+    {
+      "source": "/es/caixa-pratica/guias/tabela-imc",
+      "destination": "/es/caixa-pratica/guias/tabela-imc/index.html"
+    },
+    {
+      "source": "/es/caixa-pratica/guias/tabela-imc/",
+      "destination": "/es/caixa-pratica/guias/tabela-imc/index.html"
+    },
+    {
+      "source": "/es/caixa-pratica/guias/como-sortear-times",
+      "destination": "/es/caixa-pratica/guias/como-sortear-times/index.html"
+    },
+    {
+      "source": "/es/caixa-pratica/guias/como-sortear-times/",
+      "destination": "/es/caixa-pratica/guias/como-sortear-times/index.html"
+    },
+    {
+      "source": "/es/caixa-pratica/guias/como-dividir-conta",
+      "destination": "/es/caixa-pratica/guias/como-dividir-conta/index.html"
+    },
+    {
+      "source": "/es/caixa-pratica/guias/como-dividir-conta/",
+      "destination": "/es/caixa-pratica/guias/como-dividir-conta/index.html"
+    },
+    {
+      "source": "/es/caixa-pratica/guias/controle-tarefas-recorrentes",
+      "destination": "/es/caixa-pratica/guias/controle-tarefas-recorrentes/index.html"
+    },
+    {
+      "source": "/es/caixa-pratica/guias/controle-tarefas-recorrentes/",
+      "destination": "/es/caixa-pratica/guias/controle-tarefas-recorrentes/index.html"
+    },
+    {
+      "source": "/es/caixa-pratica/guias/acompanhar-humor",
+      "destination": "/es/caixa-pratica/guias/acompanhar-humor/index.html"
+    },
+    {
+      "source": "/es/caixa-pratica/guias/acompanhar-humor/",
+      "destination": "/es/caixa-pratica/guias/acompanhar-humor/index.html"
+    },
+    {
+      "source": "/es/caixa-pratica/guias/ferramentas-privadas-offline",
+      "destination": "/es/caixa-pratica/guias/ferramentas-privadas-offline/index.html"
+    },
+    {
+      "source": "/es/caixa-pratica/guias/ferramentas-privadas-offline/",
+      "destination": "/es/caixa-pratica/guias/ferramentas-privadas-offline/index.html"
+    },
+    {
+      "source": "/((?!caixa-pratica|en/|es/|en$|es$|assets|sitemap\\.xml|robots\\.txt|favicon\\.ico|favicon-.*\\.png|apple-touch-icon\\.png).*)",
       "destination": "/index.html"
     }
   ]

@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculadora de Interés Simple y Compuesto (Tabla Mensual) | CaixaPrática</title>
+    <meta
+      name="description"
+      content="Simula interés simple y compuesto con tasa mensual o anual y consulta la tabla completa mes a mes. Gratis, rápida y sin conexión."
+    />
+    <link rel="canonical" href="https://f2apps.com/es/caixa-pratica/juros" />
+    <link rel="alternate" hreflang="pt-BR" href="https://f2apps.com/caixa-pratica/juros" />
+    <link rel="alternate" hreflang="en" href="https://f2apps.com/en/caixa-pratica/juros" />
+    <link rel="alternate" hreflang="es" href="https://f2apps.com/es/caixa-pratica/juros" />
+    <link rel="alternate" hreflang="x-default" href="https://f2apps.com/caixa-pratica/juros" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:locale:alternate" content="pt_BR" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CaixaPrática — F2APPS" />
+    <meta property="og:title" content="Calculadora de Interés Simple y Compuesto (Tabla Mensual) | CaixaPrática" />
+    <meta
+      property="og:description"
+      content="Simula inversiones, préstamos y rendimientos con interés simple o compuesto y evolución mensual en tu navegador."
+    />
+    <meta property="og:url" content="https://f2apps.com/es/caixa-pratica/juros" />
+    <meta property="og:image" content="https://f2apps.com/og/caixa-pratica-juros.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Calculadora de Interés Simple y Compuesto | CaixaPrática" />
+    <meta
+      name="twitter:description"
+      content="Simulador de interés simple y compuesto con tasa mensual equivalente y tabla completa. Gratis y sin conexión."
+    />
+    <meta name="theme-color" content="#00C9A7" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="CaixaPrática" />
+    <link rel="manifest" href="/caixa-pratica/manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="/caixa-pratica/icon.svg" />
+    <script>(function(){try{var t=localStorage.getItem('cp-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.cpTheme=t;}}catch(e){}})();</script>
+    <link rel="stylesheet" href="/caixa-pratica/styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Calculadora de Interés Simple y Compuesto — CaixaPrática",
+            "url": "https://f2apps.com/es/caixa-pratica/juros",
+            "applicationCategory": "FinanceApplication",
+            "operatingSystem": "All",
+            "browserRequirements": "Funciona sin conexión en el navegador.",
+            "inLanguage": "es",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "¿Cuál es la diferencia entre interés simple e interés compuesto?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "En el interés simple, el porcentaje se aplica solo sobre el capital inicial. En el interés compuesto, los intereses ganados cada mes se suman al saldo y generan nuevos rendimientos en los meses siguientes."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "¿Cómo convierte la calculadora una tasa anual en mensual?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Para interés compuesto aplica la fórmula de tasa equivalente (1 + i_anual)^(1/12) - 1. Para interés simple divide la tasa anual entre 12."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "F2APPS", "item": "https://f2apps.com/es" },
+              { "@type": "ListItem", "position": 2, "name": "CaixaPrática", "item": "https://f2apps.com/es/caixa-pratica" },
+              { "@type": "ListItem", "position": 3, "name": "Calculadora de intereses", "item": "https://f2apps.com/es/caixa-pratica/juros" }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+
+  <body data-cp-page="juros">
+    <header class="cp-topbar">
+      <div class="cp-topbar-inner">
+        <div class="cp-topbar-left">
+          <a href="/es/caixa-pratica/" class="cp-back-btn" aria-label="Volver al hub CaixaPrática">← Volver</a>
+          <a href="/es/caixa-pratica/" class="cp-brand-tag">CaixaPrática</a>
+        </div>
+        <div class="cp-topbar-right">
+          <div id="cp-lang-switch" class="cp-lang-switch" role="group" aria-label="Idioma">
+            <a class="cp-lang-link" href="/caixa-pratica/juros/" hreflang="pt-BR" lang="pt-BR" title="Português">PT</a>
+            <a class="cp-lang-link" href="/en/caixa-pratica/juros/" hreflang="en" lang="en" title="English">EN</a>
+            <a class="cp-lang-link" href="/es/caixa-pratica/juros/" hreflang="es" lang="es" title="Español" aria-current="page">ES</a>
+          </div>
+          <span id="network-status" class="cp-status-indicator" data-online="true" aria-live="polite">En línea</span>
+          <button id="btn-install-pwa" type="button" class="cp-install-btn" hidden>Instalar app</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="cp-container">
+      <nav aria-label="Ruta de navegación" class="cp-breadcrumb">
+        <a href="/es/">F2APPS</a>
+        <span aria-hidden="true">›</span>
+        <a href="/es/caixa-pratica/">CaixaPrática</a>
+        <span aria-hidden="true">›</span>
+        <span aria-current="page">Calculadora de intereses</span>
+      </nav>
+
+      <section class="cp-view cp-panel">
+        <div class="cp-panel-header">
+          <span class="cp-app-icon" aria-hidden="true">📈</span>
+          <div>
+            <h1>Calculadora de interés simple y compuesto</h1>
+            <p>Simula capitalización simple o compuesta con tabla mes a mes</p>
+          </div>
+        </div>
+
+        <form id="juros-form" novalidate>
+          <div class="cp-form-grid cols-2">
+            <div class="cp-field">
+              <label for="juros-capital" class="cp-label">Capital inicial ($)</label>
+              <input id="juros-capital" type="number" min="0.01" step="0.01" value="1000" class="cp-input" required />
+            </div>
+
+            <div class="cp-field">
+              <label for="juros-rate" class="cp-label">Tasa de interés (%)</label>
+              <input id="juros-rate" type="number" min="0" step="0.01" value="1" class="cp-input" required />
+            </div>
+
+            <div class="cp-field">
+              <label for="juros-months" class="cp-label">Plazo (meses)</label>
+              <input id="juros-months" type="number" min="1" max="600" step="1" value="12" class="cp-input" required />
+            </div>
+
+            <div class="cp-field">
+              <span class="cp-label">Periodo de tasa y régimen</span>
+              <div class="cp-btn-row">
+                <button type="button" class="cp-chip-btn active" data-juros-period="month">% mensual</button>
+                <button type="button" class="cp-chip-btn" data-juros-period="year">% anual</button>
+                <button type="button" class="cp-chip-btn active" data-juros-type="compound">Compuesto</button>
+                <button type="button" class="cp-chip-btn" data-juros-type="simple">Simple</button>
+              </div>
+            </div>
+          </div>
+
+          <p id="juros-error" class="cp-error-msg" role="alert" hidden></p>
+
+          <div style="margin-top: 16px;">
+            <button type="submit" class="cp-primary-btn">Calcular intereses</button>
+          </div>
+        </form>
+
+        <div id="juros-result-box" class="cp-result-box" hidden>
+          <span class="cp-result-main-label">Monto final</span>
+          <p class="cp-result-main-value" id="juros-montante">US$ 1.126,83</p>
+
+          <div class="cp-metrics-grid">
+            <div class="cp-metric-card">
+              <span>Total de intereses</span>
+              <strong id="juros-total-interest">US$ 126,83</strong>
+            </div>
+            <div class="cp-metric-card">
+              <span>Tasa mensual equivalente</span>
+              <strong id="juros-monthly-rate">1% /mes</strong>
+            </div>
+          </div>
+
+          <div style="margin-top: 16px;">
+            <button id="juros-save-btn" type="button" class="cp-primary-btn">Guardar en el historial</button>
+          </div>
+
+          <div class="cp-table-scroll">
+            <table class="cp-table" aria-label="Evolución mensual de intereses">
+              <thead>
+                <tr>
+                  <th>Mes</th>
+                  <th>Interés del mes</th>
+                  <th>Interés acumulado</th>
+                  <th>Saldo</th>
+                </tr>
+              </thead>
+              <tbody id="juros-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="cp-history-box">
+          <h2 class="cp-history-title">Historial guardado</h2>
+          <div id="juros-history-list" class="cp-history-list"></div>
+        </div>
+      </section>
+
+      <article class="cp-seo-section">
+        <h2>Interés simple vs. interés compuesto</h2>
+        <p>
+          Con <strong>interés simple</strong>, el rendimiento crece de manera lineal porque la tasa
+          solo se aplica al capital inicial (<span class="cp-formula">M = C × (1 + i × t)</span>). Con
+          <strong>interés compuesto</strong> (<span class="cp-formula">M = C × (1 + i)^t</span>), el
+          crecimiento es exponencial: cada mes genera intereses sobre el capital más los intereses acumulados.
+        </p>
+
+        <h2>Comparación entre tasa mensual y anual equivalente</h2>
+        <p>
+          En interés compuesto, 1% al mes no equivale al 12% anual sino a un
+          <strong>12,68% al año</strong>. Cuando introduces una tasa anual aquí, la calculadora la
+          convierte automáticamente a su equivalente mensual antes de construir la tabla.
+        </p>
+
+        <p style="margin-top: 14px;">
+          ¿Quieres ver el desarrollo completo? Lee nuestra
+          <a href="/es/caixa-pratica/guias/juros-compostos/" style="color: var(--cp-accent); font-weight: 600;">Guía completa: Cómo funciona el interés compuesto</a>.
+        </p>
+
+        <h2>Preguntas frecuentes</h2>
+        <div class="cp-faq-list">
+          <details class="cp-faq-item">
+            <summary>¿Cuántos meses puedo simular?</summary>
+            <p>Puedes simular desde 1 hasta 600 meses (50 años) viendo intereses mensuales, acumulados y saldo final.</p>
+          </details>
+          <details class="cp-faq-item">
+            <summary>¿Las simulaciones guardadas permanecen si cierro el navegador?</summary>
+            <p>Sí. Al pulsar <strong>Guardar en el historial</strong>, el cálculo se guarda localmente en tu navegador sin cuenta.</p>
+          </details>
+        </div>
+
+        <div class="cp-related-box">
+          <h2>Herramientas y guías relacionadas</h2>
+          <div class="cp-related-grid">
+            <a href="/es/caixa-pratica/guias/juros-compostos/" class="cp-related-link">
+              <strong>📘 Guía: Interés compuesto</strong>
+              <span>Fórmula, comparativas y tabla de evolución.</span>
+            </a>
+            <a href="/es/caixa-pratica/porcentagem/" class="cp-related-link">
+              <strong>🔢 Calculadora de porcentaje</strong>
+              <span>Calcula descuentos, aumentos y proporciones.</span>
+            </a>
+            <a href="/es/caixa-pratica/rateio/" class="cp-related-link">
+              <strong>🤝 Dividir cuenta</strong>
+              <span>Divide cuentas con propina entre varias personas.</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <footer class="cp-footer">
+        <span>CaixaPrática · F2APPS</span>
+        <div class="cp-btn-row">
+          <a href="/es/caixa-pratica/">Hub CaixaPrática</a>
+          <a href="/es/">Inicio F2APPS</a>
+        </div>
+      </footer>
+    </main>
+
+    <div id="toast-stack" class="cp-toast-stack" aria-live="polite"></div>
+
+    <div id="ios-install-modal" class="cp-modal-backdrop" hidden>
+      <div class="cp-modal" role="dialog" aria-modal="true" aria-labelledby="ios-modal-title">
+        <h3 id="ios-modal-title" style="margin: 0 0 8px; font-size: 1.1rem;">Instalar en iPhone / iPad</h3>
+        <p style="margin: 0 0 14px; font-size: 0.9rem; color: var(--cp-muted);">
+          1. Toca el botón <strong>Compartir</strong> en la barra de Safari.<br />
+          2. Desliza hasta <strong>Añadir a pantalla de inicio</strong> y confirma.
+        </p>
+        <button id="ios-modal-close" type="button" class="cp-primary-btn" style="width: 100%;">Entendido</button>
+      </div>
+    </div>
+
+    <script type="module" src="/caixa-pratica/app.js"></script>
+  </body>
+</html>

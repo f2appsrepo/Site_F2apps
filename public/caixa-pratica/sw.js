@@ -1,9 +1,11 @@
 // CaixaPrática — Service Worker (Offline-first multi-page PWA)
-const CACHE_NAME = 'caixapratica-v9';
+const CACHE_NAME = 'caixapratica-v10';
 
 const APP_SHELL_URLS = [
   '/caixa-pratica/',
   '/caixa-pratica/index.html',
+  '/en/caixa-pratica/',
+  '/es/caixa-pratica/',
   '/caixa-pratica/styles.css',
   '/caixa-pratica/app.js',
   '/caixa-pratica/license-validator.js',
@@ -21,6 +23,8 @@ const APP_SHELL_URLS = [
   '/caixa-pratica/gerador-orcamento/',
   '/caixa-pratica/calculadora-imc/',
   '/caixa-pratica/calcula-comissao/',
+  '/en/caixa-pratica/calcula-comissao/',
+  '/es/caixa-pratica/calcula-comissao/',
   '/caixa-pratica/guias/',
   '/caixa-pratica/guias/porcentagem/',
   '/caixa-pratica/guias/juros-compostos/',
@@ -110,9 +114,15 @@ self.addEventListener('fetch', (event) => {
           }
           return networkResponse;
         } catch (err) {
+          const localeHubFallback = url.pathname.startsWith('/en/caixa-pratica')
+            ? '/en/caixa-pratica/'
+            : url.pathname.startsWith('/es/caixa-pratica')
+              ? '/es/caixa-pratica/'
+              : '/caixa-pratica/';
           const cached =
             (await cache.match(request)) ||
             (await cache.match(url.pathname.endsWith('/') ? url.pathname : `${url.pathname}/`)) ||
+            (await cache.match(localeHubFallback)) ||
             (await cache.match('/caixa-pratica/'));
           if (cached) return cached;
           throw err;

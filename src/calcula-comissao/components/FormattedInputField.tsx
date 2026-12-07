@@ -15,6 +15,8 @@ interface FormattedInputFieldProps {
   placeholder: string;
   mode: 'currency' | 'percent';
   icon: LucideIcon;
+  intlLocale: string;
+  currencyCode: string;
   error?: string;
   inputRef?: React.RefObject<HTMLInputElement | null>;
   helperText?: string;
@@ -28,6 +30,8 @@ export function FormattedInputField({
   placeholder,
   mode,
   icon: Icon,
+  intlLocale,
+  currencyCode,
   error,
   inputRef,
   helperText,
@@ -38,7 +42,7 @@ export function FormattedInputField({
     setIsFocused(true);
     const parsed = parseBrazilianNumber(value);
     if (parsed !== null && !Number.isNaN(parsed) && parsed >= 0) {
-      onChange(formatEditableNumber(parsed));
+      onChange(formatEditableNumber(parsed, intlLocale));
     }
   };
 
@@ -48,14 +52,14 @@ export function FormattedInputField({
     if (parsed !== null && !Number.isNaN(parsed) && parsed >= 0) {
       onChange(
         mode === 'currency'
-          ? formatBrlCurrency(parsed)
-          : formatPercentDisplay(parsed),
+          ? formatBrlCurrency(parsed, intlLocale, currencyCode)
+          : formatPercentDisplay(parsed, intlLocale),
       );
     }
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const sanitized = e.target.value.replace(/[^0-9.,\-R$\s%]/gi, '');
+    const sanitized = e.target.value.replace(/[^0-9.,\-USR$\s%€]/gi, '');
     onChange(sanitized);
   };
 
