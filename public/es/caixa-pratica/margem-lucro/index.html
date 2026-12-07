@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculadora de Precio de Venta, Margen de Ganancia y Markup Gratis | CaixaPrática</title>
+    <meta
+      name="description"
+      content="Calcula el precio de venta ideal considerando costo, empaque/envío, impuestos, comisiones y margen neto deseado. Obtén multiplicador Markup al instante."
+    />
+    <link rel="canonical" href="https://f2apps.com/es/caixa-pratica/margem-lucro" />
+    <link rel="alternate" hreflang="pt-BR" href="https://f2apps.com/caixa-pratica/margem-lucro" />
+    <link rel="alternate" hreflang="en" href="https://f2apps.com/en/caixa-pratica/margem-lucro" />
+    <link rel="alternate" hreflang="es" href="https://f2apps.com/es/caixa-pratica/margem-lucro" />
+    <link rel="alternate" hreflang="x-default" href="https://f2apps.com/caixa-pratica/margem-lucro" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:locale:alternate" content="pt_BR" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CaixaPrática — F2APPS" />
+    <meta property="og:title" content="Calculadora de Precio de Venta, Margen y Markup Gratis | CaixaPrática" />
+    <meta
+      property="og:description"
+      content="Protege tu ganancia neta calculando precios que ya absorben comisiones de tarjetas, marketplaces e impuestos."
+    />
+    <meta property="og:url" content="https://f2apps.com/es/caixa-pratica/margem-lucro" />
+    <meta property="og:image" content="https://f2apps.com/og/caixa-pratica-margem-lucro.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Calculadora de Margen de Ganancia y Markup | CaixaPrática" />
+    <meta
+      name="twitter:description"
+      content="Calcula precio de venta ideal, ganancia neta por unidad y multiplicador Markup en segundos."
+    />
+    <meta name="twitter:image" content="https://f2apps.com/og/caixa-pratica-margem-lucro.png" />
+    <meta name="theme-color" content="#00C9A7" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="CaixaPrática" />
+    <link rel="manifest" href="/caixa-pratica/manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="/caixa-pratica/icon.svg" />
+    <script>(function(){try{var t=localStorage.getItem('cp-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.cpTheme=t;}}catch(e){}})();</script>
+    <link rel="stylesheet" href="/caixa-pratica/styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Calculadora de Precio de Venta y Margen — CaixaPrática",
+            "url": "https://f2apps.com/es/caixa-pratica/margem-lucro",
+            "applicationCategory": "FinanceApplication",
+            "operatingSystem": "All",
+            "browserRequirements": "Funciona sin conexión en el navegador sin guardar datos.",
+            "inLanguage": "es",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "¿Cómo calcular el precio de venta desde el margen neto?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Resta al 100% la suma de impuestos, comisiones y margen deseado para obtener el divisor, y divide el costo total entre ese factor: Precio = Costo Total ÷ [1 - ((Impuestos + Comisión + Margen) ÷ 100)]."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "¿Cuál es la diferencia entre margen de ganancia y markup?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "El markup multiplica el costo base, mientras que el margen neto indica el porcentaje del precio final de venta que queda como ganancia real."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "F2APPS", "item": "https://f2apps.com/es" },
+              { "@type": "ListItem", "position": 2, "name": "CaixaPrática", "item": "https://f2apps.com/es/caixa-pratica" },
+              { "@type": "ListItem", "position": 3, "name": "Precio de Venta y Margen", "item": "https://f2apps.com/es/caixa-pratica/margem-lucro" }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+
+  <body data-cp-page="margem-lucro">
+    <header class="cp-topbar">
+      <div class="cp-topbar-inner">
+        <div class="cp-topbar-left">
+          <a href="/es/caixa-pratica/" class="cp-back-btn" aria-label="Volver al hub CaixaPrática">← Volver</a>
+          <a href="/es/caixa-pratica/" class="cp-brand-tag">CaixaPrática</a>
+        </div>
+        <div class="cp-topbar-right">
+          <div id="cp-lang-switch" class="cp-lang-switch" role="group" aria-label="Idioma">
+            <a class="cp-lang-link" href="/caixa-pratica/margem-lucro/" hreflang="pt-BR" lang="pt-BR" title="Português">PT</a>
+            <a class="cp-lang-link" href="/en/caixa-pratica/margem-lucro/" hreflang="en" lang="en" title="English">EN</a>
+            <a class="cp-lang-link" href="/es/caixa-pratica/margem-lucro/" hreflang="es" lang="es" title="Español" aria-current="page">ES</a>
+          </div>
+          <span id="network-status" class="cp-status-indicator" data-online="true" aria-live="polite">En línea</span>
+          <button id="btn-install-pwa" type="button" class="cp-install-btn" hidden>Instalar app</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="cp-container">
+      <nav aria-label="Ruta de navegación" class="cp-breadcrumb">
+        <a href="/es/">F2APPS</a>
+        <span aria-hidden="true">›</span>
+        <a href="/es/caixa-pratica/">CaixaPrática</a>
+        <span aria-hidden="true">›</span>
+        <span aria-current="page">Precio de venta y margen</span>
+      </nav>
+
+      <section class="cp-view cp-panel">
+        <div class="cp-privacy-banner" role="note">
+          <span>🔒 Esta app no guarda nada. Tus costos y márgenes permanecen solo en memoria.</span>
+          <span class="cp-privacy-seal">🔒 100% local — ningún dato sale de tu dispositivo</span>
+        </div>
+
+        <div class="cp-panel-header">
+          <span class="cp-app-icon" aria-hidden="true">🏷️</span>
+          <div>
+            <h1>Calculadora de Precio de Venta y Margen</h1>
+            <p>Calcula el precio ideal por Markup considerando comisiones, impuestos y utilidad neta real</p>
+          </div>
+        </div>
+
+        <form id="mg-form" novalidate>
+          <div class="cp-form-grid cols-2">
+            <div class="cp-field">
+              <label for="mg-cost" class="cp-label">Costo unitario ($)*</label>
+              <input id="mg-cost" type="number" min="0.01" step="0.01" inputmode="decimal" value="100" class="cp-input" required />
+            </div>
+            <div class="cp-field">
+              <label for="mg-extra" class="cp-label">Empaque, envío o costo adicional ($)</label>
+              <input id="mg-extra" type="number" min="0" step="0.01" inputmode="decimal" value="10" class="cp-input" />
+            </div>
+          </div>
+
+          <div class="cp-form-grid cols-3" style="margin-top: 16px;">
+            <div class="cp-field">
+              <label for="mg-fees" class="cp-label">Impuestos + comisión plataforma (%)</label>
+              <input id="mg-fees" type="number" min="0" max="99" step="0.1" inputmode="decimal" value="14" class="cp-input" />
+            </div>
+            <div class="cp-field">
+              <label for="mg-comm" class="cp-label">Comisión de ventas (%)</label>
+              <input id="mg-comm" type="number" min="0" max="99" step="0.1" inputmode="decimal" value="5" class="cp-input" />
+            </div>
+            <div class="cp-field">
+              <label for="mg-margin" class="cp-label">Margen neto deseado (%)</label>
+              <input id="mg-margin" type="number" min="0" max="99" step="0.1" inputmode="decimal" value="25" class="cp-input" />
+            </div>
+          </div>
+
+          <p id="mg-error" class="cp-error-msg" role="alert" hidden></p>
+
+          <div class="cp-result-box" id="mg-result-box" aria-live="polite">
+            <span class="cp-result-main-label">Precio de venta recomendado</span>
+            <p class="cp-result-main-value" id="mg-price-out">US$ 196,43</p>
+
+            <div class="cp-metrics-grid">
+              <div class="cp-metric-card">
+                <span>Ganancia neta por venta</span>
+                <strong id="mg-profit-out" style="color: var(--cp-accent);">US$ 49,11</strong>
+              </div>
+              <div class="cp-metric-card">
+                <span>Costo total unitario</span>
+                <strong id="mg-total-cost-out">US$ 110,00</strong>
+              </div>
+              <div class="cp-metric-card">
+                <span>Impuestos + comisiones</span>
+                <strong id="mg-fees-val">US$ 37,32</strong>
+              </div>
+              <div class="cp-metric-card">
+                <span>Multiplicador Markup</span>
+                <strong id="mg-markup-mult">1,79x</strong>
+              </div>
+              <div class="cp-metric-card">
+                <span>Divisor Markup</span>
+                <strong id="mg-markup-div">0.5600</strong>
+              </div>
+            </div>
+
+            <div class="cp-margin-bar-wrap">
+              <div class="cp-margin-bar" role="img" aria-label="Composición porcentual del precio">
+                <div id="mg-seg-cost" class="cp-margin-seg-cost" style="width: 56%;"></div>
+                <div id="mg-seg-fees" class="cp-margin-seg-fees" style="width: 19%;"></div>
+                <div id="mg-seg-profit" class="cp-margin-seg-profit" style="width: 25%;"></div>
+              </div>
+              <div class="cp-margin-legend">
+                <span class="cp-margin-legend-item"><span class="cp-margin-swatch" style="background: #64748b;"></span>Costo total</span>
+                <span class="cp-margin-legend-item"><span class="cp-margin-swatch" style="background: #f59e0b;"></span>Impuestos y comisiones</span>
+                <span class="cp-margin-legend-item"><span class="cp-margin-swatch" style="background: #00c9a7;"></span>Ganancia neta</span>
+              </div>
+            </div>
+
+            <div class="cp-btn-row" style="margin-top: 18px;">
+              <button id="mg-copy-btn" type="button" class="cp-primary-btn">📋 Copiar resumen</button>
+              <a id="mg-wa-btn" href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="cp-whatsapp-btn">📲 Enviar por WhatsApp</a>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <article class="cp-seo-section">
+        <h2>Por qué sumar un porcentaje al costo reduce tus ganancias</h2>
+        <p>
+          Las comisiones de pasarelas, impuestos y pagos a vendedores se calculan sobre el
+          <strong>precio final</strong> y no sobre el costo. La fórmula
+          <span class="cp-formula">Precio = Costo ÷ [1 − (Impuestos% + Comisión% + Margen%)]</span> garantiza el margen real que buscas.
+        </p>
+
+        <div class="cp-related-box">
+          <h2>Otras herramientas de CaixaPrática</h2>
+          <div class="cp-related-grid">
+            <a href="/es/caixa-pratica/calcula-comissao/" class="cp-related-link">
+              <strong>💼 CalculaComissão</strong>
+              <span>Calcula comisiones comerciales y bonos por metas.</span>
+            </a>
+            <a href="/es/caixa-pratica/gerador-orcamento/" class="cp-related-link">
+              <strong>📄 Generador de presupuestos PDF</strong>
+              <span>Convierte tus precios en presupuestos A4 profesionales.</span>
+            </a>
+            <a href="/es/caixa-pratica/" class="cp-related-link">
+              <strong>🧰 Ver todas las herramientas</strong>
+              <span>Volver al catálogo completo de CaixaPrática.</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <footer class="cp-footer">
+        <span>CaixaPrática · F2APPS</span>
+        <div class="cp-btn-row">
+          <a href="/es/caixa-pratica/">Hub CaixaPrática</a>
+          <a href="/es/">Inicio F2APPS</a>
+        </div>
+      </footer>
+    </main>
+
+    <div id="toast-stack" class="cp-toast-stack" aria-live="polite"></div>
+
+    <div id="ios-install-modal" class="cp-modal-backdrop" hidden>
+      <div class="cp-modal" role="dialog" aria-modal="true" aria-labelledby="ios-modal-title">
+        <h3 id="ios-modal-title" style="margin: 0 0 8px; font-size: 1.1rem;">Instalar en iPhone / iPad</h3>
+        <p style="margin: 0 0 14px; font-size: 0.9rem; color: var(--cp-muted);">
+          1. Toca el botón <strong>Compartir</strong> en la barra de Safari.<br />
+          2. Desliza hasta <strong>Añadir a pantalla de inicio</strong> y confirma.
+        </p>
+        <button id="ios-modal-close" type="button" class="cp-primary-btn" style="width: 100%;">Entendido</button>
+      </div>
+    </div>
+
+    <script type="module" src="/caixa-pratica/app.js"></script>
+  </body>
+</html>

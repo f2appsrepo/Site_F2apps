@@ -237,6 +237,91 @@ const CP_I18N = {
         `IMC: ${bmi} (${cat}) | Peso: ${w} kg | Altura: ${h} m | Faixa saudável: ${min} kg a ${max} kg`,
       copied: 'Resultado do IMC copiado!',
     },
+    waShareSuffix: 'Calculado grátis no CaixaPrática:',
+    rateioShare: (perPerson, total, people, tipPct, extraText, url) =>
+      `🤝 *Rateio da Conta*\nTotal com taxa (${tipPct}%): ${total}\nDividido para ${people} pessoas: *${perPerson} por pessoa*${extraText}\n\nCalculado no CaixaPrática: ${url}`,
+    rateioShareExtra: (extraVal) => `\n(Quem pediu mais caro: ${extraVal})`,
+    timesShare: (teamsText, url) =>
+      `${teamsText}\n\nSorteado no CaixaPrática: ${url}`,
+    imcShare: (summary, url) =>
+      `⚖️ *Meu resultado de IMC*\n${summary}\n\nCalcule o seu grátis: ${url}`,
+    wa: {
+      errPhone: 'Informe um número de telefone válido com DDD.',
+      copied: 'Link do WhatsApp copiado!',
+      qrDownloaded: 'QR Code em PNG baixado!',
+      qrErr: 'Não foi possível gerar o QR Code agora.',
+      qrOffline: 'Conecte-se à internet uma vez para carregar o gerador de QR Code.',
+      shareText: (link, url) => `📲 Meu link direto do WhatsApp:\n${link}\n\nCrie o seu grátis em ${url}`,
+    },
+    recibo: {
+      errAmount: 'Informe um valor maior que zero.',
+      errPayer: 'Informe o nome de quem está pagando.',
+      errPayee: 'Informe o nome de quem está recebendo (emitente).',
+      errDesc: 'Descreva o produto, item ou serviço referente ao recibo.',
+      docTitle: 'RECIBO DE PAGAMENTO',
+      copy1: '1ª VIA — CLIENTE / PAGADOR',
+      copy2: '2ª VIA — EMITENTE',
+      receivedFrom: 'Recebi(emos) de:',
+      docNumPrefix: 'CPF/CNPJ:',
+      sumOf: 'A importância de:',
+      referentTo: 'Referente a:',
+      paymentLabel: 'Forma de pagamento:',
+      issuedBy: 'Emitente:',
+      signatureLine: 'Assinatura do Emitente',
+      generating: '⏳ Gerando Recibo PDF...',
+      success: 'Recibo em PDF gerado! Nenhum dado saiu do seu dispositivo.',
+      offlineErr: 'Conecte-se à internet uma vez para baixar o gerador de PDF.',
+      slug: 'recibo',
+      waShare: (num, amount, payee, desc, url) =>
+        `🧾 *Recibo Nº ${num}*\nValor: ${amount}\nEmitente: ${payee}\nReferente a: ${desc}\n\nEmita recibos grátis em PDF: ${url}`,
+    },
+    margem: {
+      errCost: 'Informe um custo base maior que zero.',
+      errNegative: 'Taxas, comissões e custos extras não podem ser negativos.',
+      errMarginLimit: 'A soma de taxas + comissão + margem desejada deve ser menor que 100%.',
+      copied: 'Resumo de precificação copiado!',
+      shareText: (price, cost, marginPct, profit, mult, url) =>
+        `🏷️ *Precificação (CaixaPrática)*\nCusto total: ${cost}\nPreço ideal de venda: *${price}*\nLucro líquido (${marginPct}%): ${profit} (Markup ${mult}x)\n\nCalcule grátis: ${url}`,
+    },
+    orcPresets: {
+      eletricista: {
+        mode: 'completo',
+        profHint: 'Carlos Serviços Elétricos',
+        notes: 'Inclusa mão de obra qualificada. Materiais de acabamento conforme vistoria. Garantia de 90 dias.',
+        items: [
+          { desc: 'Troca de disjuntor e revisão do quadro elétrico', qty: '1', unit: '280' },
+          { desc: 'Instalação de ponto de tomada 20A com aterramento', qty: '3', unit: '95' },
+          { desc: 'Instalação de luminária / painel LED de sobrepor', qty: '4', unit: '70' },
+        ],
+      },
+      designer: {
+        mode: 'completo',
+        profHint: 'Estúdio Criativo Design',
+        notes: '50% na aprovação e 50% na entrega dos arquivos finais em alta resolução (PNG, SVG e PDF). Até 2 rodadas de revisão.',
+        items: [
+          { desc: 'Criação de identidade visual e manual da marca', qty: '1', unit: '1400' },
+          { desc: 'Kit de 6 templates editáveis para redes sociais', qty: '1', unit: '480' },
+        ],
+      },
+      'social-media': {
+        mode: 'completo',
+        profHint: 'Agência Pulso Digital',
+        notes: 'Contrato mensal sem fidelidade obrigatória. Inclui calendário editorial, copies e relatório mensal de métricas.',
+        items: [
+          { desc: 'Gestão mensal de Instagram e Facebook (12 posts + Reels)', qty: '1', unit: '1500' },
+          { desc: 'Configuração e gestão de campanhas de tráfego pago', qty: '1', unit: '650' },
+        ],
+      },
+      prestador: {
+        mode: 'simples',
+        profHint: 'Soluções & Manutenção Geral',
+        notes: 'Orçamento válido por 15 dias. Atendimento agendado após confirmação.',
+        items: [
+          { desc: 'Mão de obra técnica especializada e deslocamento', qty: '1', unit: '320' },
+          { desc: 'Peças de reposição e insumos básicos', qty: '1', unit: '140' },
+        ],
+      },
+    },
   },
   en: {
     online: 'Online',
@@ -450,6 +535,91 @@ const CP_I18N = {
         `BMI: ${bmi} (${cat}) | Weight: ${w} kg | Height: ${h} m | Healthy range: ${min} kg to ${max} kg`,
       copied: 'BMI result copied!',
     },
+    waShareSuffix: 'Calculated free on CaixaPrática:',
+    rateioShare: (perPerson, total, people, tipPct, extraText, url) =>
+      `🤝 *Bill Split Summary*\nTotal with tip (${tipPct}%): ${total}\nSplit across ${people} people: *${perPerson} per person*${extraText}\n\nCalculated on CaixaPrática: ${url}`,
+    rateioShareExtra: (extraVal) => `\n(Higher-share person: ${extraVal})`,
+    timesShare: (teamsText, url) =>
+      `${teamsText}\n\nDrawn with CaixaPrática: ${url}`,
+    imcShare: (summary, url) =>
+      `⚖️ *My BMI Result*\n${summary}\n\nCalculate yours free: ${url}`,
+    wa: {
+      errPhone: 'Enter a valid phone number including area code.',
+      copied: 'WhatsApp link copied!',
+      qrDownloaded: 'QR Code PNG downloaded!',
+      qrErr: 'Could not generate QR Code right now.',
+      qrOffline: 'Connect to the internet once to cache the QR generator.',
+      shareText: (link, url) => `📲 My direct WhatsApp chat link:\n${link}\n\nCreate yours free at ${url}`,
+    },
+    recibo: {
+      errAmount: 'Enter a receipt amount greater than zero.',
+      errPayer: 'Enter the payer name.',
+      errPayee: 'Enter the recipient / issuer name.',
+      errDesc: 'Describe the item, product, or service for this receipt.',
+      docTitle: 'PAYMENT RECEIPT',
+      copy1: 'COPY 1 — PAYER / CLIENT',
+      copy2: 'COPY 2 — ISSUER',
+      receivedFrom: 'Received from:',
+      docNumPrefix: 'Tax ID / Ref:',
+      sumOf: 'The sum of:',
+      referentTo: 'For / Description:',
+      paymentLabel: 'Payment method:',
+      issuedBy: 'Issued by:',
+      signatureLine: 'Authorized Signature',
+      generating: '⏳ Generating PDF Receipt...',
+      success: 'PDF Receipt generated! No data left your device.',
+      offlineErr: 'Connect to the internet once to cache the PDF engine.',
+      slug: 'receipt',
+      waShare: (num, amount, payee, desc, url) =>
+        `🧾 *Receipt #${num}*\nAmount: ${amount}\nIssuer: ${payee}\nFor: ${desc}\n\nCreate free PDF receipts: ${url}`,
+    },
+    margem: {
+      errCost: 'Enter a base unit cost greater than zero.',
+      errNegative: 'Fees, commissions, and extra costs cannot be negative.',
+      errMarginLimit: 'Fees + commission + desired profit margin must be below 100%.',
+      copied: 'Pricing breakdown copied!',
+      shareText: (price, cost, marginPct, profit, mult, url) =>
+        `🏷️ *Pricing Breakdown (CaixaPrática)*\nTotal cost: ${cost}\nIdeal selling price: *${price}*\nNet profit (${marginPct}%): ${profit} (Markup ${mult}x)\n\nCalculate free: ${url}`,
+    },
+    orcPresets: {
+      eletricista: {
+        mode: 'completo',
+        profHint: 'Apex Electrical & Maintenance',
+        notes: 'Includes certified labor and standard safety inspection. 90-day workmanship warranty.',
+        items: [
+          { desc: 'Breaker panel inspection & main breaker replacement', qty: '1', unit: '220' },
+          { desc: '20A grounded outlet installation', qty: '3', unit: '75' },
+          { desc: 'LED ceiling fixture installation', qty: '4', unit: '55' },
+        ],
+      },
+      designer: {
+        mode: 'completo',
+        profHint: 'Studio North Brand Design',
+        notes: '50% upon approval and 50% on final delivery (SVG, PNG, PDF source files). Includes up to 2 revision rounds.',
+        items: [
+          { desc: 'Brand identity design & visual guidelines', qty: '1', unit: '950' },
+          { desc: 'Editable social media template kit (6 layouts)', qty: '1', unit: '320' },
+        ],
+      },
+      'social-media': {
+        mode: 'completo',
+        profHint: 'Pulse Digital Growth',
+        notes: 'Monthly retainer with no long-term lock-in. Includes content calendar, copywriting, and monthly analytics report.',
+        items: [
+          { desc: 'Monthly Instagram & LinkedIn management (12 posts + Reels)', qty: '1', unit: '850' },
+          { desc: 'Paid ad campaign setup & monthly optimization', qty: '1', unit: '400' },
+        ],
+      },
+      prestador: {
+        mode: 'simples',
+        profHint: 'ProHome Maintenance Services',
+        notes: 'Quote valid for 15 days. Scheduled upon confirmation.',
+        items: [
+          { desc: 'Specialized technical labor & on-site call', qty: '1', unit: '180' },
+          { desc: 'Replacement parts and consumables', qty: '1', unit: '90' },
+        ],
+      },
+    },
   },
   es: {
     online: 'En línea',
@@ -662,6 +832,91 @@ const CP_I18N = {
       summary: (bmi, cat, w, h, min, max) =>
         `IMC: ${bmi} (${cat}) | Peso: ${w} kg | Altura: ${h} m | Rango saludable: ${min} kg a ${max} kg`,
       copied: '¡Resultado del IMC copiado!',
+    },
+    waShareSuffix: 'Calculado gratis en CaixaPrática:',
+    rateioShare: (perPerson, total, people, tipPct, extraText, url) =>
+      `🤝 *División de Cuenta*\nTotal con propina (${tipPct}%): ${total}\nEntre ${people} personas: *${perPerson} por persona*${extraText}\n\nCalculado en CaixaPrática: ${url}`,
+    rateioShareExtra: (extraVal) => `\n(Quien pidió más caro: ${extraVal})`,
+    timesShare: (teamsText, url) =>
+      `${teamsText}\n\nSorteado con CaixaPrática: ${url}`,
+    imcShare: (summary, url) =>
+      `⚖️ *Mi resultado de IMC*\n${summary}\n\nCalcula el tuyo gratis: ${url}`,
+    wa: {
+      errPhone: 'Ingresa un número de teléfono válido con código de área.',
+      copied: '¡Enlace de WhatsApp copiado!',
+      qrDownloaded: '¡Código QR en PNG descargado!',
+      qrErr: 'No se pudo generar el código QR ahora.',
+      qrOffline: 'Conéctate a internet una vez para cargar el generador de QR.',
+      shareText: (link, url) => `📲 Mi enlace directo de WhatsApp:\n${link}\n\nCrea el tuyo gratis en ${url}`,
+    },
+    recibo: {
+      errAmount: 'Ingresa un importe mayor que cero.',
+      errPayer: 'Ingresa el nombre de quien realiza el pago.',
+      errPayee: 'Ingresa el nombre de quien recibe (emisor).',
+      errDesc: 'Describe el producto, ítem o servicio del recibo.',
+      docTitle: 'RECIBO DE PAGO',
+      copy1: '1ª COPIA — CLIENTE / PAGADOR',
+      copy2: '2ª COPIA — EMISOR',
+      receivedFrom: 'Recibí(mos) de:',
+      docNumPrefix: 'ID / NIF / RFC:',
+      sumOf: 'La cantidad de:',
+      referentTo: 'En concepto de:',
+      paymentLabel: 'Forma de pago:',
+      issuedBy: 'Emisor:',
+      signatureLine: 'Firma del Emisor',
+      generating: '⏳ Generando Recibo PDF...',
+      success: '¡Recibo en PDF generado! Ningún dato salió de tu dispositivo.',
+      offlineErr: 'Conéctate a internet una vez para descargar el generador de PDF.',
+      slug: 'recibo',
+      waShare: (num, amount, payee, desc, url) =>
+        `🧾 *Recibo Nº ${num}*\nImporte: ${amount}\nEmisor: ${payee}\nConcepto: ${desc}\n\nEmite recibos gratis en PDF: ${url}`,
+    },
+    margem: {
+      errCost: 'Ingresa un costo base mayor que cero.',
+      errNegative: 'Comisiones, impuestos y costos extra no pueden ser negativos.',
+      errMarginLimit: 'La suma de impuestos + comisión + margen deseado debe ser menor al 100%.',
+      copied: '¡Resumen de precios copiado!',
+      shareText: (price, cost, marginPct, profit, mult, url) =>
+        `🏷️ *Cálculo de Precio (CaixaPrática)*\nCosto total: ${cost}\nPrecio de venta ideal: *${price}*\nGanancia neta (${marginPct}%): ${profit} (Markup ${mult}x)\n\nCalcula gratis: ${url}`,
+    },
+    orcPresets: {
+      eletricista: {
+        mode: 'completo',
+        profHint: 'Instalaciones Eléctricas Sol',
+        notes: 'Incluye mano de obra certificada e inspección de seguridad. Garantía de 90 días en trabajos.',
+        items: [
+          { desc: 'Cambio de disyuntor y revisión de tablero eléctrico', qty: '1', unit: '180' },
+          { desc: 'Instalación de toma de corriente 20A con puesta a tierra', qty: '3', unit: '60' },
+          { desc: 'Instalación de luminaria / panel LED', qty: '4', unit: '45' },
+        ],
+      },
+      designer: {
+        mode: 'completo',
+        profHint: 'Estudio Creativo Visual',
+        notes: '50% al aprobar y 50% en la entrega final (SVG, PNG y PDF). Incluye hasta 2 rondas de cambios.',
+        items: [
+          { desc: 'Diseño de identidad visual y manual de marca', qty: '1', unit: '850' },
+          { desc: 'Kit de 6 plantillas editables para redes sociales', qty: '1', unit: '280' },
+        ],
+      },
+      'social-media': {
+        mode: 'completo',
+        profHint: 'Agencia Pulso Digital',
+        notes: 'Servicio mensual sin permanencia obligatoria. Incluye calendario editorial, copys y reporte mensual.',
+        items: [
+          { desc: 'Gestión mensual de Instagram y Facebook (12 posts + Reels)', qty: '1', unit: '750' },
+          { desc: 'Configuración y optimización de campañas publicitarias', qty: '1', unit: '350' },
+        ],
+      },
+      prestador: {
+        mode: 'simples',
+        profHint: 'Mantenimiento Integral Express',
+        notes: 'Presupuesto válido por 15 días. Se agenda tras confirmación.',
+        items: [
+          { desc: 'Mano de obra técnica especializada y traslado', qty: '1', unit: '160' },
+          { desc: 'Repuestos e insumos básicos', qty: '1', unit: '75' },
+        ],
+      },
     },
   },
 };
@@ -1120,6 +1375,22 @@ function setupRateio() {
         diff: Number(diffValue.toFixed(2)),
       },
     };
+
+    const rateioWaBtn = document.getElementById('rateio-wa-btn');
+    if (rateioWaBtn) {
+      const extraNote = extraActive ? M.rateioShareExtra(brlFormatter.format(extraPersonValue)) : '';
+      const shareUrl = `https://f2apps.com${getLocalizedRouteForCurrentPage(CP_LOCALE)}`;
+      const msg = M.rateioShare(
+        brlFormatter.format(basePerPerson),
+        brlFormatter.format(grandTotal),
+        pessoas,
+        numFormatter.format(tipPct),
+        extraNote,
+        shareUrl
+      );
+      rateioWaBtn.href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+      rateioWaBtn.removeAttribute('aria-disabled');
+    }
   }
 
   document.querySelectorAll('[data-tip]').forEach((btn) => {
@@ -2091,6 +2362,21 @@ function setupGeradorTimes() {
     setTimeout(() => {
       lastDrawnTeams = computeTeams();
       renderTeams(lastDrawnTeams);
+      const waTeamsBtn = document.getElementById('times-wa-btn');
+      if (waTeamsBtn) {
+        const teamLetters = ['A', 'B', 'C', 'D'];
+        const formattedTeams = lastDrawnTeams
+          .map((members, idx) => {
+            const header = `🎲 *${M.times.teamPrefix} ${teamLetters[idx] || idx + 1}* (${members.length})`;
+            const list = members
+              .map((m) => (balanceByLevel ? `- ${m.name} (${M.times.levelLabel(m.level)})` : `- ${m.name}`))
+              .join('\n');
+            return `${header}\n${list}`;
+          })
+          .join('\n\n');
+        const shareUrl = `https://f2apps.com${getLocalizedRouteForCurrentPage(CP_LOCALE)}`;
+        waTeamsBtn.href = `https://wa.me/?text=${encodeURIComponent(M.timesShare(formattedTeams, shareUrl))}`;
+      }
       drawingStateEl.hidden = true;
       resultBox.hidden = false;
       drawBtn.disabled = false;
@@ -2596,6 +2882,37 @@ function setupGeradorOrcamento() {
     computeTotals();
   }
 
+  function applyQuotePreset(presetKey, showFeedback = true) {
+    const preset = M.orcPresets?.[presetKey];
+    if (!preset) return;
+    items = preset.items.map((it) => ({
+      id: nextItemId++,
+      desc: it.desc,
+      qty: String(it.qty || '1'),
+      unit: String(it.unit || ''),
+    }));
+    if (preset.notes && notesInput) {
+      notesInput.value = preset.notes;
+    }
+    if (preset.profHint && profNameInput && !profNameInput.value.trim()) {
+      profNameInput.value = preset.profHint;
+    }
+    document.querySelectorAll('[data-orc-preset]').forEach((btn) => {
+      const isMatch = btn.dataset.orcPreset === presetKey;
+      btn.classList.toggle('active', isMatch);
+      btn.setAttribute('aria-pressed', String(isMatch));
+    });
+    if (preset.mode === 'completo' && !document.body.dataset.orcPreset) {
+      setQuoteMode('completo');
+    } else {
+      renderItems();
+      computeTotals();
+    }
+    if (showFeedback) {
+      showToast(M.saved);
+    }
+  }
+
   // Eventos de UI
   if (modeSimpleBtn) {
     modeSimpleBtn.addEventListener('click', () => setQuoteMode('simples'));
@@ -2604,9 +2921,19 @@ function setupGeradorOrcamento() {
     modeCompleteBtn.addEventListener('click', () => setQuoteMode('completo'));
   }
 
+  document.querySelectorAll('[data-orc-preset]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      applyQuotePreset(btn.dataset.orcPreset, true);
+    });
+  });
+
   addItemBtn.addEventListener('click', addEmptyItem);
   resetBtn.addEventListener('click', () => {
     resetQuoteForm();
+    document.querySelectorAll('[data-orc-preset]').forEach((btn) => {
+      btn.classList.remove('active');
+      btn.setAttribute('aria-pressed', 'false');
+    });
     showToast(M.orc.clearedToast);
   });
 
@@ -3307,6 +3634,13 @@ function setupGeradorOrcamento() {
   // Inicialização do estado em memória + verificação apenas do status de licença
   setQuoteMode('simples');
   resetQuoteForm();
+  const initialPresetKey =
+    document.body.dataset.orcPreset ||
+    new URLSearchParams(window.location.search).get('modelo') ||
+    '';
+  if (initialPresetKey && M.orcPresets?.[initialPresetKey]) {
+    applyQuotePreset(initialPresetKey, false);
+  }
   getLicenseApi()
     .then((api) => api.getActiveLicense())
     .then((active) => applyPlanUI(active))
@@ -3521,6 +3855,12 @@ function setupCalculadoraImc() {
       oneDecFormatter.format(maxKg)
     );
 
+    const imcWaBtn = document.getElementById('imc-wa-btn');
+    if (imcWaBtn) {
+      const shareUrl = `https://f2apps.com${getLocalizedRouteForCurrentPage(CP_LOCALE)}`;
+      imcWaBtn.href = `https://wa.me/?text=${encodeURIComponent(M.imcShare(lastImcSummary, shareUrl))}`;
+    }
+
     resultCard.hidden = false;
   });
 
@@ -3533,6 +3873,832 @@ function setupCalculadoraImc() {
       showToast(M.copyErr, 'error');
     }
   });
+}
+
+/* ------------------------------------------------------------
+   MICRO-APP 10: GERADOR DE LINK WHATSAPP + QR CODE (EM MEMÓRIA)
+   ------------------------------------------------------------ */
+function setupLinkWhatsapp() {
+  const form = document.getElementById('wa-form');
+  if (!form) return;
+
+  const ddiSelect = document.getElementById('wa-ddi');
+  const phoneInput = document.getElementById('wa-phone');
+  const msgInput = document.getElementById('wa-message');
+  const errEl = document.getElementById('wa-error');
+  const linkPreviewEl = document.getElementById('wa-link-preview');
+  const copyBtn = document.getElementById('wa-copy-btn');
+  const testLinkBtn = document.getElementById('wa-test-btn');
+  const shareBtn = document.getElementById('wa-share-btn');
+  const qrCanvas = document.getElementById('wa-qr-canvas');
+  const qrDownloadBtn = document.getElementById('wa-qr-download');
+  const clearBtn = document.getElementById('wa-clear-btn');
+
+  let currentWaUrl = '';
+  let qrScriptPromise = null;
+
+  function ensureQrLib() {
+    if (typeof window.qrcode === 'function') return Promise.resolve(true);
+    if (!qrScriptPromise) {
+      qrScriptPromise = loadExternalScript(
+        'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js'
+      )
+        .then(() => typeof window.qrcode === 'function')
+        .catch(() => false);
+    }
+    return qrScriptPromise;
+  }
+
+  function renderQrToCanvas(url) {
+    if (!qrCanvas || !url) return;
+    ensureQrLib().then((ok) => {
+      if (!ok || typeof window.qrcode !== 'function') {
+        return;
+      }
+      try {
+        const qr = window.qrcode(0, 'M');
+        qr.addData(url);
+        qr.make();
+        const count = qr.getModuleCount();
+        const size = 512;
+        const margin = 32;
+        const cell = (size - margin * 2) / count;
+        qrCanvas.width = size;
+        qrCanvas.height = size;
+        const ctx = qrCanvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, size, size);
+        ctx.fillStyle = '#171A3B';
+        for (let r = 0; r < count; r += 1) {
+          for (let c = 0; c < count; c += 1) {
+            if (qr.isDark(r, c)) {
+              ctx.fillRect(
+                Math.floor(margin + c * cell),
+                Math.floor(margin + r * cell),
+                Math.ceil(cell),
+                Math.ceil(cell)
+              );
+            }
+          }
+        }
+      } catch (err) {
+        console.error('QR render error:', err);
+      }
+    });
+  }
+
+  function updateWaOutput() {
+    const ddiDigits = (ddiSelect.value || '55').replace(/\D/g, '');
+    const phoneDigits = (phoneInput.value || '').replace(/\D/g, '');
+    const fullDigits = `${ddiDigits}${phoneDigits}`;
+    const rawMsg = (msgInput.value || '').trim();
+
+    if (phoneDigits.length < 7) {
+      currentWaUrl = '';
+      linkPreviewEl.textContent = 'https://wa.me/...';
+      if (testLinkBtn) {
+        testLinkBtn.removeAttribute('href');
+        testLinkBtn.setAttribute('aria-disabled', 'true');
+      }
+      if (shareBtn) {
+        shareBtn.removeAttribute('href');
+        shareBtn.setAttribute('aria-disabled', 'true');
+      }
+      if (qrDownloadBtn) qrDownloadBtn.disabled = true;
+      if (copyBtn) copyBtn.disabled = true;
+      return false;
+    }
+
+    errEl.hidden = true;
+    phoneInput.classList.remove('cp-input-error');
+    currentWaUrl = rawMsg
+      ? `https://wa.me/${fullDigits}?text=${encodeURIComponent(rawMsg)}`
+      : `https://wa.me/${fullDigits}`;
+
+    linkPreviewEl.textContent = currentWaUrl;
+    if (testLinkBtn) {
+      testLinkBtn.href = currentWaUrl;
+      testLinkBtn.removeAttribute('aria-disabled');
+    }
+    if (shareBtn) {
+      const pageUrl = `https://f2apps.com${getLocalizedRouteForCurrentPage(CP_LOCALE)}`;
+      shareBtn.href = `https://wa.me/?text=${encodeURIComponent(M.wa.shareText(currentWaUrl, pageUrl))}`;
+      shareBtn.removeAttribute('aria-disabled');
+    }
+    if (qrDownloadBtn) qrDownloadBtn.disabled = false;
+    if (copyBtn) copyBtn.disabled = false;
+
+    renderQrToCanvas(currentWaUrl);
+    return true;
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!updateWaOutput()) {
+      phoneInput.classList.add('cp-input-error');
+      errEl.textContent = M.wa.errPhone;
+      errEl.hidden = false;
+      phoneInput.focus();
+    }
+  });
+
+  ddiSelect.addEventListener('change', updateWaOutput);
+  phoneInput.addEventListener('input', updateWaOutput);
+  msgInput.addEventListener('input', updateWaOutput);
+
+  document.querySelectorAll('[data-wa-template]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      msgInput.value = btn.dataset.waTemplate || '';
+      updateWaOutput();
+    });
+  });
+
+  if (copyBtn) {
+    copyBtn.addEventListener('click', async () => {
+      if (!currentWaUrl) {
+        phoneInput.classList.add('cp-input-error');
+        errEl.textContent = M.wa.errPhone;
+        errEl.hidden = false;
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(currentWaUrl);
+        showToast(M.wa.copied);
+      } catch {
+        showToast(M.copyErr, 'error');
+      }
+    });
+  }
+
+  if (qrDownloadBtn) {
+    qrDownloadBtn.addEventListener('click', async () => {
+      if (!currentWaUrl) return;
+      const ok = await ensureQrLib();
+      if (!ok) {
+        showToast(M.wa.qrOffline, 'error');
+        return;
+      }
+      renderQrToCanvas(currentWaUrl);
+      setTimeout(() => {
+        try {
+          const url = qrCanvas.toDataURL('image/png');
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `whatsapp-qr-${(phoneInput.value || 'link').replace(/\D/g, '')}.png`;
+          a.click();
+          showToast(M.wa.qrDownloaded);
+        } catch {
+          showToast(M.wa.qrErr, 'error');
+        }
+      }, 60);
+    });
+  }
+
+  if (clearBtn) {
+    clearBtn.addEventListener('click', () => {
+      phoneInput.value = '';
+      msgInput.value = '';
+      errEl.hidden = true;
+      phoneInput.classList.remove('cp-input-error');
+      updateWaOutput();
+    });
+  }
+
+  updateWaOutput();
+}
+
+/* ------------------------------------------------------------
+   CONVERSOR DE VALOR POR EXTENSO (PT-BR / EN / ES) PARA RECIBOS
+   ------------------------------------------------------------ */
+function numberToWords(amount, locale = 'pt') {
+  const safeVal = Math.max(0, Math.round((Number(amount) || 0) * 100));
+  const intPart = Math.floor(safeVal / 100);
+  const centsPart = safeVal % 100;
+
+  if (locale === 'en') {
+    const ones = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine',
+      'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
+    const tens = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+    const scales = ['', 'thousand', 'million', 'billion'];
+
+    function chunkEn(n) {
+      const parts = [];
+      if (n >= 100) {
+        parts.push(`${ones[Math.floor(n / 100)]} hundred`);
+        n %= 100;
+      }
+      if (n >= 20) {
+        const t = tens[Math.floor(n / 10)];
+        const u = ones[n % 10];
+        parts.push(u ? `${t}-${u}` : t);
+      } else if (n > 0) {
+        parts.push(ones[n]);
+      }
+      return parts.join(' ');
+    }
+
+    function intToEn(n) {
+      if (n === 0) return 'zero';
+      let i = 0;
+      const out = [];
+      while (n > 0) {
+        const c = n % 1000;
+        if (c > 0) {
+          out.unshift(scales[i] ? `${chunkEn(c)} ${scales[i]}` : chunkEn(c));
+        }
+        n = Math.floor(n / 1000);
+        i += 1;
+      }
+      return out.join(' ');
+    }
+
+    const currWord = intPart === 1 ? 'dollar' : 'dollars';
+    const centsWord = centsPart === 1 ? 'cent' : 'cents';
+    return centsPart > 0
+      ? `${intToEn(intPart)} ${currWord} and ${intToEn(centsPart)} ${centsWord}`
+      : `${intToEn(intPart)} ${currWord}`;
+  }
+
+  if (locale === 'es') {
+    const units = ['', 'un', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve',
+      'diez', 'once', 'doce', 'trece', 'catorce', 'quince', 'dieciséis', 'diecisiete', 'dieciocho', 'diecinueve',
+      'veinte', 'veintiún', 'veintidós', 'veintitrés', 'veinticuatro', 'veinticinco', 'veintiséis', 'veintisiete', 'veintiocho', 'veintinueve'];
+    const tens = ['', '', '', 'treinta', 'cuarenta', 'cincuenta', 'sesenta', 'setenta', 'ochenta', 'noventa'];
+    const hundreds = ['', 'ciento', 'doscientos', 'trescientos', 'cuatrocientos', 'quinientos', 'seiscientos', 'setecientos', 'ochocientos', 'novecientos'];
+
+    function chunkEs(n) {
+      if (n === 0) return '';
+      if (n === 100) return 'cien';
+      const out = [];
+      if (n >= 100) {
+        out.push(hundreds[Math.floor(n / 100)]);
+        n %= 100;
+      }
+      if (n >= 30) {
+        const t = tens[Math.floor(n / 10)];
+        const u = n % 10;
+        out.push(u > 0 ? `${t} y ${units[u]}` : t);
+      } else if (n > 0) {
+        out.push(units[n]);
+      }
+      return out.join(' ');
+    }
+
+    function intToEs(n) {
+      if (n === 0) return 'cero';
+      const millions = Math.floor(n / 1000000);
+      const thousands = Math.floor((n % 1000000) / 1000);
+      const rest = n % 1000;
+      const parts = [];
+      if (millions > 0) {
+        parts.push(millions === 1 ? 'un millón' : `${chunkEs(millions)} millones`);
+      }
+      if (thousands > 0) {
+        parts.push(thousands === 1 ? 'mil' : `${chunkEs(thousands)} mil`);
+      }
+      if (rest > 0) {
+        let r = chunkEs(rest);
+        if (rest % 10 === 1 && rest % 100 !== 11) {
+          r = r.replace(/un$/, 'uno');
+        }
+        parts.push(r);
+      }
+      return parts.join(' ');
+    }
+
+    const currWord = intPart === 1 ? 'dólar' : 'dólares';
+    const centsWord = centsPart === 1 ? 'centavo' : 'centavos';
+    return centsPart > 0
+      ? `${intToEs(intPart)} ${currWord} con ${intToEs(centsPart)} ${centsWord}`
+      : `${intToEs(intPart)} ${currWord}`;
+  }
+
+  // PT-BR
+  const unidades = ['', 'um', 'dois', 'três', 'quatro', 'cinco', 'seis', 'sete', 'oito', 'nove',
+    'dez', 'onze', 'doze', 'treze', 'quatorze', 'quinze', 'dezesseis', 'dezessete', 'dezoito', 'dezenove'];
+  const dezenas = ['', '', 'vinte', 'trinta', 'quarenta', 'cinquenta', 'sessenta', 'setenta', 'oitenta', 'noventa'];
+  const centenas = ['', 'cento', 'duzentos', 'trezentos', 'quatrocentos', 'quinhentos', 'seiscentos', 'setecentos', 'oitocentos', 'novecentos'];
+
+  function chunkPt(n) {
+    if (n === 0) return '';
+    if (n === 100) return 'cem';
+    const parts = [];
+    if (n >= 100) {
+      parts.push(centenas[Math.floor(n / 100)]);
+      n %= 100;
+    }
+    if (n >= 20) {
+      parts.push(dezenas[Math.floor(n / 10)]);
+      n %= 10;
+    }
+    if (n > 0) {
+      parts.push(unidades[n]);
+    }
+    return parts.join(' e ');
+  }
+
+  function intToPt(n) {
+    if (n === 0) return 'zero';
+    const groups = [];
+    const singulars = ['', 'mil', 'milhão', 'bilhão'];
+    const plurals = ['', 'mil', 'milhões', 'bilhões'];
+    let scale = 0;
+    while (n > 0) {
+      const c = n % 1000;
+      if (c > 0) {
+        const text = chunkPt(c);
+        if (scale === 0) {
+          groups.unshift({ val: c, text });
+        } else {
+          const suffix = c === 1 ? singulars[scale] : plurals[scale];
+          groups.unshift({ val: c, text: scale === 1 && c === 1 ? 'mil' : `${text} ${suffix}` });
+        }
+      }
+      n = Math.floor(n / 1000);
+      scale += 1;
+    }
+    if (groups.length === 1) return groups[0].text;
+    let joined = groups[0].text;
+    for (let i = 1; i < groups.length; i += 1) {
+      const g = groups[i];
+      const useE = i === groups.length - 1 && (g.val < 100 || g.val % 100 === 0);
+      joined += (useE ? ' e ' : ', ') + g.text;
+    }
+    return joined;
+  }
+
+  const realText = intPart === 0 ? '' : `${intToPt(intPart)} ${intPart === 1 ? 'real' : 'reais'}`;
+  const centText = centsPart === 0 ? '' : `${intToPt(centsPart)} ${centsPart === 1 ? 'centavo' : 'centavos'}`;
+  if (realText && centText) return `${realText} e ${centText}`;
+  if (realText) return realText;
+  if (centText) return centText;
+  return 'zero reais';
+}
+
+/* ------------------------------------------------------------
+   MICRO-APP 11: GERADOR DE RECIBO EM PDF (APENAS EM MEMÓRIA)
+   ------------------------------------------------------------ */
+function setupGeradorRecibo() {
+  const form = document.getElementById('rec-form');
+  if (!form) return;
+
+  const amountInput = document.getElementById('rec-amount');
+  const payerInput = document.getElementById('rec-payer');
+  const payerDocInput = document.getElementById('rec-payer-doc');
+  const payeeInput = document.getElementById('rec-payee');
+  const payeeDocInput = document.getElementById('rec-payee-doc');
+  const descInput = document.getElementById('rec-desc');
+  const cityInput = document.getElementById('rec-city');
+  const dateInput = document.getElementById('rec-date');
+  const paymentSelect = document.getElementById('rec-payment');
+  const numberInput = document.getElementById('rec-number');
+  const twoUpToggle = document.getElementById('rec-two-up');
+  const extensoPreview = document.getElementById('rec-extenso-preview');
+  const errEl = document.getElementById('rec-error');
+  const offlineWarnEl = document.getElementById('rec-offline-warn');
+  const generateBtn = document.getElementById('rec-generate-btn');
+  const resetBtn = document.getElementById('rec-reset-btn');
+  const waBtn = document.getElementById('rec-wa-btn');
+
+  const F2_DARK_BLUE = [23, 26, 59];
+  const F2_GREEN_MAIN = [0, 201, 167];
+  const F2_GREEN_SOFT = [127, 198, 164];
+  const F2_YELLOW_SOFT = [244, 220, 76];
+  const F2_GRAY_MUTED = [100, 116, 139];
+
+  let f2LogoCache = null;
+
+  function loadF2LogoForRecibo() {
+    if (f2LogoCache) return f2LogoCache;
+    f2LogoCache = new Promise((resolve) => {
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const cv = document.createElement('canvas');
+          cv.width = img.naturalWidth || 256;
+          cv.height = img.naturalHeight || 256;
+          cv.getContext('2d').drawImage(img, 0, 0);
+          resolve({ dataUrl: cv.toDataURL('image/png'), width: cv.width, height: cv.height });
+        } catch {
+          resolve(null);
+        }
+      };
+      img.onerror = () => resolve(null);
+      img.src = '/assets/aistudio/Branca_92f6e2e5.png';
+    });
+    return f2LogoCache;
+  }
+
+  function genRecNumber() {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    const rand = String(Math.floor(1000 + Math.random() * 9000));
+    return `REC-${y}${m}${day}-${rand}`;
+  }
+
+  function updateExtensoAndShare() {
+    const amount = parseFloat(amountInput.value);
+    if (Number.isFinite(amount) && amount > 0) {
+      const words = numberToWords(amount, CP_LOCALE);
+      extensoPreview.textContent = `${brlFormatter.format(amount)} (${words})`;
+      if (waBtn) {
+        const shareUrl = `https://f2apps.com${getLocalizedRouteForCurrentPage(CP_LOCALE)}`;
+        const msg = M.recibo.waShare(
+          (numberInput.value || '001').trim(),
+          brlFormatter.format(amount),
+          payeeInput.value.trim() || '—',
+          descInput.value.trim() || '—',
+          shareUrl
+        );
+        waBtn.href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+      }
+    } else {
+      extensoPreview.textContent = brlFormatter.format(0);
+    }
+  }
+
+  function resetReciboForm() {
+    form.reset();
+    errEl.hidden = true;
+    offlineWarnEl.hidden = true;
+    numberInput.value = genRecNumber();
+    dateInput.value = getLocalDateKey();
+    updateExtensoAndShare();
+  }
+
+  function drawReceiptCopy(doc, startY, copyH, copyLabel, data, f2Logo, qrDataUrl) {
+    const { amount, amountWords, payer, payerDoc, payee, payeeDoc, desc, city, dateStr, payment, recNum } = data;
+    const bandH = 18;
+    const steps = 40;
+    const sliceW = 190 / steps;
+    const startX = 10;
+
+    // Container outline
+    doc.setDrawColor(203, 213, 225);
+    doc.setFillColor(255, 255, 255);
+    doc.roundedRect(startX, startY, 190, copyH, 2.5, 2.5, 'FD');
+
+    // Gradient header (verde -> azul escuro F2 APPS)
+    for (let i = 0; i < steps; i += 1) {
+      const t = i / (steps - 1);
+      const r = Math.round(F2_GREEN_MAIN[0] + (F2_DARK_BLUE[0] - F2_GREEN_MAIN[0]) * t);
+      const g = Math.round(F2_GREEN_MAIN[1] + (F2_DARK_BLUE[1] - F2_GREEN_MAIN[1]) * t);
+      const b = Math.round(F2_GREEN_MAIN[2] + (F2_DARK_BLUE[2] - F2_GREEN_MAIN[2]) * t);
+      doc.setFillColor(r, g, b);
+      doc.rect(startX + i * sliceW, startY, sliceW + 0.3, bandH, 'F');
+    }
+
+    doc.setFillColor(...F2_GREEN_SOFT);
+    doc.rect(startX, startY + bandH, 125, 1.2, 'F');
+    doc.setFillColor(...F2_YELLOW_SOFT);
+    doc.rect(startX + 125, startY + bandH, 65, 1.2, 'F');
+
+    doc.setTextColor(255, 255, 255);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(13);
+    doc.text(M.recibo.docTitle, startX + 7, startY + 8.5);
+
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(8.2);
+    doc.setTextColor(230, 244, 240);
+    doc.text(`${copyLabel}  ·  Nº ${recNum}`, startX + 7, startY + 14.2);
+
+    if (f2Logo) {
+      const targetH = 10;
+      const targetW = (f2Logo.width * targetH) / f2Logo.height;
+      doc.addImage(f2Logo.dataUrl, 'PNG', startX + 190 - targetW - 6, startY + 4, targetW, targetH);
+    }
+
+    // Valor box no topo direito da área útil
+    let y = startY + bandH + 8;
+    doc.setFillColor(244, 247, 251);
+    doc.setDrawColor(...F2_DARK_BLUE);
+    doc.roundedRect(startX + 130, y - 3, 53, 14, 2, 2, 'FD');
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(12);
+    doc.setTextColor(...F2_DARK_BLUE);
+    doc.text(brlFormatter.format(amount), startX + 156.5, y + 6, { align: 'center' });
+
+    // Recebemos de
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(8.8);
+    doc.setTextColor(...F2_GRAY_MUTED);
+    doc.text(M.recibo.receivedFrom, startX + 7, y + 2);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(10.5);
+    doc.setTextColor(...F2_DARK_BLUE);
+    const payerLine = payerDoc ? `${payer} (${M.recibo.docNumPrefix} ${payerDoc})` : payer;
+    doc.text(doc.splitTextToSize(payerLine, 118), startX + 7, y + 7.5);
+
+    y += 17;
+
+    // Importância por extenso
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(8.5);
+    doc.setTextColor(...F2_GRAY_MUTED);
+    doc.text(M.recibo.sumOf, startX + 7, y);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(9.5);
+    doc.setTextColor(...F2_DARK_BLUE);
+    const wordsLines = doc.splitTextToSize(amountWords, 176);
+    doc.text(wordsLines, startX + 7, y + 5);
+
+    y += 6 + wordsLines.length * 4.5 + 3;
+
+    // Referente a
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(8.5);
+    doc.setTextColor(...F2_GRAY_MUTED);
+    doc.text(M.recibo.referentTo, startX + 7, y);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(9.5);
+    doc.setTextColor(...F2_DARK_BLUE);
+    const descLines = doc.splitTextToSize(desc, 176);
+    doc.text(descLines, startX + 7, y + 5);
+
+    y += 6 + descLines.length * 4.5 + 4;
+
+    // Forma de pagamento + Local/Data
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(8.8);
+    doc.setTextColor(...F2_GRAY_MUTED);
+    doc.text(`${M.recibo.paymentLabel} `, startX + 7, y);
+    doc.setTextColor(...F2_DARK_BLUE);
+    doc.setFont('helvetica', 'bold');
+    doc.text(payment, startX + 42, y);
+
+    const cityDateText = city ? `${city}, ${dateStr}` : dateStr;
+    doc.setFont('helvetica', 'normal');
+    doc.text(cityDateText, startX + 183, y, { align: 'right' });
+
+    // Rodapé da via (Assinatura + Emitente + QR)
+    const sigY = startY + copyH - 18;
+    doc.setDrawColor(148, 163, 184);
+    doc.line(startX + 7, sigY, startX + 95, sigY);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(8.5);
+    doc.setTextColor(...F2_DARK_BLUE);
+    const payeeLine = payeeDoc ? `${payee} · ${payeeDoc}` : payee;
+    doc.text(payeeLine, startX + 7, sigY + 4.5);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(7.5);
+    doc.setTextColor(...F2_GRAY_MUTED);
+    doc.text(M.recibo.signatureLine, startX + 7, sigY + 9);
+
+    doc.text('CaixaPrática · F2 APPS (f2apps.com)', startX + 166, sigY + 9, { align: 'right' });
+    if (qrDataUrl) {
+      doc.addImage(qrDataUrl, 'GIF', startX + 170, sigY - 5, 13, 13);
+    }
+  }
+
+  amountInput.addEventListener('input', updateExtensoAndShare);
+  payeeInput.addEventListener('input', updateExtensoAndShare);
+  descInput.addEventListener('input', updateExtensoAndShare);
+  numberInput.addEventListener('input', updateExtensoAndShare);
+
+  resetBtn.addEventListener('click', () => {
+    resetReciboForm();
+    showToast(M.orc.clearedToast);
+  });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const amount = parseFloat(amountInput.value);
+    const payer = payerInput.value.trim();
+    const payee = payeeInput.value.trim();
+    const desc = descInput.value.trim();
+
+    if (!Number.isFinite(amount) || amount <= 0) {
+      errEl.textContent = M.recibo.errAmount;
+      errEl.hidden = false;
+      return;
+    }
+    if (!payer) {
+      errEl.textContent = M.recibo.errPayer;
+      errEl.hidden = false;
+      return;
+    }
+    if (!payee) {
+      errEl.textContent = M.recibo.errPayee;
+      errEl.hidden = false;
+      return;
+    }
+    if (!desc) {
+      errEl.textContent = M.recibo.errDesc;
+      errEl.hidden = false;
+      return;
+    }
+    errEl.hidden = true;
+    offlineWarnEl.hidden = true;
+    generateBtn.disabled = true;
+    const prevLabel = generateBtn.textContent;
+    generateBtn.textContent = M.recibo.generating;
+
+    try {
+      const [_, __, f2Logo] = await Promise.all([
+        loadExternalScript('https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js'),
+        loadExternalScript('https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js').catch(() => null),
+        loadF2LogoForRecibo(),
+      ]);
+
+      if (!window.jspdf || typeof window.jspdf.jsPDF !== 'function') {
+        throw new Error('jsPDF unavailable');
+      }
+
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' });
+      let qrDataUrl = null;
+      if (typeof window.qrcode === 'function') {
+        const qr = window.qrcode(0, 'M');
+        qr.addData('https://f2apps.com/caixa-pratica/gerador-recibo');
+        qr.make();
+        qrDataUrl = qr.createDataURL(3, 1);
+      }
+
+      const rawDate = dateInput.value;
+      const dateStr = rawDate && rawDate.includes('-')
+        ? (() => {
+            const [y, m, d] = rawDate.split('-').map(Number);
+            return new Date(y, m - 1, d).toLocaleDateString(CP_INTL);
+          })()
+        : new Date().toLocaleDateString(CP_INTL);
+
+      const recData = {
+        amount,
+        amountWords: numberToWords(amount, CP_LOCALE),
+        payer,
+        payerDoc: payerDocInput.value.trim(),
+        payee,
+        payeeDoc: payeeDocInput.value.trim(),
+        desc,
+        city: cityInput.value.trim(),
+        dateStr,
+        payment: paymentSelect.value,
+        recNum: (numberInput.value || genRecNumber()).trim(),
+      };
+
+      const isTwoUp = Boolean(twoUpToggle?.checked);
+      if (isTwoUp) {
+        drawReceiptCopy(doc, 10, 128, M.recibo.copy1, recData, f2Logo, qrDataUrl);
+        doc.setDrawColor(148, 163, 184);
+        doc.setLineDashPattern([2, 2], 0);
+        doc.line(10, 148.5, 200, 148.5);
+        doc.setLineDashPattern([], 0);
+        drawReceiptCopy(doc, 159, 128, M.recibo.copy2, recData, f2Logo, qrDataUrl);
+      } else {
+        drawReceiptCopy(doc, 14, 145, M.recibo.copy1, recData, f2Logo, qrDataUrl);
+      }
+
+      const dateTag = getLocalDateKey().replace(/-/g, '');
+      doc.save(`${M.recibo.slug}-${dateTag}-${recData.recNum.toLowerCase()}.pdf`);
+      showToast(M.recibo.success);
+    } catch (err) {
+      console.error('Receipt PDF error:', err);
+      offlineWarnEl.hidden = false;
+      showToast(M.recibo.offlineErr, 'error');
+    } finally {
+      generateBtn.disabled = false;
+      generateBtn.textContent = prevLabel;
+    }
+  });
+
+  resetReciboForm();
+  if (navigator.onLine) {
+    const idleFn = window.requestIdleCallback || ((cb) => setTimeout(cb, 800));
+    idleFn(() => {
+      loadF2LogoForRecibo().catch(() => {});
+      loadExternalScript('https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js').catch(() => {});
+    });
+  }
+}
+
+/* ------------------------------------------------------------
+   MICRO-APP 12: CALCULADORA DE PREÇO DE VENDA & MARGEM (MARKUP)
+   ------------------------------------------------------------ */
+function setupMargemLucro() {
+  const form = document.getElementById('mg-form');
+  if (!form) return;
+
+  const costInput = document.getElementById('mg-cost');
+  const extraInput = document.getElementById('mg-extra');
+  const feesInput = document.getElementById('mg-fees');
+  const commInput = document.getElementById('mg-comm');
+  const marginInput = document.getElementById('mg-margin');
+  const errEl = document.getElementById('mg-error');
+  const resultBox = document.getElementById('mg-result-box');
+
+  const priceOut = document.getElementById('mg-price-out');
+  const profitOut = document.getElementById('mg-profit-out');
+  const markupMultOut = document.getElementById('mg-markup-mult');
+  const markupDivOut = document.getElementById('mg-markup-div');
+  const feesValOut = document.getElementById('mg-fees-val');
+  const totalCostOut = document.getElementById('mg-total-cost-out');
+
+  const segCost = document.getElementById('mg-seg-cost');
+  const segFees = document.getElementById('mg-seg-fees');
+  const segProfit = document.getElementById('mg-seg-profit');
+
+  const copyBtn = document.getElementById('mg-copy-btn');
+  const waBtn = document.getElementById('mg-wa-btn');
+
+  let lastSummaryText = '';
+
+  function calculateMargin() {
+    const cost = parseFloat(costInput.value);
+    const extra = extraInput.value === '' ? 0 : parseFloat(extraInput.value);
+    const fees = feesInput.value === '' ? 0 : parseFloat(feesInput.value);
+    const comm = commInput.value === '' ? 0 : parseFloat(commInput.value);
+    const desiredMargin = marginInput.value === '' ? 0 : parseFloat(marginInput.value);
+
+    if (!Number.isFinite(cost) || cost <= 0) {
+      errEl.textContent = M.margem.errCost;
+      errEl.hidden = false;
+      resultBox.hidden = true;
+      return;
+    }
+    if (
+      !Number.isFinite(extra) || extra < 0 ||
+      !Number.isFinite(fees) || fees < 0 ||
+      !Number.isFinite(comm) || comm < 0 ||
+      !Number.isFinite(desiredMargin) || desiredMargin < 0
+    ) {
+      errEl.textContent = M.margem.errNegative;
+      errEl.hidden = false;
+      resultBox.hidden = true;
+      return;
+    }
+
+    const totalPct = fees + comm + desiredMargin;
+    if (totalPct >= 100) {
+      errEl.textContent = M.margem.errMarginLimit;
+      errEl.hidden = false;
+      resultBox.hidden = true;
+      return;
+    }
+
+    errEl.hidden = true;
+    const totalCost = cost + extra;
+    const divisor = 1 - totalPct / 100;
+    const sellingPrice = totalCost / divisor;
+    const feesVal = sellingPrice * ((fees + comm) / 100);
+    const netProfit = sellingPrice * (desiredMargin / 100);
+    const markupMult = sellingPrice / totalCost;
+
+    const costSharePct = Math.max(0, (totalCost / sellingPrice) * 100);
+    const feesSharePct = Math.max(0, fees + comm);
+    const profitSharePct = Math.max(0, desiredMargin);
+
+    priceOut.textContent = brlFormatter.format(sellingPrice);
+    profitOut.textContent = brlFormatter.format(netProfit);
+    markupMultOut.textContent = `${numFormatter.format(markupMult)}x`;
+    markupDivOut.textContent = divisor.toFixed(4);
+    feesValOut.textContent = brlFormatter.format(feesVal);
+    totalCostOut.textContent = brlFormatter.format(totalCost);
+
+    if (segCost) segCost.style.width = `${costSharePct.toFixed(2)}%`;
+    if (segFees) segFees.style.width = `${feesSharePct.toFixed(2)}%`;
+    if (segProfit) segProfit.style.width = `${profitSharePct.toFixed(2)}%`;
+
+    const shareUrl = `https://f2apps.com${getLocalizedRouteForCurrentPage(CP_LOCALE)}`;
+    lastSummaryText = M.margem.shareText(
+      brlFormatter.format(sellingPrice),
+      brlFormatter.format(totalCost),
+      numFormatter.format(desiredMargin),
+      brlFormatter.format(netProfit),
+      numFormatter.format(markupMult),
+      shareUrl
+    );
+
+    if (waBtn) {
+      waBtn.href = `https://wa.me/?text=${encodeURIComponent(lastSummaryText)}`;
+    }
+    resultBox.hidden = false;
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    calculateMargin();
+  });
+
+  [costInput, extraInput, feesInput, commInput, marginInput].forEach((input) => {
+    input?.addEventListener('input', calculateMargin);
+  });
+
+  if (copyBtn) {
+    copyBtn.addEventListener('click', async () => {
+      if (!lastSummaryText) return;
+      try {
+        await navigator.clipboard.writeText(lastSummaryText);
+        showToast(M.margem.copied);
+      } catch {
+        showToast(M.copyErr, 'error');
+      }
+    });
+  }
+
+  calculateMargin();
 }
 
 /* ------------------------------------------------------------
@@ -3554,8 +4720,11 @@ if (page === 'idade') setupIdade();
 if (page === 'gerador-times') setupGeradorTimes();
 if (page === 'gerador-orcamento') setupGeradorOrcamento();
 if (page === 'calculadora-imc') setupCalculadoraImc();
+if (page === 'link-whatsapp') setupLinkWhatsapp();
+if (page === 'gerador-recibo') setupGeradorRecibo();
+if (page === 'margem-lucro') setupMargemLucro();
 
-// Os 3 novos apps são 100% em memória e NÃO inicializam nem gravam no PGlite.
+// Os apps 100% em memória NÃO inicializam nem gravam no PGlite.
 const PGLITE_PAGES = new Set([
   'hub',
   'rateio',

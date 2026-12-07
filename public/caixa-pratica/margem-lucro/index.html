@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculadora de Preço de Venda, Margem de Lucro e Markup Grátis | CaixaPrática</title>
+    <meta
+      name="description"
+      content="Calcule o preço ideal de venda considerando custo do produto, taxas, impostos, comissão e margem de lucro líquido real. Veja o Markup divisor e multiplicador grátis."
+    />
+    <link rel="canonical" href="https://f2apps.com/caixa-pratica/margem-lucro" />
+    <link rel="alternate" hreflang="pt-BR" href="https://f2apps.com/caixa-pratica/margem-lucro" />
+    <link rel="alternate" hreflang="en" href="https://f2apps.com/en/caixa-pratica/margem-lucro" />
+    <link rel="alternate" hreflang="es" href="https://f2apps.com/es/caixa-pratica/margem-lucro" />
+    <link rel="alternate" hreflang="x-default" href="https://f2apps.com/caixa-pratica/margem-lucro" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:locale:alternate" content="es_ES" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CaixaPrática — F2APPS" />
+    <meta property="og:title" content="Calculadora de Preço de Venda, Margem e Markup Grátis | CaixaPrática" />
+    <meta
+      property="og:description"
+      content="Descubra quanto cobrar para não perder dinheiro com taxas de marketplace, cartão, impostos e comissão. 100% online e privado."
+    />
+    <meta property="og:url" content="https://f2apps.com/caixa-pratica/margem-lucro" />
+    <meta property="og:image" content="https://f2apps.com/og/caixa-pratica-margem-lucro.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Calculadora de Preço de Venda, Margem e Markup | CaixaPrática" />
+    <meta
+      name="twitter:description"
+      content="Calcule preço de venda ideal, lucro líquido por unidade e Markup multiplicador sem planilhas."
+    />
+    <meta name="twitter:image" content="https://f2apps.com/og/caixa-pratica-margem-lucro.png" />
+    <meta name="theme-color" content="#00C9A7" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="CaixaPrática" />
+    <link rel="manifest" href="/caixa-pratica/manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="/caixa-pratica/icon.svg" />
+    <script>(function(){try{var t=localStorage.getItem('cp-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.cpTheme=t;}}catch(e){}})();</script>
+    <link rel="stylesheet" href="/caixa-pratica/styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Calculadora de Preço de Venda & Margem — CaixaPrática",
+            "url": "https://f2apps.com/caixa-pratica/margem-lucro",
+            "applicationCategory": "FinanceApplication",
+            "operatingSystem": "All",
+            "browserRequirements": "Funciona 100% offline no navegador sem gravar dados.",
+            "inLanguage": "pt-BR",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "BRL"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Como calcular o preço de venda pela margem de lucro e markup?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Some todos os percentuais sobre a venda (impostos, taxas de cartão/marketplace, comissão e margem de lucro desejada), subtraia de 100% para achar o divisor e divida o custo total por esse fator: Preço = Custo Total ÷ [1 - ((Taxas + Comissão + Margem) ÷ 100)]."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Por que aplicar 30% em cima do custo não dá 30% de margem real?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Porque taxas, impostos e margem são calculados sobre o preço final de venda, e não sobre o custo. Um produto de R$ 100 vendido a R$ 130 (markup 1,30x) gera 23,07% de margem bruta antes das taxas."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "F2APPS", "item": "https://f2apps.com/" },
+              { "@type": "ListItem", "position": 2, "name": "CaixaPrática", "item": "https://f2apps.com/caixa-pratica" },
+              { "@type": "ListItem", "position": 3, "name": "Preço de Venda & Margem", "item": "https://f2apps.com/caixa-pratica/margem-lucro" }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+
+  <body data-cp-page="margem-lucro">
+    <header class="cp-topbar">
+      <div class="cp-topbar-inner">
+        <div class="cp-topbar-left">
+          <a href="/caixa-pratica/" class="cp-back-btn" aria-label="Voltar para o hub CaixaPrática">← Voltar</a>
+          <a href="/caixa-pratica/" class="cp-brand-tag">CaixaPrática</a>
+        </div>
+        <div class="cp-topbar-right">
+          <div id="cp-lang-switch" class="cp-lang-switch" role="group" aria-label="Idioma">
+            <a class="cp-lang-link" href="/caixa-pratica/margem-lucro/" hreflang="pt-BR" lang="pt-BR" title="Português" aria-current="page">PT</a>
+            <a class="cp-lang-link" href="/en/caixa-pratica/margem-lucro/" hreflang="en" lang="en" title="English">EN</a>
+            <a class="cp-lang-link" href="/es/caixa-pratica/margem-lucro/" hreflang="es" lang="es" title="Español">ES</a>
+          </div>
+          <span id="network-status" class="cp-status-indicator" data-online="true" aria-live="polite">Online</span>
+          <button id="btn-install-pwa" type="button" class="cp-install-btn" hidden>Instalar app</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="cp-container">
+      <nav aria-label="Breadcrumb" class="cp-breadcrumb">
+        <a href="/">F2APPS</a>
+        <span aria-hidden="true">›</span>
+        <a href="/caixa-pratica/">CaixaPrática</a>
+        <span aria-hidden="true">›</span>
+        <span aria-current="page">Preço de venda &amp; margem (Markup)</span>
+      </nav>
+
+      <section class="cp-view cp-panel">
+        <div class="cp-privacy-banner" role="note">
+          <span>🔒 Este app não salva nada. Seus custos e margens ficam apenas na memória desta aba.</span>
+          <span class="cp-privacy-seal">🔒 100% local — nenhum dado sai do seu dispositivo</span>
+        </div>
+
+        <div class="cp-panel-header">
+          <span class="cp-app-icon" aria-hidden="true">🏷️</span>
+          <div>
+            <h1>Calculadora de Preço de Venda &amp; Margem</h1>
+            <p>Encontre o preço ideal pelo método Markup considerando taxas, impostos, comissão e lucro real</p>
+          </div>
+        </div>
+
+        <form id="mg-form" novalidate>
+          <div class="cp-form-grid cols-2">
+            <div class="cp-field">
+              <label for="mg-cost" class="cp-label">Custo do produto / serviço (R$) *</label>
+              <input id="mg-cost" type="number" min="0.01" step="0.01" inputmode="decimal" value="100" class="cp-input" required />
+            </div>
+            <div class="cp-field">
+              <label for="mg-extra" class="cp-label">Embalagem, frete ou custo extra (R$)</label>
+              <input id="mg-extra" type="number" min="0" step="0.01" inputmode="decimal" value="10" class="cp-input" />
+            </div>
+          </div>
+
+          <div class="cp-form-grid cols-3" style="margin-top: 16px;">
+            <div class="cp-field">
+              <label for="mg-fees" class="cp-label">Impostos + taxa cartão / marketplace (%)</label>
+              <input id="mg-fees" type="number" min="0" max="99" step="0.1" inputmode="decimal" value="14" class="cp-input" />
+            </div>
+            <div class="cp-field">
+              <label for="mg-comm" class="cp-label">Comissão de vendas (%)</label>
+              <input id="mg-comm" type="number" min="0" max="99" step="0.1" inputmode="decimal" value="5" class="cp-input" />
+            </div>
+            <div class="cp-field">
+              <label for="mg-margin" class="cp-label">Margem de lucro líquido desejada (%)</label>
+              <input id="mg-margin" type="number" min="0" max="99" step="0.1" inputmode="decimal" value="25" class="cp-input" />
+            </div>
+          </div>
+
+          <p id="mg-error" class="cp-error-msg" role="alert" hidden></p>
+
+          <div class="cp-result-box" id="mg-result-box" aria-live="polite">
+            <span class="cp-result-main-label">Preço ideal de venda</span>
+            <p class="cp-result-main-value" id="mg-price-out">R$ 196,43</p>
+
+            <div class="cp-metrics-grid">
+              <div class="cp-metric-card">
+                <span>Lucro líquido por venda</span>
+                <strong id="mg-profit-out" style="color: var(--cp-accent);">R$ 49,11</strong>
+              </div>
+              <div class="cp-metric-card">
+                <span>Custo total unitário</span>
+                <strong id="mg-total-cost-out">R$ 110,00</strong>
+              </div>
+              <div class="cp-metric-card">
+                <span>Impostos + comissão</span>
+                <strong id="mg-fees-val">R$ 37,32</strong>
+              </div>
+              <div class="cp-metric-card">
+                <span>Markup multiplicador</span>
+                <strong id="mg-markup-mult">1,79x</strong>
+              </div>
+              <div class="cp-metric-card">
+                <span>Markup divisor</span>
+                <strong id="mg-markup-div">0.5600</strong>
+              </div>
+            </div>
+
+            <div class="cp-margin-bar-wrap">
+              <div class="cp-margin-bar" role="img" aria-label="Composição percentual do preço de venda">
+                <div id="mg-seg-cost" class="cp-margin-seg-cost" style="width: 56%;"></div>
+                <div id="mg-seg-fees" class="cp-margin-seg-fees" style="width: 19%;"></div>
+                <div id="mg-seg-profit" class="cp-margin-seg-profit" style="width: 25%;"></div>
+              </div>
+              <div class="cp-margin-legend">
+                <span class="cp-margin-legend-item"><span class="cp-margin-swatch" style="background: #64748b;"></span>Custo total</span>
+                <span class="cp-margin-legend-item"><span class="cp-margin-swatch" style="background: #f59e0b;"></span>Taxas e comissões</span>
+                <span class="cp-margin-legend-item"><span class="cp-margin-swatch" style="background: #00c9a7;"></span>Lucro líquido</span>
+              </div>
+            </div>
+
+            <div class="cp-btn-row" style="margin-top: 18px;">
+              <button id="mg-copy-btn" type="button" class="cp-primary-btn">📋 Copiar resumo</button>
+              <a id="mg-wa-btn" href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="cp-whatsapp-btn">📲 Enviar no WhatsApp</a>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <article class="cp-seo-section">
+        <h2>Diferença entre Margem de Lucro e Markup</h2>
+        <p>
+          O maior erro na precificação de produtos e serviços é somar um percentual direto em cima do custo.
+          Como as taxas da maquininha, marketplace, nota fiscal e comissão incidem sobre o <strong>preço final</strong>,
+          a calculadora usa a fórmula oficial do <strong>Markup Divisor</strong>:
+          <span class="cp-formula">Preço = Custo Total ÷ [1 − (Taxas% + Comissão% + Margem%)]</span>.
+        </p>
+
+        <h2>Perguntas frequentes</h2>
+        <div class="cp-faq-list">
+          <details class="cp-faq-item">
+            <summary>Como usar o Markup multiplicador em outros produtos?</summary>
+            <p>Quando seus percentuais de imposto, taxa e margem desejada forem os mesmos para toda uma linha de produtos, basta multiplicar o custo de qualquer item pelo valor de 'Markup multiplicador' exibido no card.</p>
+          </details>
+          <details class="cp-faq-item">
+            <summary>Posso calcular comissão de vendedores junto com o preço?</summary>
+            <p>Sim. Informe o percentual de comissão no campo dedicado ou use nossa microferramenta específica CalculaComissão para conferir a premiação mensal da equipe.</p>
+          </details>
+        </div>
+
+        <div class="cp-related-box">
+          <h2>Outras ferramentas do CaixaPrática</h2>
+          <div class="cp-related-grid">
+            <a href="/caixa-pratica/calcula-comissao/" class="cp-related-link">
+              <strong>💼 CalculaComissão</strong>
+              <span>Calcule comissões de vendas e bônus de meta.</span>
+            </a>
+            <a href="/caixa-pratica/gerador-orcamento/" class="cp-related-link">
+              <strong>📄 Gerador de orçamento PDF</strong>
+              <span>Transforme seus preços calculados em orçamento PDF A4.</span>
+            </a>
+            <a href="/caixa-pratica/" class="cp-related-link">
+              <strong>🧰 Ver todas as ferramentas</strong>
+              <span>Voltar ao hub completo do CaixaPrática.</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <footer class="cp-footer">
+        <span>CaixaPrática · F2APPS</span>
+        <div class="cp-btn-row">
+          <a href="/caixa-pratica/">Hub CaixaPrática</a>
+          <a href="/">Site F2APPS</a>
+        </div>
+      </footer>
+    </main>
+
+    <div id="toast-stack" class="cp-toast-stack" aria-live="polite"></div>
+
+    <div id="ios-install-modal" class="cp-modal-backdrop" hidden>
+      <div class="cp-modal" role="dialog" aria-modal="true" aria-labelledby="ios-modal-title">
+        <h3 id="ios-modal-title" style="margin: 0 0 8px; font-size: 1.1rem;">Instalar no iPhone / iPad</h3>
+        <p style="margin: 0 0 14px; font-size: 0.9rem; color: var(--cp-muted);">
+          1. Toque no botão <strong>Compartilhar</strong> na barra do Safari.<br />
+          2. Role até <strong>Adicionar à Tela de Início</strong> e confirme.
+        </p>
+        <button id="ios-modal-close" type="button" class="cp-primary-btn" style="width: 100%;">Entendi</button>
+      </div>
+    </div>
+
+    <script type="module" src="/caixa-pratica/app.js"></script>
+  </body>
+</html>

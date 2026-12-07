@@ -116,6 +116,86 @@
       "destination": "/caixa-pratica/calcula-comissao/index.html"
     },
     {
+      "source": "/caixa-pratica/link-whatsapp",
+      "destination": "/caixa-pratica/link-whatsapp/index.html"
+    },
+    {
+      "source": "/caixa-pratica/link-whatsapp/",
+      "destination": "/caixa-pratica/link-whatsapp/index.html"
+    },
+    {
+      "source": "/caixa-pratica/gerador-recibo",
+      "destination": "/caixa-pratica/gerador-recibo/index.html"
+    },
+    {
+      "source": "/caixa-pratica/gerador-recibo/",
+      "destination": "/caixa-pratica/gerador-recibo/index.html"
+    },
+    {
+      "source": "/caixa-pratica/margem-lucro",
+      "destination": "/caixa-pratica/margem-lucro/index.html"
+    },
+    {
+      "source": "/caixa-pratica/margem-lucro/",
+      "destination": "/caixa-pratica/margem-lucro/index.html"
+    },
+    {
+      "source": "/caixa-pratica/orcamento-eletricista",
+      "destination": "/caixa-pratica/orcamento-eletricista/index.html"
+    },
+    {
+      "source": "/caixa-pratica/orcamento-eletricista/",
+      "destination": "/caixa-pratica/orcamento-eletricista/index.html"
+    },
+    {
+      "source": "/caixa-pratica/orcamento-designer",
+      "destination": "/caixa-pratica/orcamento-designer/index.html"
+    },
+    {
+      "source": "/caixa-pratica/orcamento-designer/",
+      "destination": "/caixa-pratica/orcamento-designer/index.html"
+    },
+    {
+      "source": "/caixa-pratica/orcamento-social-media",
+      "destination": "/caixa-pratica/orcamento-social-media/index.html"
+    },
+    {
+      "source": "/caixa-pratica/orcamento-social-media/",
+      "destination": "/caixa-pratica/orcamento-social-media/index.html"
+    },
+    {
+      "source": "/caixa-pratica/orcamento-prestador-servico",
+      "destination": "/caixa-pratica/orcamento-prestador-servico/index.html"
+    },
+    {
+      "source": "/caixa-pratica/orcamento-prestador-servico/",
+      "destination": "/caixa-pratica/orcamento-prestador-servico/index.html"
+    },
+    {
+      "source": "/solucoes/whatsapp-clinicas",
+      "destination": "/solucoes/whatsapp-clinicas/index.html"
+    },
+    {
+      "source": "/solucoes/whatsapp-clinicas/",
+      "destination": "/solucoes/whatsapp-clinicas/index.html"
+    },
+    {
+      "source": "/solucoes/whatsapp-imobiliarias",
+      "destination": "/solucoes/whatsapp-imobiliarias/index.html"
+    },
+    {
+      "source": "/solucoes/whatsapp-imobiliarias/",
+      "destination": "/solucoes/whatsapp-imobiliarias/index.html"
+    },
+    {
+      "source": "/solucoes/whatsapp-prestadores",
+      "destination": "/solucoes/whatsapp-prestadores/index.html"
+    },
+    {
+      "source": "/solucoes/whatsapp-prestadores/",
+      "destination": "/solucoes/whatsapp-prestadores/index.html"
+    },
+    {
       "source": "/caixa-pratica/guias",
       "destination": "/caixa-pratica/guias/index.html"
     },
@@ -308,6 +388,86 @@
       "destination": "/en/caixa-pratica/calcula-comissao/index.html"
     },
     {
+      "source": "/en/caixa-pratica/link-whatsapp",
+      "destination": "/en/caixa-pratica/link-whatsapp/index.html"
+    },
+    {
+      "source": "/en/caixa-pratica/link-whatsapp/",
+      "destination": "/en/caixa-pratica/link-whatsapp/index.html"
+    },
+    {
+      "source": "/en/caixa-pratica/gerador-recibo",
+      "destination": "/en/caixa-pratica/gerador-recibo/index.html"
+    },
+    {
+      "source": "/en/caixa-pratica/gerador-recibo/",
+      "destination": "/en/caixa-pratica/gerador-recibo/index.html"
+    },
+    {
+      "source": "/en/caixa-pratica/margem-lucro",
+      "destination": "/en/caixa-pratica/margem-lucro/index.html"
+    },
+    {
+      "source": "/en/caixa-pratica/margem-lucro/",
+      "destination": "/en/caixa-pratica/margem-lucro/index.html"
+    },
+    {
+      "source": "/en/caixa-pratica/orcamento-eletricista",
+      "destination": "/en/caixa-pratica/orcamento-eletricista/index.html"
+    },
+    {
+      "source": "/en/caixa-pratica/orcamento-eletricista/",
+      "destination": "/en/caixa-pratica/orcamento-eletricista/index.html"
+    },
+    {
+      "source": "/en/caixa-pratica/orcamento-designer",
+      "destination": "/en/caixa-pratica/orcamento-designer/index.html"
+    },
+    {
+      "source": "/en/caixa-pratica/orcamento-designer/",
+      "destination": "/en/caixa-pratica/orcamento-designer/index.html"
+    },
+    {
+      "source": "/en/caixa-pratica/orcamento-social-media",
+      "destination": "/en/caixa-pratica/orcamento-social-media/index.html"
+    },
+    {
+      "source": "/en/caixa-pratica/orcamento-social-media/",
+      "destination": "/en/caixa-pratica/orcamento-social-media/index.html"
+    },
+    {
+      "source": "/en/caixa-pratica/orcamento-prestador-servico",
+      "destination": "/en/caixa-pratica/orcamento-prestador-servico/index.html"
+    },
+    {
+      "source": "/en/caixa-pratica/orcamento-prestador-servico/",
+      "destination": "/en/caixa-pratica/orcamento-prestador-servico/index.html"
+    },
+    {
+      "source": "/en/solucoes/whatsapp-clinicas",
+      "destination": "/en/solucoes/whatsapp-clinicas/index.html"
+    },
+    {
+      "source": "/en/solucoes/whatsapp-clinicas/",
+      "destination": "/en/solucoes/whatsapp-clinicas/index.html"
+    },
+    {
+      "source": "/en/solucoes/whatsapp-imobiliarias",
+      "destination": "/en/solucoes/whatsapp-imobiliarias/index.html"
+    },
+    {
+      "source": "/en/solucoes/whatsapp-imobiliarias/",
+      "destination": "/en/solucoes/whatsapp-imobiliarias/index.html"
+    },
+    {
+      "source": "/en/solucoes/whatsapp-prestadores",
+      "destination": "/en/solucoes/whatsapp-prestadores/index.html"
+    },
+    {
+      "source": "/en/solucoes/whatsapp-prestadores/",
+      "destination": "/en/solucoes/whatsapp-prestadores/index.html"
+    },
+    {
       "source": "/en/caixa-pratica/guias",
       "destination": "/en/caixa-pratica/guias/index.html"
     },
@@ -484,6 +644,86 @@
       "destination": "/es/caixa-pratica/calcula-comissao/index.html"
     },
     {
+      "source": "/es/caixa-pratica/link-whatsapp",
+      "destination": "/es/caixa-pratica/link-whatsapp/index.html"
+    },
+    {
+      "source": "/es/caixa-pratica/link-whatsapp/",
+      "destination": "/es/caixa-pratica/link-whatsapp/index.html"
+    },
+    {
+      "source": "/es/caixa-pratica/gerador-recibo",
+      "destination": "/es/caixa-pratica/gerador-recibo/index.html"
+    },
+    {
+      "source": "/es/caixa-pratica/gerador-recibo/",
+      "destination": "/es/caixa-pratica/gerador-recibo/index.html"
+    },
+    {
+      "source": "/es/caixa-pratica/margem-lucro",
+      "destination": "/es/caixa-pratica/margem-lucro/index.html"
+    },
+    {
+      "source": "/es/caixa-pratica/margem-lucro/",
+      "destination": "/es/caixa-pratica/margem-lucro/index.html"
+    },
+    {
+      "source": "/es/caixa-pratica/orcamento-eletricista",
+      "destination": "/es/caixa-pratica/orcamento-eletricista/index.html"
+    },
+    {
+      "source": "/es/caixa-pratica/orcamento-eletricista/",
+      "destination": "/es/caixa-pratica/orcamento-eletricista/index.html"
+    },
+    {
+      "source": "/es/caixa-pratica/orcamento-designer",
+      "destination": "/es/caixa-pratica/orcamento-designer/index.html"
+    },
+    {
+      "source": "/es/caixa-pratica/orcamento-designer/",
+      "destination": "/es/caixa-pratica/orcamento-designer/index.html"
+    },
+    {
+      "source": "/es/caixa-pratica/orcamento-social-media",
+      "destination": "/es/caixa-pratica/orcamento-social-media/index.html"
+    },
+    {
+      "source": "/es/caixa-pratica/orcamento-social-media/",
+      "destination": "/es/caixa-pratica/orcamento-social-media/index.html"
+    },
+    {
+      "source": "/es/caixa-pratica/orcamento-prestador-servico",
+      "destination": "/es/caixa-pratica/orcamento-prestador-servico/index.html"
+    },
+    {
+      "source": "/es/caixa-pratica/orcamento-prestador-servico/",
+      "destination": "/es/caixa-pratica/orcamento-prestador-servico/index.html"
+    },
+    {
+      "source": "/es/solucoes/whatsapp-clinicas",
+      "destination": "/es/solucoes/whatsapp-clinicas/index.html"
+    },
+    {
+      "source": "/es/solucoes/whatsapp-clinicas/",
+      "destination": "/es/solucoes/whatsapp-clinicas/index.html"
+    },
+    {
+      "source": "/es/solucoes/whatsapp-imobiliarias",
+      "destination": "/es/solucoes/whatsapp-imobiliarias/index.html"
+    },
+    {
+      "source": "/es/solucoes/whatsapp-imobiliarias/",
+      "destination": "/es/solucoes/whatsapp-imobiliarias/index.html"
+    },
+    {
+      "source": "/es/solucoes/whatsapp-prestadores",
+      "destination": "/es/solucoes/whatsapp-prestadores/index.html"
+    },
+    {
+      "source": "/es/solucoes/whatsapp-prestadores/",
+      "destination": "/es/solucoes/whatsapp-prestadores/index.html"
+    },
+    {
       "source": "/es/caixa-pratica/guias",
       "destination": "/es/caixa-pratica/guias/index.html"
     },
@@ -572,7 +812,7 @@
       "destination": "/es/caixa-pratica/guias/ferramentas-privadas-offline/index.html"
     },
     {
-      "source": "/((?!caixa-pratica|en/|es/|en$|es$|assets|sitemap\\.xml|robots\\.txt|favicon\\.ico|favicon-.*\\.png|apple-touch-icon\\.png).*)",
+      "source": "/((?!caixa-pratica|solucoes|og/|en/|es/|en$|es$|assets|sitemap\\.xml|robots\\.txt|favicon\\.ico|favicon-.*\\.png|apple-touch-icon\\.png).*)",
       "destination": "/index.html"
     }
   ]

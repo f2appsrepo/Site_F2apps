@@ -22,7 +22,8 @@ export default defineConfig(() => {
               urlPath === '/es' ||
               urlPath.startsWith('/en/') ||
               urlPath.startsWith('/es/') ||
-              urlPath.startsWith('/caixa-pratica');
+              urlPath.startsWith('/caixa-pratica') ||
+              urlPath.startsWith('/solucoes');
             if (!isTrackedRoute) {
               return next();
             }
@@ -68,7 +69,8 @@ export default defineConfig(() => {
               urlPath === '/es' ||
               urlPath.startsWith('/en/') ||
               urlPath.startsWith('/es/') ||
-              urlPath.startsWith('/caixa-pratica');
+              urlPath.startsWith('/caixa-pratica') ||
+              urlPath.startsWith('/solucoes');
             if (!isTrackedRoute) {
               return next();
             }

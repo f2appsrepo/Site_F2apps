@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gerador de Recibo de Pagamento em PDF Grátis (Com Valor por Extenso) | CaixaPrática</title>
+    <meta
+      name="description"
+      content="Emita recibos simples ou em 2 vias em PDF A4 com preenchimento automático do valor por extenso. Grátis, sem cadastro, funciona offline e 100% no navegador."
+    />
+    <link rel="canonical" href="https://f2apps.com/caixa-pratica/gerador-recibo" />
+    <link rel="alternate" hreflang="pt-BR" href="https://f2apps.com/caixa-pratica/gerador-recibo" />
+    <link rel="alternate" hreflang="en" href="https://f2apps.com/en/caixa-pratica/gerador-recibo" />
+    <link rel="alternate" hreflang="es" href="https://f2apps.com/es/caixa-pratica/gerador-recibo" />
+    <link rel="alternate" hreflang="x-default" href="https://f2apps.com/caixa-pratica/gerador-recibo" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:locale:alternate" content="es_ES" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CaixaPrática — F2APPS" />
+    <meta property="og:title" content="Gerador de Recibo em PDF Grátis com Valor por Extenso | CaixaPrática" />
+    <meta
+      property="og:description"
+      content="Crie recibos de pagamento profissionais em 1 ou 2 vias na mesma folha A4, com valor por extenso automático e zero envio de dados."
+    />
+    <meta property="og:url" content="https://f2apps.com/caixa-pratica/gerador-recibo" />
+    <meta property="og:image" content="https://f2apps.com/og/caixa-pratica-gerador-recibo.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Gerador de Recibo em PDF Grátis | CaixaPrática" />
+    <meta
+      name="twitter:description"
+      content="Emita recibos em PDF A4 em 1 ou 2 vias com valor por extenso automático direto do celular."
+    />
+    <meta name="twitter:image" content="https://f2apps.com/og/caixa-pratica-gerador-recibo.png" />
+    <meta name="theme-color" content="#00C9A7" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="CaixaPrática" />
+    <link rel="manifest" href="/caixa-pratica/manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="/caixa-pratica/icon.svg" />
+    <script>(function(){try{var t=localStorage.getItem('cp-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.cpTheme=t;}}catch(e){}})();</script>
+    <link rel="stylesheet" href="/caixa-pratica/styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Gerador de Recibo em PDF — CaixaPrática",
+            "url": "https://f2apps.com/caixa-pratica/gerador-recibo",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "All",
+            "browserRequirements": "Gera PDF localmente no navegador sem salvar dados.",
+            "inLanguage": "pt-BR",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "BRL"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "O recibo em PDF já preenche o valor por extenso sozinho?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Sim. Assim que você digita o valor numérico, o CaixaPrática converte automaticamente para o texto por extenso em reais e centavos e imprime no documento PDF."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Posso gerar 2 vias na mesma folha A4 para imprimir?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Sim. Deixe marcada a opção 'Imprimir em 2 vias por folha A4' para gerar a 1ª via do cliente e a 2ª via do emitente com linha pontilhada de corte."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "F2APPS", "item": "https://f2apps.com/" },
+              { "@type": "ListItem", "position": 2, "name": "CaixaPrática", "item": "https://f2apps.com/caixa-pratica" },
+              { "@type": "ListItem", "position": 3, "name": "Gerador de Recibo em PDF", "item": "https://f2apps.com/caixa-pratica/gerador-recibo" }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+
+  <body data-cp-page="gerador-recibo">
+    <header class="cp-topbar">
+      <div class="cp-topbar-inner">
+        <div class="cp-topbar-left">
+          <a href="/caixa-pratica/" class="cp-back-btn" aria-label="Voltar para o hub CaixaPrática">← Voltar</a>
+          <a href="/caixa-pratica/" class="cp-brand-tag">CaixaPrática</a>
+        </div>
+        <div class="cp-topbar-right">
+          <div id="cp-lang-switch" class="cp-lang-switch" role="group" aria-label="Idioma">
+            <a class="cp-lang-link" href="/caixa-pratica/gerador-recibo/" hreflang="pt-BR" lang="pt-BR" title="Português" aria-current="page">PT</a>
+            <a class="cp-lang-link" href="/en/caixa-pratica/gerador-recibo/" hreflang="en" lang="en" title="English">EN</a>
+            <a class="cp-lang-link" href="/es/caixa-pratica/gerador-recibo/" hreflang="es" lang="es" title="Español">ES</a>
+          </div>
+          <span id="network-status" class="cp-status-indicator" data-online="true" aria-live="polite">Online</span>
+          <button id="btn-install-pwa" type="button" class="cp-install-btn" hidden>Instalar app</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="cp-container">
+      <nav aria-label="Breadcrumb" class="cp-breadcrumb">
+        <a href="/">F2APPS</a>
+        <span aria-hidden="true">›</span>
+        <a href="/caixa-pratica/">CaixaPrática</a>
+        <span aria-hidden="true">›</span>
+        <span aria-current="page">Gerador de Recibo em PDF</span>
+      </nav>
+
+      <section class="cp-view cp-panel">
+        <div class="cp-privacy-banner" role="note">
+          <span>🔒 Este app não salva nada. Os dados do recibo existem só enquanto esta tela estiver aberta.</span>
+          <span class="cp-privacy-seal">🔒 100% local — nenhum dado sai do seu dispositivo</span>
+        </div>
+
+        <div class="cp-panel-header">
+          <span class="cp-app-icon" aria-hidden="true">🧾</span>
+          <div>
+            <h1>Gerador de Recibo em PDF</h1>
+            <p>Comprovante profissional A4 com valor por extenso automático e opção de 1 ou 2 vias</p>
+          </div>
+        </div>
+
+        <form id="rec-form" novalidate>
+          <div class="cp-form-grid cols-3">
+            <div class="cp-field">
+              <label for="rec-amount" class="cp-label">Valor recebido (R$) *</label>
+              <input id="rec-amount" type="number" min="0.01" step="0.01" inputmode="decimal" value="450" class="cp-input" required />
+            </div>
+            <div class="cp-field">
+              <label for="rec-number" class="cp-label">Número do recibo</label>
+              <input id="rec-number" type="text" class="cp-input" />
+            </div>
+            <div class="cp-field">
+              <label for="rec-date" class="cp-label">Data</label>
+              <input id="rec-date" type="date" class="cp-input" />
+            </div>
+          </div>
+
+          <div class="cp-orcamento-summary" style="margin-top: 14px;" aria-live="polite">
+            <span style="font-size: 0.78rem; color: var(--cp-muted); font-weight: 600;">Valor por extenso automático</span>
+            <strong id="rec-extenso-preview" style="font-size: 0.96rem; color: var(--cp-accent);">R$ 450,00</strong>
+          </div>
+
+          <div class="cp-form-grid cols-2" style="margin-top: 18px;">
+            <div class="cp-field">
+              <label for="rec-payer" class="cp-label">Recebi de (Pagador / Cliente) *</label>
+              <input id="rec-payer" type="text" placeholder="Ex.: Mariana Oliveira" class="cp-input" required />
+            </div>
+            <div class="cp-field">
+              <label for="rec-payer-doc" class="cp-label">CPF/CNPJ do pagador (opcional)</label>
+              <input id="rec-payer-doc" type="text" placeholder="000.000.000-00" class="cp-input" />
+            </div>
+
+            <div class="cp-field">
+              <label for="rec-payee" class="cp-label">Emitente (Seu nome ou empresa) *</label>
+              <input id="rec-payee" type="text" placeholder="Ex.: Carlos Manutenção ME" class="cp-input" required />
+            </div>
+            <div class="cp-field">
+              <label for="rec-payee-doc" class="cp-label">CPF/CNPJ do emitente (opcional)</label>
+              <input id="rec-payee-doc" type="text" placeholder="00.000.000/0001-00" class="cp-input" />
+            </div>
+          </div>
+
+          <div class="cp-field" style="margin-top: 16px;">
+            <label for="rec-desc" class="cp-label">Referente a (descrição do produto, item ou serviço) *</label>
+            <textarea
+              id="rec-desc"
+              class="cp-textarea"
+              placeholder="Ex.: Serviço de manutenção preventiva e troca de componentes conforme orçamento."
+              required
+            ></textarea>
+          </div>
+
+          <div class="cp-form-grid cols-2" style="margin-top: 16px;">
+            <div class="cp-field">
+              <label for="rec-city" class="cp-label">Cidade (opcional)</label>
+              <input id="rec-city" type="text" placeholder="São Paulo - SP" class="cp-input" />
+            </div>
+            <div class="cp-field">
+              <label for="rec-payment" class="cp-label">Forma de pagamento</label>
+              <select id="rec-payment" class="cp-select">
+                <option value="Pix">Pix</option>
+                <option value="Dinheiro">Dinheiro</option>
+                <option value="Transferência">Transferência</option>
+                <option value="Cartão de Crédito">Cartão de Crédito</option>
+                <option value="Cartão de Débito">Cartão de Débito</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="cp-toggle-row" style="margin-top: 16px;">
+            <div>
+              <label for="rec-two-up" class="cp-label" style="cursor: pointer;">Imprimir em 2 vias na mesma folha A4</label>
+              <div style="font-size: 0.78rem; color: var(--cp-muted);">
+                Gera a 1ª via do cliente em cima e a 2ª via do emitente embaixo com linha de corte
+              </div>
+            </div>
+            <label class="cp-switch" aria-label="Gerar 2 vias na mesma folha A4">
+              <input id="rec-two-up" type="checkbox" checked />
+              <span class="cp-slider"></span>
+            </label>
+          </div>
+
+          <p id="rec-error" class="cp-error-msg" role="alert" hidden></p>
+
+          <div id="rec-offline-warn" class="cp-warn-banner" role="alert" hidden>
+            Conecte-se à internet uma vez para baixar o motor de PDF. Depois disso, funciona offline.
+          </div>
+
+          <div class="cp-btn-row" style="margin-top: 20px;">
+            <button id="rec-generate-btn" type="submit" class="cp-gradient-btn cp-orcamento-generate-btn" style="flex: 1; min-width: 220px;">
+              🧾 Gerar Recibo em PDF
+            </button>
+            <a id="rec-wa-btn" href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="cp-whatsapp-btn">📲 Resumo no WhatsApp</a>
+            <button id="rec-reset-btn" type="button" class="cp-secondary-btn">🔄 Limpar</button>
+          </div>
+        </form>
+      </section>
+
+      <article class="cp-seo-section">
+        <h2>Como emitir recibo profissional para autônomos e MEI</h2>
+        <p>
+          Prestadores de serviço, aluguéis entre particulares, autônomos e pequenos negócios precisam comprovar
+          pagamentos recebidos via Pix, dinheiro ou transferência. Este gerador monta um <strong>recibo A4 em PDF</strong>
+          com identificação completa, numeração sequencial, linha de assinatura e valor escrito por extenso.
+        </p>
+
+        <h2>Perguntas frequentes</h2>
+        <div class="cp-faq-list">
+          <details class="cp-faq-item">
+            <summary>Qual a diferença entre recibo e nota fiscal?</summary>
+            <p>O recibo comprova a quitação de um pagamento entre as partes e é muito usado para serviços eventuais, sinal de contrato, aluguéis ou confirmações rápidas. Para obrigações fiscais de venda/serviço com CNPJ, consulte sempre seu contador quanto à emissão de NF-e/NFS-e.</p>
+          </details>
+          <details class="cp-faq-item">
+            <summary>Os CPFs, CNPJs e valores digitados ficam guardados?</summary>
+            <p>Não. O documento é montado exclusivamente na memória do seu navegador e descartado ao fechar a página.</p>
+          </details>
+        </div>
+
+        <div class="cp-related-box">
+          <h2>Outras ferramentas do CaixaPrática</h2>
+          <div class="cp-related-grid">
+            <a href="/caixa-pratica/gerador-orcamento/" class="cp-related-link">
+              <strong>📄 Gerador de orçamento PDF</strong>
+              <span>Crie a proposta comercial em PDF antes de receber o pagamento.</span>
+            </a>
+            <a href="/caixa-pratica/link-whatsapp/" class="cp-related-link">
+              <strong>💬 Link WhatsApp + QR Code</strong>
+              <span>Envie seu recibo ou atenda clientes com link direto wa.me.</span>
+            </a>
+            <a href="/caixa-pratica/" class="cp-related-link">
+              <strong>🧰 Ver todas as ferramentas</strong>
+              <span>Voltar ao hub completo do CaixaPrática.</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <footer class="cp-footer">
+        <span>CaixaPrática · F2APPS</span>
+        <div class="cp-btn-row">
+          <a href="/caixa-pratica/">Hub CaixaPrática</a>
+          <a href="/">Site F2APPS</a>
+        </div>
+      </footer>
+    </main>
+
+    <div id="toast-stack" class="cp-toast-stack" aria-live="polite"></div>
+
+    <div id="ios-install-modal" class="cp-modal-backdrop" hidden>
+      <div class="cp-modal" role="dialog" aria-modal="true" aria-labelledby="ios-modal-title">
+        <h3 id="ios-modal-title" style="margin: 0 0 8px; font-size: 1.1rem;">Instalar no iPhone / iPad</h3>
+        <p style="margin: 0 0 14px; font-size: 0.9rem; color: var(--cp-muted);">
+          1. Toque no botão <strong>Compartilhar</strong> na barra do Safari.<br />
+          2. Role até <strong>Adicionar à Tela de Início</strong> e confirme.
+        </p>
+        <button id="ios-modal-close" type="button" class="cp-primary-btn" style="width: 100%;">Entendi</button>
+      </div>
+    </div>
+
+    <script type="module" src="/caixa-pratica/app.js"></script>
+  </body>
+</html>

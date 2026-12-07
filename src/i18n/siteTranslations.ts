@@ -76,6 +76,21 @@ export interface SiteDictionary {
       highlights: string[];
     }>;
   };
+  useCases: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    items: Array<{
+      index: string;
+      segment: string;
+      title: string;
+      description: string;
+      solutionHref: string;
+      solutionCta: string;
+      toolHref: string;
+      toolLabel: string;
+    }>;
+  };
   products: {
     eyebrow: string;
     title: string;
@@ -327,6 +342,58 @@ const PT_DICTIONARY: SiteDictionary = {
       },
     ],
   },
+  useCases: {
+    eyebrow: 'Casos de Uso por Segmento',
+    title: 'Como empresas aplicam nossas soluções no WhatsApp',
+    subtitle:
+      'Veja fluxos práticos desenhados para reduzir faltas, acelerar atendimentos e organizar o faturamento em diferentes áreas de atuação.',
+    items: [
+      {
+        index: '01.',
+        segment: 'Clínicas & Psicólogos',
+        title: 'Confirmação automática de consultas e agenda organizada',
+        description:
+          'Reduza faltas com lembretes automáticos 24h antes, remarcações rápidas pelo WhatsApp e histórico claro de atendimentos e recebimentos.',
+        solutionHref: '/solucoes/whatsapp-clinicas/',
+        solutionCta: 'Ver automação para clínicas',
+        toolHref: '/caixa-pratica/gerador-recibo/',
+        toolLabel: 'Gerador de Recibo PDF grátis',
+      },
+      {
+        index: '02.',
+        segment: 'Imobiliárias & Corretores',
+        title: 'Triagem instantânea de leads e agendamento de visitas',
+        description:
+          'Qualifique interessados em compra ou locação no primeiro minuto, colete bairro, orçamento e envie ficha organizada para o corretor.',
+        solutionHref: '/solucoes/whatsapp-imobiliarias/',
+        solutionCta: 'Ver automação imobiliária',
+        toolHref: '/caixa-pratica/link-whatsapp/',
+        toolLabel: 'Link WhatsApp + QR Code grátis',
+      },
+      {
+        index: '03.',
+        segment: 'Prestadores de Serviço',
+        title: 'Orçamentos ágeis, follow-up e rotina técnica sem atraso',
+        description:
+          'Eletricistas, técnicos, designers e oficinas respondem pedidos no WhatsApp com perguntas padrão, prazo estimado e proposta clara.',
+        solutionHref: '/solucoes/whatsapp-prestadores/',
+        solutionCta: 'Ver automação para serviços',
+        toolHref: '/caixa-pratica/gerador-orcamento/',
+        toolLabel: 'Gerador de Orçamento PDF grátis',
+      },
+      {
+        index: '04.',
+        segment: 'Equipes Comerciais',
+        title: 'Precificação saudável, comissões claras e atendimento ágil',
+        description:
+          'Padronize o funil comercial no WhatsApp enquanto vendedores e gestores acompanham margem líquida, markup e comissões sem planilhas.',
+        solutionHref: '/#contato',
+        solutionCta: 'Falar sobre fluxo comercial',
+        toolHref: '/caixa-pratica/calcula-comissao/',
+        toolLabel: 'CalculaComissão grátis',
+      },
+    ],
+  },
   products: {
     eyebrow: 'Produtos',
     title: 'Tecnologia aplicada à prática profissional',
@@ -364,15 +431,15 @@ const PT_DICTIONARY: SiteDictionary = {
       tag: 'PWA Offline-First · Hub de Micro-soluções',
       tagline: 'Caixa de ferramentas práticas para o seu negócio',
       description:
-        'Hub de 10 micro-apps rápidos (comissão de vendas, orçamento em PDF, times aleatórios, IMC, rateio, humor, última vez, porcentagem, juros e idade) rodando 100% no navegador e funcionando offline.',
+        'Hub de 13 micro-apps rápidos (link WhatsApp + QR Code, recibo em PDF, preço de venda e margem, orçamento em PDF, comissão de vendas, times aleatórios, IMC, rateio, humor, última vez, porcentagem, juros e idade) rodando 100% no navegador e offline.',
       tools: [
         {
-          label: 'Orçamentos rápidos',
-          detail: 'Estruture propostas claras em segundos.',
+          label: 'Orçamentos & Recibos',
+          detail: 'Emita propostas e recibos A4 em PDF segundos.',
         },
         {
-          label: 'Cálculos do dia a dia',
-          detail: 'Comissões, margens e valores sem planilhas complexas.',
+          label: 'Cálculos comerciais',
+          detail: 'Comissões, margem líquida e markup sem planilhas.',
         },
         {
           label: 'Ferramentas offline',
@@ -385,7 +452,7 @@ const PT_DICTIONARY: SiteDictionary = {
       ctaDetails: 'Detalhes',
       modalSubtitle: 'PWA Offline-First · Armazenamento Local',
       modalDescription:
-        'Inclui CalculaComissão, Gerador de orçamento em PDF, Gerador de times aleatório, Calculadora de IMC, Rateio, Termômetro de humor, Última vez, Porcentagem, Juros e Idade — 100% no seu navegador e offline.',
+        'Inclui Link WhatsApp + QR Code, Gerador de Recibo PDF, Preço de Venda & Margem, CalculaComissão, Gerador de Orçamento PDF, Times Aleatórios, IMC, Rateio, Humor, Última Vez, Porcentagem, Juros e Idade — 100% no navegador e offline.',
       modalCtaOpen: 'Acessar hub CaixaPrática',
       modalEmailLabel: 'Receber novidades do CaixaPrática',
       modalEmailPlaceholder: 'seuemail@negocio.com.br',
@@ -650,6 +717,58 @@ const EN_DICTIONARY: SiteDictionary = {
       },
     ],
   },
+  useCases: {
+    eyebrow: 'Industry Use Cases',
+    title: 'How businesses apply our WhatsApp workflows',
+    subtitle:
+      'Practical automation blueprints tailored to reduce no-shows, speed up replies, and organize revenue across key industries.',
+    items: [
+      {
+        index: '01.',
+        segment: 'Clinics & Psychologists',
+        title: 'Automated appointment confirmations and clean schedules',
+        description:
+          'Cut missed appointments with 24-hour reminders, effortless rescheduling inside WhatsApp, and clear session & payout tracking.',
+        solutionHref: '/en/solucoes/whatsapp-clinicas/',
+        solutionCta: 'Explore clinic automation',
+        toolHref: '/en/caixa-pratica/gerador-recibo/',
+        toolLabel: 'Free PDF Receipt Generator',
+      },
+      {
+        index: '02.',
+        segment: 'Real Estate & Brokers',
+        title: 'Instant lead qualification and property tour scheduling',
+        description:
+          'Qualify buyer or rental inquiries in the first minute, capture preferred neighborhoods and budget, and route clean briefs to brokers.',
+        solutionHref: '/en/solucoes/whatsapp-imobiliarias/',
+        solutionCta: 'Explore real estate workflow',
+        toolHref: '/en/caixa-pratica/link-whatsapp/',
+        toolLabel: 'Free WhatsApp Link + QR Code',
+      },
+      {
+        index: '03.',
+        segment: 'Service Providers',
+        title: 'Fast quoting, structured follow-ups, and field reliability',
+        description:
+          'Electricians, technicians, designers, and repair shops answer WhatsApp requests with standardized intake questions and prompt estimates.',
+        solutionHref: '/en/solucoes/whatsapp-prestadores/',
+        solutionCta: 'Explore service automation',
+        toolHref: '/en/caixa-pratica/gerador-orcamento/',
+        toolLabel: 'Free PDF Quote Generator',
+      },
+      {
+        index: '04.',
+        segment: 'Sales Teams',
+        title: 'Healthy pricing, clear commissions, and rapid responses',
+        description:
+          'Standardize your WhatsApp sales pipeline while reps and managers check net profit margins, markup, and commissions without spreadsheets.',
+        solutionHref: '/en/#contato',
+        solutionCta: 'Discuss sales workflows',
+        toolHref: '/en/caixa-pratica/calcula-comissao/',
+        toolLabel: 'Free Commission Calculator',
+      },
+    ],
+  },
   products: {
     eyebrow: 'Products',
     title: 'Technology built for real practice',
@@ -687,15 +806,15 @@ const EN_DICTIONARY: SiteDictionary = {
       tag: 'Offline-First PWA · Micro-App Hub',
       tagline: 'Practical everyday toolkit for your business',
       description:
-        'A suite of 10 fast micro-apps (sales commission calculator, PDF quote generator, random team generator, BMI, bill splitter, mood tracker, habit tracker, percentage, interest, and exact age) running 100% locally in your browser, even offline.',
+        'A suite of 13 fast micro-apps (WhatsApp link + QR code, PDF receipt, selling price & margin, PDF quote generator, sales commission, random teams, BMI, bill splitter, mood tracker, habit timer, percentage, interest, and exact age) running 100% locally in your browser, even offline.',
       tools: [
         {
-          label: 'Quick PDF Quotes',
-          detail: 'Create crisp A4 proposals in seconds.',
+          label: 'PDF Quotes & Receipts',
+          detail: 'Generate clean A4 documents in seconds.',
         },
         {
-          label: 'Daily Calculators',
-          detail: 'Commissions, margins, and percentages without spreadsheets.',
+          label: 'Commercial Math',
+          detail: 'Commissions, margins, and markup without spreadsheets.',
         },
         {
           label: 'Offline Tools',
@@ -708,7 +827,7 @@ const EN_DICTIONARY: SiteDictionary = {
       ctaDetails: 'Details',
       modalSubtitle: 'Offline-First PWA · Local Storage',
       modalDescription:
-        'Includes Sales Commission Calculator, PDF Quote Generator, Random Team Generator, BMI Calculator, Bill Splitter, Mood Tracker, Last Time Tracker, Percentage, Interest, and Age — 100% private in your browser.',
+        'Includes WhatsApp Link + QR Code, PDF Receipt Generator, Selling Price & Margin, CalculaComissão, PDF Quote Generator, Random Teams, BMI, Bill Splitter, Mood Tracker, Last Time, Percentage, Interest, and Age — 100% private in your browser.',
       modalCtaOpen: 'Go to CaixaPrática hub',
       modalEmailLabel: 'Get notified about new CaixaPrática tools',
       modalEmailPlaceholder: 'you@business.com',
@@ -973,6 +1092,58 @@ const ES_DICTIONARY: SiteDictionary = {
       },
     ],
   },
+  useCases: {
+    eyebrow: 'Casos de Uso por Sector',
+    title: 'Cómo aplican las empresas nuestras soluciones en WhatsApp',
+    subtitle:
+      'Flujos prácticos diseñados para reducir ausencias, acelerar la atención al cliente y ordenar la facturación según tu rubro.',
+    items: [
+      {
+        index: '01.',
+        segment: 'Clínicas y Psicólogos',
+        title: 'Confirmación automática de citas y agenda ordenada',
+        description:
+          'Reduce inasistencias con recordatorios automáticos 24h antes, reprogramaciones simples por WhatsApp y control claro de sesiones y cobros.',
+        solutionHref: '/es/solucoes/whatsapp-clinicas/',
+        solutionCta: 'Ver automatización para clínicas',
+        toolHref: '/es/caixa-pratica/gerador-recibo/',
+        toolLabel: 'Generador de Recibos PDF gratis',
+      },
+      {
+        index: '02.',
+        segment: 'Inmobiliarias y Corredores',
+        title: 'Filtrado inmediato de prospectos y agenda de visitas',
+        description:
+          'Califica consultas de compra o alquiler en el primer minuto, captura zona y presupuesto, y entrega fichas claras al agente inmobiliario.',
+        solutionHref: '/es/solucoes/whatsapp-imobiliarias/',
+        solutionCta: 'Ver automatización inmobiliaria',
+        toolHref: '/es/caixa-pratica/link-whatsapp/',
+        toolLabel: 'Enlace WhatsApp + QR gratis',
+      },
+      {
+        index: '03.',
+        segment: 'Proveedores de Servicios',
+        title: 'Presupuestos ágiles, seguimiento y agenda técnica puntual',
+        description:
+          'Electricistas, técnicos, diseñadores y talleres responden por WhatsApp con preguntas guiadas, plazo estimado y propuesta formal.',
+        solutionHref: '/es/solucoes/whatsapp-prestadores/',
+        solutionCta: 'Ver automatización para servicios',
+        toolHref: '/es/caixa-pratica/gerador-orcamento/',
+        toolLabel: 'Generador de Presupuestos PDF gratis',
+      },
+      {
+        index: '04.',
+        segment: 'Equipos Comerciales',
+        title: 'Precios rentables, comisiones claras y cierre veloz',
+        description:
+          'Estandariza tu embudo comercial en WhatsApp mientras vendedores y gerentes calculan margen neto, markup y comisiones al instante.',
+        solutionHref: '/es/#contato',
+        solutionCta: 'Hablar sobre flujo comercial',
+        toolHref: '/es/caixa-pratica/calcula-comissao/',
+        toolLabel: 'CalculaComissão gratis',
+      },
+    ],
+  },
   products: {
     eyebrow: 'Productos',
     title: 'Tecnología aplicada a la práctica profesional',
@@ -1010,15 +1181,15 @@ const ES_DICTIONARY: SiteDictionary = {
       tag: 'PWA Offline-First · Hub de Micro-soluciones',
       tagline: 'Caja de herramientas prácticas para tu negocio',
       description:
-        'Hub de 10 micro-apps rápidas (comisión de ventas, presupuestos en PDF, equipos aleatorios, IMC, división de cuenta, humor, última vez, porcentaje, intereses y edad) funcionando 100% en el navegador y sin conexión.',
+        'Hub de 13 micro-apps rápidas (enlace WhatsApp + QR, recibos PDF, precio de venta y margen, presupuestos en PDF, comisión de ventas, equipos aleatorios, IMC, dividir cuenta, ánimo, última vez, porcentajes, intereses y edad) 100% en el navegador y sin conexión.',
       tools: [
         {
-          label: 'Presupuestos rápidos',
-          detail: 'Genera propuestas claras en PDF en segundos.',
+          label: 'Presupuestos y Recibos',
+          detail: 'Genera documentos A4 en PDF en segundos.',
         },
         {
-          label: 'Cálculos del día a día',
-          detail: 'Comisiones, márgenes y porcentajes sin planillas complejas.',
+          label: 'Cálculos comerciales',
+          detail: 'Comisiones, margen neto y markup sin planillas.',
         },
         {
           label: 'Herramientas offline',
@@ -1031,7 +1202,7 @@ const ES_DICTIONARY: SiteDictionary = {
       ctaDetails: 'Detalles',
       modalSubtitle: 'PWA Offline-First · Almacenamiento Local',
       modalDescription:
-        'Incluye CalculaComissão, Generador de presupuestos PDF, Generador de equipos aleatorio, Calculadora de IMC, División de cuenta, Termómetro de humor, Última vez, Porcentaje, Intereses y Edad — 100% privado en tu navegador.',
+        'Incluye Enlace WhatsApp + QR, Generador de Recibos PDF, Precio de Venta y Margen, CalculaComissão, Presupuestos PDF, Equipos Aleatorios, IMC, Dividir Cuenta, Ánimo, Última Vez, Porcentaje, Intereses y Edad — 100% privado en tu navegador.',
       modalCtaOpen: 'Ir al hub CaixaPrática',
       modalEmailLabel: 'Recibir novedades de CaixaPrática',
       modalEmailPlaceholder: 'tucorreo@negocio.com',

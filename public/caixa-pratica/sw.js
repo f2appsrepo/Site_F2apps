@@ -1,5 +1,5 @@
 // CaixaPrática — Service Worker (Offline-first multi-page PWA)
-const CACHE_NAME = 'caixapratica-v10';
+const CACHE_NAME = 'caixapratica-v11';
 
 const APP_SHELL_URLS = [
   '/caixa-pratica/',
@@ -21,10 +21,17 @@ const APP_SHELL_URLS = [
   '/caixa-pratica/idade/',
   '/caixa-pratica/gerador-times/',
   '/caixa-pratica/gerador-orcamento/',
+  '/caixa-pratica/orcamento-eletricista/',
+  '/caixa-pratica/orcamento-designer/',
+  '/caixa-pratica/orcamento-social-media/',
+  '/caixa-pratica/orcamento-prestador-servico/',
   '/caixa-pratica/calculadora-imc/',
   '/caixa-pratica/calcula-comissao/',
   '/en/caixa-pratica/calcula-comissao/',
   '/es/caixa-pratica/calcula-comissao/',
+  '/caixa-pratica/link-whatsapp/',
+  '/caixa-pratica/gerador-recibo/',
+  '/caixa-pratica/margem-lucro/',
   '/caixa-pratica/guias/',
   '/caixa-pratica/guias/porcentagem/',
   '/caixa-pratica/guias/juros-compostos/',

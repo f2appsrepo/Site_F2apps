@@ -55,6 +55,7 @@ export interface CommissionDictionary {
     heading: string;
     copyBtn: string;
     copiedBtn: string;
+    whatsappBtn: string;
     goalMetMsg: string;
     goalMissedMsg: string;
     missingPrefix: string;
@@ -164,6 +165,7 @@ export const COMMISSION_DICTIONARIES: Record<SiteLocale, CommissionDictionary> =
       heading: 'TOTAL A RECEBER',
       copyBtn: 'Copiar resultado',
       copiedBtn: 'Resumo copiado',
+      whatsappBtn: 'Enviar no WhatsApp',
       goalMetMsg: 'Meta atingida! Bônus incluído.',
       goalMissedMsg: 'Meta não atingida. Você receberá apenas sua comissão.',
       missingPrefix: 'Faltaram',
@@ -297,6 +299,7 @@ export const COMMISSION_DICTIONARIES: Record<SiteLocale, CommissionDictionary> =
       heading: 'TOTAL PAYOUT',
       copyBtn: 'Copy result',
       copiedBtn: 'Copied!',
+      whatsappBtn: 'Share on WhatsApp',
       goalMetMsg: 'Target reached! Bonus included.',
       goalMissedMsg: 'Target not reached. You will receive only your commission.',
       missingPrefix: 'You needed',
@@ -430,6 +433,7 @@ export const COMMISSION_DICTIONARIES: Record<SiteLocale, CommissionDictionary> =
       heading: 'TOTAL A RECIBIR',
       copyBtn: 'Copiar resultado',
       copiedBtn: '¡Copiado!',
+      whatsappBtn: 'Enviar por WhatsApp',
       goalMetMsg: '¡Meta alcanzada! Bono incluido.',
       goalMissedMsg: 'Meta no alcanzada. Recibirás únicamente tu comisión.',
       missingPrefix: 'Faltaron',

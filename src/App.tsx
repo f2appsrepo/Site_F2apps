@@ -13,6 +13,7 @@ import { HeroSection } from './components/HeroSection';
 import { AboutSection } from './components/AboutSection';
 import { FoundersSection } from './components/FoundersSection';
 import { SolutionsSection } from './components/SolutionsSection';
+import { UseCasesSection } from './components/UseCasesSection';
 import { ProductsSection } from './components/ProductsSection';
 import { BenefitsSection } from './components/BenefitsSection';
 import { ContactSection } from './components/ContactSection';
@@ -31,6 +32,7 @@ export default function App() {
             <AboutSection />
             <FoundersSection />
             <SolutionsSection />
+            <UseCasesSection />
             <ProductsSection />
             <BenefitsSection />
             <ContactSection />
