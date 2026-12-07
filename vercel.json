@@ -108,6 +108,14 @@
       "destination": "/caixa-pratica/calculadora-imc/index.html"
     },
     {
+      "source": "/caixa-pratica/calcula-comissao",
+      "destination": "/caixa-pratica/calcula-comissao/index.html"
+    },
+    {
+      "source": "/caixa-pratica/calcula-comissao/",
+      "destination": "/caixa-pratica/calcula-comissao/index.html"
+    },
+    {
       "source": "/caixa-pratica/guias",
       "destination": "/caixa-pratica/guias/index.html"
     },

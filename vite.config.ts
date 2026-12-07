@@ -35,6 +35,19 @@ export default defineConfig(() => {
               fs.createReadStream(candidate).pipe(res);
               return;
             }
+
+            const mpaCandidate = cleanRel.endsWith('.html')
+              ? path.resolve(__dirname, cleanRel)
+              : path.resolve(__dirname, cleanRel, 'index.html');
+
+            if (fs.existsSync(mpaCandidate) && fs.statSync(mpaCandidate).isFile()) {
+              if (!urlPath.endsWith('/index.html')) {
+                const qsIndex = req.url.indexOf('?');
+                const qs = qsIndex !== -1 ? req.url.slice(qsIndex) : '';
+                req.url = `/${cleanRel}/index.html${qs}`;
+              }
+              return next();
+            }
             return next();
           });
         },
@@ -84,6 +97,17 @@ export default defineConfig(() => {
         },
       },
     ],
+    build: {
+      rollupOptions: {
+        input: {
+          main: path.resolve(__dirname, 'index.html'),
+          calculaComissao: path.resolve(
+            __dirname,
+            'caixa-pratica/calcula-comissao/index.html',
+          ),
+        },
+      },
+    },
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),
