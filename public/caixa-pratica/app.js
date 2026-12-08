@@ -285,18 +285,23 @@ const CP_I18N = {
     },
     assinatura: {
       errEmpty: 'Desenhe sua assinatura ou digite seu nome antes de baixar.',
+      errPhotoType: 'Escolha uma imagem JPG, PNG ou WebP válida.',
+      errPhotoSize: 'A foto ou logo deve ter no máximo 5 MB.',
       dlSuccess: 'Assinatura em PNG baixada! Nenhum dado saiu do dispositivo.',
+      dlCardSuccess: 'Cartão de assinatura PNG baixado! Nenhum dado saiu do dispositivo.',
       copyImgSuccess: 'Imagem da assinatura copiada!',
       copyImgUnsupported: 'Seu navegador não permite copiar PNG direto; use o botão Baixar PNG.',
       copyEmailSuccess: 'Assinatura formatada copiada! Cole direto no Gmail ou Outlook.',
       copyHtmlSuccess: 'Código HTML da assinatura copiado!',
-      defaultName: 'Mariana Oliveira',
-      defaultRole: 'Consultora Comercial',
-      defaultCompany: 'F2 APPS Soluções',
-      defaultPhone: '+55 11 99999-9999',
-      defaultEmail: 'mariana@empresa.com.br',
-      defaultSite: 'https://f2apps.com',
-      cleared: 'Assinatura limpa.',
+      photoReady: 'Foto ou logo aplicada localmente na assinatura.',
+      photoRemoved: 'Foto removida. Emblema editorial restaurado.',
+      defaultName: 'Ivone Junqueira',
+      defaultRole: 'produtora cultural',
+      defaultEmail: 'ola@grandesite.com.br',
+      defaultPhone: '(12) 3456-7890',
+      defaultSite: 'www.grandesite.com.br',
+      defaultAddress: 'Rua Alegre, 123. Cidade Brasileira',
+      cleared: 'Assinatura restaurada.',
     },
     orcPresets: {
       eletricista: {
@@ -598,18 +603,23 @@ const CP_I18N = {
     },
     assinatura: {
       errEmpty: 'Draw your signature or type your name before exporting.',
+      errPhotoType: 'Please choose a valid JPG, PNG, or WebP image.',
+      errPhotoSize: 'Image must be 5 MB or smaller.',
       dlSuccess: 'Signature PNG downloaded! Nothing left your device.',
+      dlCardSuccess: 'Email signature PNG downloaded! Nothing left your device.',
       copyImgSuccess: 'Signature image copied to clipboard!',
       copyImgUnsupported: 'Direct PNG copy is unavailable in this browser; use Download PNG.',
       copyEmailSuccess: 'Formatted email signature copied! Paste directly into Gmail or Outlook.',
       copyHtmlSuccess: 'Email signature HTML code copied!',
-      defaultName: 'Alex Morgan',
-      defaultRole: 'Operations Lead',
-      defaultCompany: 'Northwind Studio',
-      defaultPhone: '+1 (555) 234-5678',
-      defaultEmail: 'alex@northwind.co',
-      defaultSite: 'https://f2apps.com/en',
-      cleared: 'Signature cleared.',
+      photoReady: 'Photo or logo applied locally to your signature.',
+      photoRemoved: 'Photo removed. Default editorial emblem restored.',
+      defaultName: 'Claire Bennett',
+      defaultRole: 'cultural producer',
+      defaultEmail: 'hello@creativestudio.com',
+      defaultPhone: '(555) 234-5678',
+      defaultSite: 'www.creativestudio.com',
+      defaultAddress: '123 Oak Street, Portland, OR',
+      cleared: 'Signature reset.',
     },
     orcPresets: {
       eletricista: {
@@ -911,18 +921,23 @@ const CP_I18N = {
     },
     assinatura: {
       errEmpty: 'Dibuja tu firma o escribe tu nombre antes de descargar.',
+      errPhotoType: 'Elige una imagen JPG, PNG o WebP válida.',
+      errPhotoSize: 'La foto o logotipo debe pesar máximo 5 MB.',
       dlSuccess: '¡Firma en PNG descargada! Ningún dato salió de tu dispositivo.',
+      dlCardSuccess: '¡Tarjeta de firma PNG descargada! Ningún dato salió de tu dispositivo.',
       copyImgSuccess: '¡Imagen de la firma copiada!',
       copyImgUnsupported: 'Tu navegador no permite copiar PNG directo; usa Descargar PNG.',
       copyEmailSuccess: '¡Firma con formato copiada! Pégala directo en Gmail u Outlook.',
       copyHtmlSuccess: '¡Código HTML de la firma copiado!',
+      photoReady: 'Foto o logotipo aplicado localmente en tu firma.',
+      photoRemoved: 'Foto eliminada. Emblema editorial restaurado.',
       defaultName: 'Lucía Fernández',
-      defaultRole: 'Consultora Comercial',
-      defaultCompany: 'Estudio Sur',
-      defaultPhone: '+34 600 123 456',
-      defaultEmail: 'lucia@estudiosur.es',
-      defaultSite: 'https://f2apps.com/es',
-      cleared: 'Firma limpiada.',
+      defaultRole: 'productora cultural',
+      defaultEmail: 'hola@estudiosur.es',
+      defaultPhone: '(600) 123-456',
+      defaultSite: 'www.estudiosur.es',
+      defaultAddress: 'Calle Mayor, 123. Madrid',
+      cleared: 'Firma restablecida.',
     },
     orcPresets: {
       eletricista: {
@@ -5057,141 +5072,348 @@ function setupGeradorAssinatura() {
 
   mainTabBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
-      const target = btn.dataset.sigTab === 'email' ? 'email' : 'draw';
+      const target = btn.dataset.sigTab === 'draw' ? 'draw' : 'email';
       mainTabBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
       if (panelDraw) panelDraw.hidden = target !== 'draw';
       if (panelEmail) panelEmail.hidden = target !== 'email';
     });
   });
 
-  // Tab 2: Email signature builder
+  // Tab 1 (default): Editorial Email Signature + PNG Card Generator
   const emName = document.getElementById('sig-em-name');
+  const emUppercase = document.getElementById('sig-em-uppercase');
   const emRole = document.getElementById('sig-em-role');
-  const emCompany = document.getElementById('sig-em-company');
-  const emPhone = document.getElementById('sig-em-phone');
   const emEmail = document.getElementById('sig-em-email');
+  const emPhone = document.getElementById('sig-em-phone');
   const emSite = document.getElementById('sig-em-website');
-  const emSocial = document.getElementById('sig-em-social');
+  const emAddress = document.getElementById('sig-em-address');
+  const emPhotoInput = document.getElementById('sig-em-photo');
+  const emPhotoBtn = document.getElementById('sig-em-photo-btn');
+  const emPhotoRemoveBtn = document.getElementById('sig-em-photo-remove');
+  const emPhotoThumb = document.getElementById('sig-em-photo-thumb');
+  const emPhotoErr = document.getElementById('sig-em-photo-err');
   const emPreview = document.getElementById('sig-email-preview');
-  const emColorBtns = Array.from(document.querySelectorAll('[data-sig-em-color]'));
-  const emLayoutBtns = Array.from(document.querySelectorAll('[data-sig-em-layout]'));
+  const emPresetBtns = Array.from(document.querySelectorAll('[data-sig-em-preset]'));
+  const emBgBtns = Array.from(document.querySelectorAll('[data-sig-em-bg]'));
+  const emVisualBtns = Array.from(document.querySelectorAll('[data-sig-em-visual]'));
+  const emDlPngBtn = document.getElementById('sig-em-dl-png');
   const emCopyRichBtn = document.getElementById('sig-em-copy-rich');
   const emCopyHtmlBtn = document.getElementById('sig-em-copy-html');
   const emResetBtn = document.getElementById('sig-em-reset');
 
-  let emAccent = '#171A3B';
-  let emLayout = 'classic';
+  const SIG_PRESETS = {
+    editorial: { ink: '#0D0D0D', accent: '#B95C5C' },
+    f2: { ink: '#171A3B', accent: '#00897B' },
+    corporate: { ink: '#0F172A', accent: '#2563EB' },
+    minimal: { ink: '#18181B', accent: '#52525B' },
+  };
+
+  const SIG_BGS = {
+    cream: '#ECEAE2',
+    white: '#FFFFFF',
+    transparent: 'transparent',
+  };
+
+  let emPreset = 'editorial';
+  let emBgMode = 'cream';
+  let emVisualMode = 'emblem'; // 'emblem' | 'photo' | 'initials'
+  let uploadedPhotoDataUrl = '';
+  let uploadedPhotoImg = null;
   let lastEmailHtml = '';
   let lastEmailPlain = '';
+  const iconPngCache = new Map();
+
+  function drawContactVectorIcon(targetCtx, kind, x, y, size, bgColor) {
+    targetCtx.save();
+    targetCtx.fillStyle = bgColor;
+    targetCtx.fillRect(x, y, size, size);
+
+    const cx = x + size / 2;
+    const cy = y + size / 2;
+    targetCtx.strokeStyle = '#FFFFFF';
+    targetCtx.fillStyle = '#FFFFFF';
+    targetCtx.lineCap = 'round';
+    targetCtx.lineJoin = 'round';
+
+    if (kind === 'mail') {
+      const w = size * 0.54;
+      const h = size * 0.38;
+      const rx = cx - w / 2;
+      const ry = cy - h / 2;
+      targetCtx.lineWidth = Math.max(1.5, size * 0.08);
+      targetCtx.fillRect(rx, ry, w, h);
+      targetCtx.strokeStyle = bgColor;
+      targetCtx.lineWidth = Math.max(1.4, size * 0.08);
+      targetCtx.beginPath();
+      targetCtx.moveTo(rx + size * 0.03, ry + size * 0.04);
+      targetCtx.lineTo(cx, cy + size * 0.04);
+      targetCtx.lineTo(rx + w - size * 0.03, ry + size * 0.04);
+      targetCtx.stroke();
+    } else if (kind === 'phone') {
+      const s = size / 24;
+      targetCtx.save();
+      targetCtx.translate(x, y);
+      targetCtx.scale(s, s);
+      targetCtx.beginPath();
+      targetCtx.moveTo(6.6, 5.4);
+      targetCtx.lineTo(9.4, 5.4);
+      targetCtx.lineTo(10.5, 8.8);
+      targetCtx.lineTo(8.7, 10.3);
+      targetCtx.quadraticCurveTo(10.2, 13.4, 13.7, 15.3);
+      targetCtx.lineTo(15.2, 13.5);
+      targetCtx.lineTo(18.6, 14.6);
+      targetCtx.lineTo(18.6, 17.4);
+      targetCtx.quadraticCurveTo(18.6, 18.7, 17.2, 18.7);
+      targetCtx.bezierCurveTo(10.6, 18.3, 5.7, 13.4, 5.3, 6.8);
+      targetCtx.quadraticCurveTo(5.3, 5.4, 6.6, 5.4);
+      targetCtx.closePath();
+      targetCtx.fill();
+      targetCtx.restore();
+    } else if (kind === 'globe') {
+      const r = size * 0.34;
+      targetCtx.lineWidth = Math.max(1.2, size * 0.055);
+      targetCtx.beginPath();
+      targetCtx.arc(cx, cy, r, 0, Math.PI * 2);
+      targetCtx.stroke();
+      targetCtx.beginPath();
+      targetCtx.ellipse(cx, cy, r * 0.48, r, 0, 0, Math.PI * 2);
+      targetCtx.stroke();
+      targetCtx.beginPath();
+      targetCtx.moveTo(cx - r, cy);
+      targetCtx.lineTo(cx + r, cy);
+      targetCtx.moveTo(cx - r * 0.86, cy - r * 0.46);
+      targetCtx.lineTo(cx + r * 0.86, cy - r * 0.46);
+      targetCtx.moveTo(cx - r * 0.86, cy + r * 0.46);
+      targetCtx.lineTo(cx + r * 0.86, cy + r * 0.46);
+      targetCtx.stroke();
+    } else if (kind === 'pin') {
+      const s = size / 24;
+      targetCtx.save();
+      targetCtx.translate(x, y);
+      targetCtx.scale(s, s);
+      targetCtx.beginPath();
+      targetCtx.moveTo(12, 4.5);
+      targetCtx.bezierCurveTo(8.7, 4.5, 6.2, 7.0, 6.2, 10.2);
+      targetCtx.bezierCurveTo(6.2, 14.3, 12, 19.6, 12, 19.6);
+      targetCtx.bezierCurveTo(12, 19.6, 17.8, 14.3, 17.8, 10.2);
+      targetCtx.bezierCurveTo(17.8, 7.0, 15.3, 4.5, 12, 4.5);
+      targetCtx.closePath();
+      targetCtx.fill();
+      targetCtx.fillStyle = bgColor;
+      targetCtx.beginPath();
+      targetCtx.arc(12, 10.1, 2.3, 0, Math.PI * 2);
+      targetCtx.fill();
+      targetCtx.restore();
+    }
+    targetCtx.restore();
+  }
+
+  function getSigIconPng(kind, bgColor) {
+    const key = `${kind}:${bgColor}`;
+    if (iconPngCache.has(key)) return iconPngCache.get(key);
+    const c = document.createElement('canvas');
+    c.width = 48;
+    c.height = 48;
+    const ictx = c.getContext('2d');
+    drawContactVectorIcon(ictx, kind, 0, 0, 48, bgColor);
+    const url = c.toDataURL('image/png');
+    iconPngCache.set(key, url);
+    return url;
+  }
+
+  function drawEditorialEmblem(targetCtx, x, y, boxSize, inkColor, cutColor) {
+    const ext = Math.round(boxSize * 0.16);
+    targetCtx.save();
+    targetCtx.fillStyle = inkColor;
+    targetCtx.fillRect(x, y, boxSize, boxSize);
+
+    const lineStart = x + boxSize * 0.48;
+    const lineWidthInside = x + boxSize - lineStart;
+    const lineHeight = Math.max(2, Math.round(boxSize * 0.015));
+    const offsets = [0.31, 0.385, 0.46];
+
+    for (const ratio of offsets) {
+      const ly = Math.round(y + boxSize * ratio);
+      if (!cutColor || cutColor === 'transparent') {
+        targetCtx.clearRect(lineStart, ly, lineWidthInside + 1, lineHeight);
+      } else {
+        targetCtx.fillStyle = cutColor;
+        targetCtx.fillRect(lineStart, ly, lineWidthInside + 1, lineHeight);
+      }
+      targetCtx.fillStyle = inkColor;
+      targetCtx.fillRect(x + boxSize, ly, ext, lineHeight);
+    }
+    targetCtx.restore();
+  }
+
+  function getEmblemDataUrl(inkColor, cutColor) {
+    const key = `emblem:${inkColor}:${cutColor}`;
+    if (iconPngCache.has(key)) return iconPngCache.get(key);
+    const boxSize = 264;
+    const ext = Math.round(boxSize * 0.16);
+    const c = document.createElement('canvas');
+    c.width = boxSize + ext;
+    c.height = boxSize;
+    const ectx = c.getContext('2d');
+    drawEditorialEmblem(ectx, 0, 0, boxSize, inkColor, cutColor);
+    const url = c.toDataURL('image/png');
+    iconPngCache.set(key, url);
+    return url;
+  }
+
+  function getInitialsDataUrl(initials, inkColor) {
+    const key = `init:${initials}:${inkColor}`;
+    if (iconPngCache.has(key)) return iconPngCache.get(key);
+    const c = document.createElement('canvas');
+    c.width = 264;
+    c.height = 264;
+    const tctx = c.getContext('2d');
+    tctx.fillStyle = inkColor;
+    tctx.fillRect(0, 0, 264, 264);
+    tctx.fillStyle = '#ECEAE2';
+    tctx.font = '700 104px "Plus Jakarta Sans", Arial, sans-serif';
+    tctx.textAlign = 'center';
+    tctx.textBaseline = 'middle';
+    tctx.fillText(initials, 132, 136);
+    const url = c.toDataURL('image/png');
+    iconPngCache.set(key, url);
+    return url;
+  }
+
+  function getSigState() {
+    const rawName = (emName?.value || '').trim() || M.assinatura.defaultName;
+    const isUppercase = emUppercase ? emUppercase.checked : true;
+    const displayName = isUppercase ? rawName.toUpperCase() : rawName;
+    const rawRole = (emRole?.value || '').trim();
+    const rawEmail = (emEmail?.value || '').trim();
+    const rawPhone = (emPhone?.value || '').trim();
+    const rawSite = (emSite?.value || '').trim();
+    const rawAddress = (emAddress?.value || '').trim();
+    const preset = SIG_PRESETS[emPreset] || SIG_PRESETS.editorial;
+    const cardBg = SIG_BGS[emBgMode] || '#ECEAE2';
+    const initials =
+      rawName
+        .split(/\s+/)
+        .filter(Boolean)
+        .slice(0, 2)
+        .map((p) => p[0].toUpperCase())
+        .join('') || 'IJ';
+
+    return {
+      rawName,
+      displayName,
+      rawRole,
+      rawEmail,
+      rawPhone,
+      rawSite,
+      rawAddress,
+      preset,
+      cardBg,
+      initials,
+    };
+  }
+
+  function updatePhotoThumb() {
+    if (!emPhotoThumb) return;
+    if (uploadedPhotoDataUrl) {
+      emPhotoThumb.innerHTML = `<img src="${uploadedPhotoDataUrl}" alt="" />`;
+      if (emPhotoRemoveBtn) emPhotoRemoveBtn.hidden = false;
+    } else {
+      const preset = SIG_PRESETS[emPreset] || SIG_PRESETS.editorial;
+      const previewUrl = getEmblemDataUrl(preset.ink, '#ECEAE2');
+      emPhotoThumb.innerHTML = `<img src="${previewUrl}" alt="" style="object-fit:contain;padding:4px;" />`;
+      if (emPhotoRemoveBtn) emPhotoRemoveBtn.hidden = true;
+    }
+  }
 
   function buildEmailSignature() {
-    const rawName = (emName?.value || '').trim() || M.assinatura.defaultName;
-    const rawRole = (emRole?.value || '').trim();
-    const rawCompany = (emCompany?.value || '').trim();
-    const rawPhone = (emPhone?.value || '').trim();
-    const rawEmail = (emEmail?.value || '').trim();
-    const rawSite = (emSite?.value || '').trim();
-    const rawSocial = (emSocial?.value || '').trim();
+    const s = getSigState();
+    const { ink, accent } = s.preset;
+    const safeName = escapeSigHtml(s.displayName);
+    const safeRole = escapeSigHtml(s.rawRole);
+    const safeEmail = escapeSigHtml(s.rawEmail);
+    const safePhone = escapeSigHtml(s.rawPhone);
+    const safeAddress = escapeSigHtml(s.rawAddress);
 
-    const safeName = escapeSigHtml(rawName);
-    const safeRole = escapeSigHtml(rawRole);
-    const safeCompany = escapeSigHtml(rawCompany);
-    const safePhone = escapeSigHtml(rawPhone);
-    const safeEmail = escapeSigHtml(rawEmail);
-
-    const phoneDigits = rawPhone.replace(/\D+/g, '');
+    const phoneDigits = s.rawPhone.replace(/\D+/g, '');
     const waHref = phoneDigits.length >= 8 ? `https://wa.me/${phoneDigits}` : '';
-    const siteHref = sanitizeSigUrl(rawSite);
-    const safeSiteDisplay = escapeSigHtml(rawSite.replace(/^https?:\/\//i, '').replace(/\/+$/, ''));
-    const safeSocial = escapeSigHtml(rawSocial);
+    const siteHref = sanitizeSigUrl(s.rawSite);
+    const safeSiteDisplay = escapeSigHtml(s.rawSite.replace(/^https?:\/\//i, '').replace(/\/+$/, ''));
 
-    const initials = rawName
-      .split(/\s+/)
-      .filter(Boolean)
-      .slice(0, 2)
-      .map((p) => p[0].toUpperCase())
-      .join('') || 'CP';
-
-    const roleLine = [safeRole, safeCompany].filter(Boolean).join(' · ');
-
-    const contactParts = [];
-    if (safePhone) {
-      contactParts.push(
-        waHref
-          ? `<a href="${escapeSigHtml(waHref)}" style="color:#334155;text-decoration:none;" target="_blank" rel="noopener noreferrer">WhatsApp: ${safePhone}</a>`
-          : `<span>${safePhone}</span>`
-      );
+    let leftBlockHtml = '';
+    if (emVisualMode === 'photo' && uploadedPhotoDataUrl) {
+      leftBlockHtml = `<img src="${uploadedPhotoDataUrl}" alt="${escapeSigHtml(s.rawName)}" width="132" height="132" style="display:block;width:132px;height:132px;object-fit:cover;border:0;" />`;
+    } else if (emVisualMode === 'initials') {
+      const initPng = getInitialsDataUrl(s.initials, ink);
+      leftBlockHtml = `<img src="${initPng}" alt="${escapeSigHtml(s.initials)}" width="132" height="132" style="display:block;width:132px;height:132px;border:0;" />`;
+    } else {
+      const emblemPng = getEmblemDataUrl(ink, s.cardBg);
+      leftBlockHtml = `<img src="${emblemPng}" alt="" width="153" height="132" style="display:block;width:153px;height:132px;border:0;" />`;
     }
+
+    const rows = [];
     if (safeEmail) {
-      contactParts.push(
-        `<a href="mailto:${safeEmail}" style="color:#334155;text-decoration:none;">${safeEmail}</a>`
-      );
+      rows.push({
+        icon: getSigIconPng('mail', ink),
+        content: `<a href="mailto:${safeEmail}" style="color:${ink};text-decoration:none;">${safeEmail}</a>`,
+      });
+    }
+    if (safePhone) {
+      rows.push({
+        icon: getSigIconPng('phone', ink),
+        content: waHref
+          ? `<a href="${escapeSigHtml(waHref)}" style="color:${ink};text-decoration:none;" target="_blank" rel="noopener noreferrer">${safePhone}</a>`
+          : `<span style="color:${ink};">${safePhone}</span>`,
+      });
     }
     if (safeSiteDisplay && siteHref) {
-      contactParts.push(
-        `<a href="${escapeSigHtml(siteHref)}" style="color:${emAccent};font-weight:600;text-decoration:none;" target="_blank" rel="noopener noreferrer">${safeSiteDisplay}</a>`
-      );
+      rows.push({
+        icon: getSigIconPng('globe', ink),
+        content: `<a href="${escapeSigHtml(siteHref)}" style="color:${ink};text-decoration:none;" target="_blank" rel="noopener noreferrer">${safeSiteDisplay}</a>`,
+      });
     }
-    if (safeSocial) {
-      contactParts.push(`<span style="color:#475569;">${safeSocial}</span>`);
+    if (safeAddress) {
+      rows.push({
+        icon: getSigIconPng('pin', ink),
+        content: `<span style="color:${ink};">${safeAddress}</span>`,
+      });
     }
 
-    const contactRowsHtml = contactParts
+    const contactRowsHtml = rows
       .map(
-        (item) =>
-          `<tr><td style="padding:2px 0;font-size:13px;line-height:1.45;color:#334155;">${item}</td></tr>`
+        (r) =>
+          `<tr><td style="padding:3px 0;"><table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;"><tr><td style="width:24px;vertical-align:middle;padding-right:10px;"><img src="${r.icon}" alt="" width="22" height="22" style="display:block;width:22px;height:22px;border:0;" /></td><td style="vertical-align:middle;font-size:14px;line-height:1.35;color:${ink};">${r.content}</td></tr></table></td></tr>`
       )
       .join('');
 
-    let html = '';
-    if (emLayout === 'modern') {
-      html = `<table cellpadding="0" cellspacing="0" border="0" style="font-family:Arial,Helvetica,sans-serif;color:#0f172a;border-collapse:collapse;">
+    const bgCss = s.cardBg === 'transparent' ? 'transparent' : s.cardBg;
+    const html = `<table cellpadding="0" cellspacing="0" border="0" style="background-color:${bgCss};font-family:'Plus Jakarta Sans','DM Sans',Arial,Helvetica,sans-serif;color:${ink};border-collapse:collapse;">
   <tr>
-    <td style="vertical-align:top;padding-right:16px;">
-      <div style="width:52px;height:52px;border-radius:12px;background-color:${emAccent};color:#ffffff;font-size:18px;font-weight:700;line-height:52px;text-align:center;">${escapeSigHtml(initials)}</div>
-    </td>
-    <td style="vertical-align:top;border-left:2px solid ${emAccent};padding-left:16px;">
+    <td style="padding:26px 28px;">
       <table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
-        <tr><td style="font-size:16px;font-weight:700;color:#0f172a;line-height:1.3;">${safeName}</td></tr>
-        ${roleLine ? `<tr><td style="padding:2px 0 8px 0;font-size:13px;font-weight:600;color:${emAccent};line-height:1.35;">${roleLine}</td></tr>` : ''}
-        ${contactRowsHtml}
+        <tr>
+          <td style="vertical-align:middle;padding-right:20px;">${leftBlockHtml}</td>
+          <td style="vertical-align:middle;">
+            <table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
+              <tr><td style="font-size:21px;font-weight:700;letter-spacing:0.06em;color:${ink};line-height:1.2;">${safeName}</td></tr>
+              ${safeRole ? `<tr><td style="padding:3px 0 12px 0;font-size:16px;font-weight:400;color:${accent};line-height:1.3;">${safeRole}</td></tr>` : '<tr><td style="height:10px;"></td></tr>'}
+              ${contactRowsHtml}
+            </table>
+          </td>
+        </tr>
       </table>
     </td>
   </tr>
 </table>`;
-    } else if (emLayout === 'minimal') {
-      const inlineContacts = contactParts.join(' <span style="color:#cbd5e1;">|</span> ');
-      html = `<table cellpadding="0" cellspacing="0" border="0" style="font-family:Arial,Helvetica,sans-serif;color:#0f172a;border-collapse:collapse;">
-  <tr>
-    <td style="padding-bottom:6px;border-bottom:2px solid ${emAccent};">
-      <div style="font-size:16px;font-weight:700;color:#0f172a;line-height:1.3;">${safeName}</div>
-      ${roleLine ? `<div style="font-size:13px;font-weight:600;color:${emAccent};margin-top:2px;">${roleLine}</div>` : ''}
-    </td>
-  </tr>
-  ${inlineContacts ? `<tr><td style="padding-top:8px;font-size:13px;line-height:1.5;color:#334155;">${inlineContacts}</td></tr>` : ''}
-</table>`;
-    } else {
-      html = `<table cellpadding="0" cellspacing="0" border="0" style="font-family:Arial,Helvetica,sans-serif;color:#0f172a;border-collapse:collapse;">
-  <tr>
-    <td style="border-left:4px solid ${emAccent};padding-left:14px;vertical-align:top;">
-      <table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
-        <tr><td style="font-size:17px;font-weight:700;color:#0f172a;line-height:1.3;">${safeName}</td></tr>
-        ${roleLine ? `<tr><td style="padding:2px 0 8px 0;font-size:13px;font-weight:600;color:${emAccent};line-height:1.35;">${roleLine}</td></tr>` : ''}
-        ${contactRowsHtml}
-      </table>
-    </td>
-  </tr>
-</table>`;
-    }
 
     lastEmailHtml = html;
     lastEmailPlain = [
-      rawName,
-      [rawRole, rawCompany].filter(Boolean).join(' · '),
-      rawPhone,
-      rawEmail,
-      rawSite,
-      rawSocial,
+      s.displayName,
+      s.rawRole,
+      s.rawEmail,
+      s.rawPhone,
+      s.rawSite,
+      s.rawAddress,
     ]
       .filter(Boolean)
       .join('\n');
@@ -5199,26 +5421,234 @@ function setupGeradorAssinatura() {
     if (emPreview) {
       emPreview.innerHTML = html;
     }
+    updatePhotoThumb();
   }
 
-  [emName, emRole, emCompany, emPhone, emEmail, emSite, emSocial].forEach((el) => {
+  function renderEmailCardCanvas() {
+    const s = getSigState();
+    const { ink, accent } = s.preset;
+    const items = [];
+    if (s.rawEmail) items.push({ kind: 'mail', text: s.rawEmail });
+    if (s.rawPhone) items.push({ kind: 'phone', text: s.rawPhone });
+    if (s.rawSite) {
+      items.push({
+        kind: 'globe',
+        text: s.rawSite.replace(/^https?:\/\//i, '').replace(/\/+$/, ''),
+      });
+    }
+    if (s.rawAddress) items.push({ kind: 'pin', text: s.rawAddress });
+
+    const measureCanvas = document.createElement('canvas');
+    const mctx = measureCanvas.getContext('2d');
+
+    const padX = 76;
+    const padY = 64;
+    const boxSize = 276;
+    const visualWidth = emVisualMode === 'emblem' && !(emVisualMode === 'photo' && uploadedPhotoImg)
+      ? boxSize + Math.round(boxSize * 0.16)
+      : boxSize;
+    const gapBetweenCols = 52;
+    const textColX = padX + visualWidth + gapBetweenCols;
+
+    mctx.font = '700 44px "Plus Jakarta Sans", "DM Sans", Arial, sans-serif';
+    let maxTextWidth = mctx.measureText(s.displayName).width;
+    mctx.font = '400 32px "Plus Jakarta Sans", "DM Sans", Arial, sans-serif';
+    if (s.rawRole) {
+      maxTextWidth = Math.max(maxTextWidth, mctx.measureText(s.rawRole).width);
+    }
+    mctx.font = '400 28px "Plus Jakarta Sans", "DM Sans", Arial, sans-serif';
+    for (const item of items) {
+      maxTextWidth = Math.max(maxTextWidth, 56 + mctx.measureText(item.text).width);
+    }
+
+    const minRightHeight =
+      (s.rawRole ? 96 : 56) + items.length * 50 + (items.length > 0 ? 10 : 0);
+    const contentHeight = Math.max(boxSize, minRightHeight);
+    const width = Math.max(1240, Math.ceil(textColX + maxTextWidth + padX));
+    const height = Math.max(460, Math.ceil(contentHeight + padY * 2));
+
+    const out = document.createElement('canvas');
+    out.width = width;
+    out.height = height;
+    const octx = out.getContext('2d');
+
+    if (s.cardBg !== 'transparent') {
+      octx.fillStyle = s.cardBg;
+      octx.fillRect(0, 0, width, height);
+    }
+
+    const visualY = Math.round((height - boxSize) / 2);
+    if (emVisualMode === 'photo' && uploadedPhotoImg) {
+      const iw = uploadedPhotoImg.naturalWidth || uploadedPhotoImg.width;
+      const ih = uploadedPhotoImg.naturalHeight || uploadedPhotoImg.height;
+      const side = Math.min(iw, ih);
+      const sx = (iw - side) / 2;
+      const sy = (ih - side) / 2;
+      octx.drawImage(uploadedPhotoImg, sx, sy, side, side, padX, visualY, boxSize, boxSize);
+    } else if (emVisualMode === 'initials') {
+      octx.fillStyle = ink;
+      octx.fillRect(padX, visualY, boxSize, boxSize);
+      octx.fillStyle = '#ECEAE2';
+      octx.font = '700 108px "Plus Jakarta Sans", "DM Sans", Arial, sans-serif';
+      octx.textAlign = 'center';
+      octx.textBaseline = 'middle';
+      octx.fillText(s.initials, padX + boxSize / 2, visualY + boxSize / 2 + 4);
+      octx.textAlign = 'left';
+    } else {
+      drawEditorialEmblem(octx, padX, visualY, boxSize, ink, s.cardBg);
+    }
+
+    let cursorY = Math.round((height - minRightHeight) / 2) + 22;
+    octx.textAlign = 'left';
+    octx.textBaseline = 'middle';
+    octx.fillStyle = ink;
+    octx.font = '700 44px "Plus Jakarta Sans", "DM Sans", Arial, sans-serif';
+    octx.fillText(s.displayName, textColX, cursorY);
+
+    if (s.rawRole) {
+      cursorY += 46;
+      octx.fillStyle = accent;
+      octx.font = '400 32px "Plus Jakarta Sans", "DM Sans", Arial, sans-serif';
+      octx.fillText(s.rawRole, textColX, cursorY);
+      cursorY += 42;
+    } else {
+      cursorY += 44;
+    }
+
+    const iconSize = 34;
+    for (const item of items) {
+      drawContactVectorIcon(octx, item.kind, textColX, cursorY - iconSize / 2, iconSize, ink);
+      octx.fillStyle = ink;
+      octx.font = '400 28px "Plus Jakarta Sans", "DM Sans", Arial, sans-serif';
+      octx.fillText(item.text, textColX + iconSize + 18, cursorY + 1);
+      cursorY += 50;
+    }
+
+    return out;
+  }
+
+  [emName, emRole, emEmail, emPhone, emSite, emAddress].forEach((el) => {
     el?.addEventListener('input', buildEmailSignature);
   });
 
-  emColorBtns.forEach((btn) => {
+  emUppercase?.addEventListener('change', buildEmailSignature);
+
+  emPresetBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
-      emAccent = btn.dataset.sigEmColor || '#171A3B';
-      emColorBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      emPreset = btn.dataset.sigEmPreset || 'editorial';
+      emPresetBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
       buildEmailSignature();
     });
   });
 
-  emLayoutBtns.forEach((btn) => {
+  emBgBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
-      emLayout = btn.dataset.sigEmLayout || 'classic';
-      emLayoutBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      emBgMode = btn.dataset.sigEmBg || 'cream';
+      emBgBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
       buildEmailSignature();
     });
+  });
+
+  emVisualBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const next = btn.dataset.sigEmVisual || 'emblem';
+      if (next === 'photo' && !uploadedPhotoDataUrl) {
+        emPhotoInput?.click();
+        return;
+      }
+      emVisualMode = next;
+      emVisualBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      buildEmailSignature();
+    });
+  });
+
+  emPhotoBtn?.addEventListener('click', () => {
+    emPhotoInput?.click();
+  });
+
+  emPhotoInput?.addEventListener('change', (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (emPhotoErr) emPhotoErr.hidden = true;
+
+    if (!file.type || !file.type.startsWith('image/')) {
+      if (emPhotoErr) {
+        emPhotoErr.textContent = M.assinatura.errPhotoType;
+        emPhotoErr.hidden = false;
+      }
+      emPhotoInput.value = '';
+      return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+      if (emPhotoErr) {
+        emPhotoErr.textContent = M.assinatura.errPhotoSize;
+        emPhotoErr.hidden = false;
+      }
+      emPhotoInput.value = '';
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const crop = document.createElement('canvas');
+        crop.width = 320;
+        crop.height = 320;
+        const cctx = crop.getContext('2d');
+        const side = Math.min(img.width, img.height);
+        const sx = (img.width - side) / 2;
+        const sy = (img.height - side) / 2;
+        cctx.drawImage(img, sx, sy, side, side, 0, 0, 320, 320);
+
+        uploadedPhotoDataUrl = crop.toDataURL('image/png');
+        uploadedPhotoImg = img;
+        emVisualMode = 'photo';
+        emVisualBtns.forEach((b) =>
+          b.setAttribute('aria-pressed', String(b.dataset.sigEmVisual === 'photo'))
+        );
+        buildEmailSignature();
+        showToast(M.assinatura.photoReady);
+      };
+      img.onerror = () => {
+        if (emPhotoErr) {
+          emPhotoErr.textContent = M.assinatura.errPhotoType;
+          emPhotoErr.hidden = false;
+        }
+      };
+      img.src = String(reader.result || '');
+    };
+    reader.readAsDataURL(file);
+  });
+
+  emPhotoRemoveBtn?.addEventListener('click', () => {
+    uploadedPhotoDataUrl = '';
+    uploadedPhotoImg = null;
+    if (emPhotoInput) emPhotoInput.value = '';
+    if (emPhotoErr) emPhotoErr.hidden = true;
+    emVisualMode = 'emblem';
+    emVisualBtns.forEach((b) =>
+      b.setAttribute('aria-pressed', String(b.dataset.sigEmVisual === 'emblem'))
+    );
+    buildEmailSignature();
+    showToast(M.assinatura.photoRemoved);
+  });
+
+  emDlPngBtn?.addEventListener('click', async () => {
+    if (document.fonts && document.fonts.ready) {
+      try {
+        await document.fonts.ready;
+      } catch {
+        // Proceed with fallback font
+      }
+    }
+    const cardCanvas = renderEmailCardCanvas();
+    const link = document.createElement('a');
+    link.download = 'assinatura-email.png';
+    link.href = cardCanvas.toDataURL('image/png');
+    link.click();
+    showToast(M.assinatura.dlCardSuccess);
   });
 
   emCopyRichBtn?.addEventListener('click', async () => {
@@ -5263,23 +5693,41 @@ function setupGeradorAssinatura() {
 
   emResetBtn?.addEventListener('click', () => {
     if (emName) emName.value = M.assinatura.defaultName;
+    if (emUppercase) emUppercase.checked = true;
     if (emRole) emRole.value = M.assinatura.defaultRole;
-    if (emCompany) emCompany.value = M.assinatura.defaultCompany;
-    if (emPhone) emPhone.value = M.assinatura.defaultPhone;
     if (emEmail) emEmail.value = M.assinatura.defaultEmail;
+    if (emPhone) emPhone.value = M.assinatura.defaultPhone;
     if (emSite) emSite.value = M.assinatura.defaultSite;
-    if (emSocial) emSocial.value = '@f2.apps';
+    if (emAddress) emAddress.value = M.assinatura.defaultAddress;
+    uploadedPhotoDataUrl = '';
+    uploadedPhotoImg = null;
+    if (emPhotoInput) emPhotoInput.value = '';
+    if (emPhotoErr) emPhotoErr.hidden = true;
+    emPreset = 'editorial';
+    emBgMode = 'cream';
+    emVisualMode = 'emblem';
+    emPresetBtns.forEach((b) =>
+      b.setAttribute('aria-pressed', String(b.dataset.sigEmPreset === 'editorial'))
+    );
+    emBgBtns.forEach((b) =>
+      b.setAttribute('aria-pressed', String(b.dataset.sigEmBg === 'cream'))
+    );
+    emVisualBtns.forEach((b) =>
+      b.setAttribute('aria-pressed', String(b.dataset.sigEmVisual === 'emblem'))
+    );
     buildEmailSignature();
     showToast(M.assinatura.cleared);
   });
 
   if (emName && !emName.value) emName.value = M.assinatura.defaultName;
   if (emRole && !emRole.value) emRole.value = M.assinatura.defaultRole;
-  if (emCompany && !emCompany.value) emCompany.value = M.assinatura.defaultCompany;
-  if (emPhone && !emPhone.value) emPhone.value = M.assinatura.defaultPhone;
   if (emEmail && !emEmail.value) emEmail.value = M.assinatura.defaultEmail;
+  if (emPhone && !emPhone.value) emPhone.value = M.assinatura.defaultPhone;
   if (emSite && !emSite.value) emSite.value = M.assinatura.defaultSite;
-  if (emSocial && !emSocial.value) emSocial.value = '@f2.apps';
+  if (emAddress && !emAddress.value) emAddress.value = M.assinatura.defaultAddress;
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(buildEmailSignature);
+  }
   buildEmailSignature();
 }
 

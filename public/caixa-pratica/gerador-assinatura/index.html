@@ -44,7 +44,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Caveat:wght@700&family=Dancing+Script:wght@700&family=Great+Vibes&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Caveat:wght@700&family=Dancing+Script:wght@700&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap"
       rel="stylesheet"
     />
     <script>(function(){try{var t=localStorage.getItem('cp-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.cpTheme=t;}}catch(e){}})();</script>
@@ -154,12 +154,97 @@
         </div>
 
         <div class="cp-segmented" role="group" aria-label="Tipo de assinatura">
-          <button type="button" class="cp-seg-btn" data-sig-tab="draw" aria-pressed="true">✍️ Assinatura para Documentos (PNG)</button>
-          <button type="button" class="cp-seg-btn" data-sig-tab="email" aria-pressed="false">✉️ Assinatura de E-mail (Gmail / Outlook)</button>
+          <button type="button" class="cp-seg-btn" data-sig-tab="email" aria-pressed="true">✉️ Assinatura de E-mail (Gmail / PNG)</button>
+          <button type="button" class="cp-seg-btn" data-sig-tab="draw" aria-pressed="false">✍️ Assinatura para Documentos (PNG)</button>
         </div>
 
-        <!-- ABA 1: ASSINATURA PNG -->
-        <div id="sig-panel-draw" style="margin-top: 16px;">
+        <!-- ABA 2: ASSINATURA DE E-MAIL (ABERTA POR PADRÃO) -->
+        <div id="sig-panel-email" style="margin-top: 18px;">
+          <form id="sig-email-form" novalidate>
+            <div class="cp-form-grid cols-2">
+              <div class="cp-field">
+                <label for="sig-em-name" class="cp-label">Nome completo *</label>
+                <input id="sig-em-name" type="text" class="cp-input" />
+                <label class="cp-sig-checkbox-row">
+                  <input id="sig-em-uppercase" type="checkbox" checked />
+                  <span>Exibir nome em MAIÚSCULAS</span>
+                </label>
+              </div>
+              <div class="cp-field">
+                <label for="sig-em-role" class="cp-label">Cargo / Especialidade</label>
+                <input id="sig-em-role" type="text" class="cp-input" />
+              </div>
+              <div class="cp-field">
+                <label for="sig-em-email" class="cp-label">E-mail</label>
+                <input id="sig-em-email" type="email" class="cp-input" />
+              </div>
+              <div class="cp-field">
+                <label for="sig-em-phone" class="cp-label">Telefone / WhatsApp</label>
+                <input id="sig-em-phone" type="tel" class="cp-input" />
+              </div>
+              <div class="cp-field">
+                <label for="sig-em-website" class="cp-label">Site</label>
+                <input id="sig-em-website" type="url" class="cp-input" />
+              </div>
+              <div class="cp-field">
+                <label for="sig-em-address" class="cp-label">Endereço / Cidade</label>
+                <input id="sig-em-address" type="text" class="cp-input" />
+              </div>
+            </div>
+
+            <div class="cp-sig-photo-upload">
+              <div id="sig-em-photo-thumb" class="cp-sig-photo-thumb" aria-hidden="true"></div>
+              <div class="cp-sig-photo-actions">
+                <input id="sig-em-photo" type="file" accept="image/png,image/jpeg,image/webp" hidden />
+                <button id="sig-em-photo-btn" type="button" class="cp-chip-btn">🖼️ Enviar foto ou logo</button>
+                <button id="sig-em-photo-remove" type="button" class="cp-chip-btn" hidden>🗑️ Remover foto</button>
+                <div class="cp-sig-tool-group" aria-label="Imagem à esquerda" style="margin-left: auto;">
+                  <button type="button" class="cp-chip-btn" data-sig-em-visual="emblem" aria-pressed="true">Emblema</button>
+                  <button type="button" class="cp-chip-btn" data-sig-em-visual="photo" aria-pressed="false">Foto/Logo</button>
+                  <button type="button" class="cp-chip-btn" data-sig-em-visual="initials" aria-pressed="false">Iniciais</button>
+                </div>
+              </div>
+            </div>
+            <p id="sig-em-photo-err" class="cp-error-msg" role="alert" hidden></p>
+
+            <div class="cp-sig-toolbar">
+              <div class="cp-sig-tool-group" aria-label="Paleta de cores">
+                <span style="font-size: 0.82rem; font-weight: 700; color: var(--cp-muted);">Paleta:</span>
+                <button type="button" class="cp-sig-preset-dot" data-sig-em-preset="editorial" aria-pressed="true" aria-label="Editorial Terracota" style="background: linear-gradient(135deg, #0D0D0D 50%, #B95C5C 50%);"></button>
+                <button type="button" class="cp-sig-preset-dot" data-sig-em-preset="f2" aria-pressed="false" aria-label="Azul e Verde" style="background: linear-gradient(135deg, #171A3B 50%, #00897B 50%);"></button>
+                <button type="button" class="cp-sig-preset-dot" data-sig-em-preset="corporate" aria-pressed="false" aria-label="Azul Corporativo" style="background: linear-gradient(135deg, #0F172A 50%, #2563EB 50%);"></button>
+                <button type="button" class="cp-sig-preset-dot" data-sig-em-preset="minimal" aria-pressed="false" aria-label="Minimal Grafite" style="background: linear-gradient(135deg, #18181B 50%, #52525B 50%);"></button>
+              </div>
+
+              <div class="cp-sig-tool-group" aria-label="Fundo do cartão">
+                <span style="font-size: 0.82rem; font-weight: 700; color: var(--cp-muted);">Fundo:</span>
+                <button type="button" class="cp-chip-btn" data-sig-em-bg="cream" aria-pressed="true">Creme</button>
+                <button type="button" class="cp-chip-btn" data-sig-em-bg="white" aria-pressed="false">Branco</button>
+                <button type="button" class="cp-chip-btn" data-sig-em-bg="transparent" aria-pressed="false">Transparente</button>
+              </div>
+            </div>
+          </form>
+
+          <div class="cp-email-preview-paper" aria-live="polite">
+            <div class="cp-email-preview-header">
+              <span>Prévia da assinatura de e-mail (processada 100% no navegador)</span>
+              <span>PNG alta resolução + Gmail / Outlook</span>
+            </div>
+            <div class="cp-sig-em-preview-frame">
+              <div id="sig-email-preview"></div>
+            </div>
+          </div>
+
+          <div class="cp-btn-row" style="margin-top: 18px;">
+            <button id="sig-em-dl-png" type="button" class="cp-gradient-btn" style="flex: 1; min-width: 210px;">⬇️ Baixar Cartão em PNG</button>
+            <button id="sig-em-copy-rich" type="button" class="cp-primary-btn">📋 Copiar para Gmail / Outlook</button>
+            <button id="sig-em-copy-html" type="button" class="cp-secondary-btn">&lt;/&gt; Copiar HTML</button>
+            <button id="sig-em-reset" type="button" class="cp-secondary-btn">🔄 Restaurar</button>
+          </div>
+        </div>
+
+        <!-- ABA 1: ASSINATURA PNG MANUSCRITA -->
+        <div id="sig-panel-draw" style="margin-top: 16px;" hidden>
           <div class="cp-segmented" role="group" aria-label="Modo de criação" style="max-width: 420px;">
             <button type="button" class="cp-seg-btn" data-sig-input-mode="hand" aria-pressed="true">✍️ Desenhar na tela</button>
             <button type="button" class="cp-seg-btn" data-sig-input-mode="type" aria-pressed="false">⌨️ Digitar assinatura</button>
@@ -215,75 +300,6 @@
             <button id="sig-dl-transparent" type="button" class="cp-gradient-btn" style="flex: 1; min-width: 220px;">⬇️ Baixar PNG Transparente</button>
             <button id="sig-dl-white" type="button" class="cp-secondary-btn">⬇️ Baixar Fundo Branco</button>
             <button id="sig-copy-img" type="button" class="cp-primary-btn">📋 Copiar Imagem</button>
-          </div>
-        </div>
-
-        <!-- ABA 2: ASSINATURA DE E-MAIL -->
-        <div id="sig-panel-email" style="margin-top: 18px;" hidden>
-          <form id="sig-email-form" novalidate>
-            <div class="cp-form-grid cols-2">
-              <div class="cp-field">
-                <label for="sig-em-name" class="cp-label">Nome completo *</label>
-                <input id="sig-em-name" type="text" class="cp-input" />
-              </div>
-              <div class="cp-field">
-                <label for="sig-em-role" class="cp-label">Cargo / Especialidade</label>
-                <input id="sig-em-role" type="text" class="cp-input" />
-              </div>
-              <div class="cp-field">
-                <label for="sig-em-company" class="cp-label">Empresa / Marca</label>
-                <input id="sig-em-company" type="text" class="cp-input" />
-              </div>
-              <div class="cp-field">
-                <label for="sig-em-phone" class="cp-label">WhatsApp / Telefone (vira link clicável)</label>
-                <input id="sig-em-phone" type="tel" class="cp-input" />
-              </div>
-              <div class="cp-field">
-                <label for="sig-em-email" class="cp-label">E-mail profissional</label>
-                <input id="sig-em-email" type="email" class="cp-input" />
-              </div>
-              <div class="cp-field">
-                <label for="sig-em-website" class="cp-label">Site ou Portfólio</label>
-                <input id="sig-em-website" type="url" class="cp-input" />
-              </div>
-            </div>
-
-            <div class="cp-field" style="margin-top: 14px;">
-              <label for="sig-em-social" class="cp-label">Instagram ou LinkedIn (opcional)</label>
-              <input id="sig-em-social" type="text" placeholder="@seuusuario" class="cp-input" />
-            </div>
-
-            <div class="cp-sig-toolbar">
-              <div class="cp-sig-tool-group" aria-label="Cor da assinatura de e-mail">
-                <span style="font-size: 0.82rem; font-weight: 700; color: var(--cp-muted);">Cor:</span>
-                <button type="button" class="cp-color-dot" data-sig-em-color="#171A3B" aria-pressed="true" aria-label="Azul Escuro F2" style="background: #171A3B;"></button>
-                <button type="button" class="cp-color-dot" data-sig-em-color="#009980" aria-pressed="false" aria-label="Verde CaixaPrática" style="background: #009980;"></button>
-                <button type="button" class="cp-color-dot" data-sig-em-color="#2563EB" aria-pressed="false" aria-label="Azul Corporativo" style="background: #2563EB;"></button>
-                <button type="button" class="cp-color-dot" data-sig-em-color="#7C3AED" aria-pressed="false" aria-label="Roxo Criativo" style="background: #7C3AED;"></button>
-                <button type="button" class="cp-color-dot" data-sig-em-color="#0F172A" aria-pressed="false" aria-label="Grafite" style="background: #0F172A;"></button>
-              </div>
-
-              <div class="cp-sig-tool-group" aria-label="Modelo de layout">
-                <span style="font-size: 0.82rem; font-weight: 700; color: var(--cp-muted);">Estilo:</span>
-                <button type="button" class="cp-chip-btn" data-sig-em-layout="classic" aria-pressed="true">Clássico</button>
-                <button type="button" class="cp-chip-btn" data-sig-em-layout="modern" aria-pressed="false">Iniciais</button>
-                <button type="button" class="cp-chip-btn" data-sig-em-layout="minimal" aria-pressed="false">Minimalista</button>
-              </div>
-            </div>
-          </form>
-
-          <div class="cp-email-preview-paper" aria-live="polite">
-            <div class="cp-email-preview-header">
-              <span>Prévia pronta para Gmail, Outlook e Apple Mail</span>
-              <span>Links clicáveis incluídos</span>
-            </div>
-            <div id="sig-email-preview"></div>
-          </div>
-
-          <div class="cp-btn-row" style="margin-top: 18px;">
-            <button id="sig-em-copy-rich" type="button" class="cp-gradient-btn" style="flex: 1; min-width: 240px;">📋 Copiar Assinatura (Gmail / Outlook)</button>
-            <button id="sig-em-copy-html" type="button" class="cp-secondary-btn">&lt;/&gt; Copiar HTML</button>
-            <button id="sig-em-reset" type="button" class="cp-secondary-btn">🔄 Restaurar</button>
           </div>
         </div>
       </section>
