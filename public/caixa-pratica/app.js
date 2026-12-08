@@ -295,12 +295,12 @@ const CP_I18N = {
       copyHtmlSuccess: 'Código HTML da assinatura copiado!',
       photoReady: 'Foto ou logo aplicada localmente na assinatura.',
       photoRemoved: 'Foto removida. Emblema editorial restaurado.',
-      defaultName: 'Ivone Junqueira',
-      defaultRole: 'produtora cultural',
-      defaultEmail: 'ola@grandesite.com.br',
-      defaultPhone: '(12) 3456-7890',
-      defaultSite: 'www.grandesite.com.br',
-      defaultAddress: 'Rua Alegre, 123. Cidade Brasileira',
+      defaultName: 'Camila Vasconcelos',
+      defaultRole: 'Arquiteta & Urbanista',
+      defaultEmail: 'camila@atelierforma.com.br',
+      defaultPhone: '(11) 98420-3100',
+      defaultSite: 'www.atelierforma.com.br',
+      defaultAddress: 'Av. Paulista, 1400 · São Paulo, SP',
       cleared: 'Assinatura restaurada.',
     },
     orcPresets: {
@@ -614,11 +614,11 @@ const CP_I18N = {
       photoReady: 'Photo or logo applied locally to your signature.',
       photoRemoved: 'Photo removed. Default editorial emblem restored.',
       defaultName: 'Claire Bennett',
-      defaultRole: 'cultural producer',
-      defaultEmail: 'hello@creativestudio.com',
-      defaultPhone: '(555) 234-5678',
-      defaultSite: 'www.creativestudio.com',
-      defaultAddress: '123 Oak Street, Portland, OR',
+      defaultRole: 'Creative Director',
+      defaultEmail: 'claire@northstarstudio.co',
+      defaultPhone: '(415) 890-2410',
+      defaultSite: 'www.northstarstudio.co',
+      defaultAddress: '450 Sutter St · San Francisco, CA',
       cleared: 'Signature reset.',
     },
     orcPresets: {
@@ -932,11 +932,11 @@ const CP_I18N = {
       photoReady: 'Foto o logotipo aplicado localmente en tu firma.',
       photoRemoved: 'Foto eliminada. Emblema editorial restaurado.',
       defaultName: 'Lucía Fernández',
-      defaultRole: 'productora cultural',
-      defaultEmail: 'hola@estudiosur.es',
-      defaultPhone: '(600) 123-456',
-      defaultSite: 'www.estudiosur.es',
-      defaultAddress: 'Calle Mayor, 123. Madrid',
+      defaultRole: 'Directora Creativa',
+      defaultEmail: 'lucia@estudiotrazo.es',
+      defaultPhone: '(91) 542-8190',
+      defaultSite: 'www.estudiotrazo.es',
+      defaultAddress: 'Calle Alcalá, 210 · Madrid',
       cleared: 'Firma restablecida.',
     },
     orcPresets: {
@@ -5079,7 +5079,7 @@ function setupGeradorAssinatura() {
     });
   });
 
-  // Tab 1 (default): Editorial Email Signature + PNG Card Generator
+  // Tab 1 (default): Email Signature + PNG Card Generator (4 original layouts)
   const emName = document.getElementById('sig-em-name');
   const emUppercase = document.getElementById('sig-em-uppercase');
   const emRole = document.getElementById('sig-em-role');
@@ -5093,6 +5093,8 @@ function setupGeradorAssinatura() {
   const emPhotoThumb = document.getElementById('sig-em-photo-thumb');
   const emPhotoErr = document.getElementById('sig-em-photo-err');
   const emPreview = document.getElementById('sig-email-preview');
+  const emPreviewFrame = document.getElementById('sig-em-preview-frame');
+  const emLayoutBtns = Array.from(document.querySelectorAll('[data-sig-em-layout]'));
   const emPresetBtns = Array.from(document.querySelectorAll('[data-sig-em-preset]'));
   const emBgBtns = Array.from(document.querySelectorAll('[data-sig-em-bg]'));
   const emVisualBtns = Array.from(document.querySelectorAll('[data-sig-em-visual]'));
@@ -5102,20 +5104,21 @@ function setupGeradorAssinatura() {
   const emResetBtn = document.getElementById('sig-em-reset');
 
   const SIG_PRESETS = {
-    editorial: { ink: '#0D0D0D', accent: '#B95C5C' },
-    f2: { ink: '#171A3B', accent: '#00897B' },
-    corporate: { ink: '#0F172A', accent: '#2563EB' },
-    minimal: { ink: '#18181B', accent: '#52525B' },
+    f2: { ink: '#171A3B', accent: '#00897B', soft: '#F0F9F7', border: '#D7E9E5' },
+    editorial: { ink: '#1C1917', accent: '#B95C5C', soft: '#FBF6F5', border: '#EAE0DC' },
+    corporate: { ink: '#0F172A', accent: '#2563EB', soft: '#EFF6FF', border: '#DBEAFE' },
+    minimal: { ink: '#18181B', accent: '#B45309', soft: '#FAF8F5', border: '#E7E5E4' },
   };
 
   const SIG_BGS = {
-    cream: '#ECEAE2',
     white: '#FFFFFF',
+    cream: '#F7F5F0',
     transparent: 'transparent',
   };
 
-  let emPreset = 'editorial';
-  let emBgMode = 'cream';
+  let emLayout = 'bento'; // 'bento' | 'faixa' | 'duotone' | 'editorial'
+  let emPreset = 'f2';
+  let emBgMode = 'white';
   let emVisualMode = 'emblem'; // 'emblem' | 'photo' | 'initials'
   let uploadedPhotoDataUrl = '';
   let uploadedPhotoImg = null;
@@ -5123,10 +5126,26 @@ function setupGeradorAssinatura() {
   let lastEmailPlain = '';
   const iconPngCache = new Map();
 
+  function drawRoundedRectPath(targetCtx, x, y, w, h, r) {
+    const radius = Math.min(r, w / 2, h / 2);
+    targetCtx.beginPath();
+    targetCtx.moveTo(x + radius, y);
+    targetCtx.lineTo(x + w - radius, y);
+    targetCtx.quadraticCurveTo(x + w, y, x + w, y + radius);
+    targetCtx.lineTo(x + w, y + h - radius);
+    targetCtx.quadraticCurveTo(x + w, y + h, x + w - radius, y + h);
+    targetCtx.lineTo(x + radius, y + h);
+    targetCtx.quadraticCurveTo(x, y + h, x, y + h - radius);
+    targetCtx.lineTo(x, y + radius);
+    targetCtx.quadraticCurveTo(x, y, x + radius, y);
+    targetCtx.closePath();
+  }
+
   function drawContactVectorIcon(targetCtx, kind, x, y, size, bgColor) {
     targetCtx.save();
+    drawRoundedRectPath(targetCtx, x, y, size, size, size * 0.24);
     targetCtx.fillStyle = bgColor;
-    targetCtx.fillRect(x, y, size, size);
+    targetCtx.fill();
 
     const cx = x + size / 2;
     const cy = y + size / 2;
@@ -5140,10 +5159,8 @@ function setupGeradorAssinatura() {
       const h = size * 0.38;
       const rx = cx - w / 2;
       const ry = cy - h / 2;
-      targetCtx.lineWidth = Math.max(1.5, size * 0.08);
-      targetCtx.fillRect(rx, ry, w, h);
-      targetCtx.strokeStyle = bgColor;
-      targetCtx.lineWidth = Math.max(1.4, size * 0.08);
+      targetCtx.lineWidth = Math.max(1.4, size * 0.075);
+      targetCtx.strokeRect(rx, ry, w, h);
       targetCtx.beginPath();
       targetCtx.moveTo(rx + size * 0.03, ry + size * 0.04);
       targetCtx.lineTo(cx, cy + size * 0.04);
@@ -5155,36 +5172,32 @@ function setupGeradorAssinatura() {
       targetCtx.translate(x, y);
       targetCtx.scale(s, s);
       targetCtx.beginPath();
-      targetCtx.moveTo(6.6, 5.4);
-      targetCtx.lineTo(9.4, 5.4);
+      targetCtx.moveTo(6.8, 5.5);
+      targetCtx.lineTo(9.4, 5.5);
       targetCtx.lineTo(10.5, 8.8);
       targetCtx.lineTo(8.7, 10.3);
       targetCtx.quadraticCurveTo(10.2, 13.4, 13.7, 15.3);
       targetCtx.lineTo(15.2, 13.5);
-      targetCtx.lineTo(18.6, 14.6);
-      targetCtx.lineTo(18.6, 17.4);
-      targetCtx.quadraticCurveTo(18.6, 18.7, 17.2, 18.7);
-      targetCtx.bezierCurveTo(10.6, 18.3, 5.7, 13.4, 5.3, 6.8);
-      targetCtx.quadraticCurveTo(5.3, 5.4, 6.6, 5.4);
+      targetCtx.lineTo(18.5, 14.6);
+      targetCtx.lineTo(18.5, 17.3);
+      targetCtx.quadraticCurveTo(18.5, 18.6, 17.1, 18.6);
+      targetCtx.bezierCurveTo(10.6, 18.2, 5.8, 13.4, 5.4, 6.9);
+      targetCtx.quadraticCurveTo(5.4, 5.5, 6.8, 5.5);
       targetCtx.closePath();
       targetCtx.fill();
       targetCtx.restore();
     } else if (kind === 'globe') {
-      const r = size * 0.34;
+      const r = size * 0.32;
       targetCtx.lineWidth = Math.max(1.2, size * 0.055);
       targetCtx.beginPath();
       targetCtx.arc(cx, cy, r, 0, Math.PI * 2);
       targetCtx.stroke();
       targetCtx.beginPath();
-      targetCtx.ellipse(cx, cy, r * 0.48, r, 0, 0, Math.PI * 2);
+      targetCtx.ellipse(cx, cy, r * 0.46, r, 0, 0, Math.PI * 2);
       targetCtx.stroke();
       targetCtx.beginPath();
       targetCtx.moveTo(cx - r, cy);
       targetCtx.lineTo(cx + r, cy);
-      targetCtx.moveTo(cx - r * 0.86, cy - r * 0.46);
-      targetCtx.lineTo(cx + r * 0.86, cy - r * 0.46);
-      targetCtx.moveTo(cx - r * 0.86, cy + r * 0.46);
-      targetCtx.lineTo(cx + r * 0.86, cy + r * 0.46);
       targetCtx.stroke();
     } else if (kind === 'pin') {
       const s = size / 24;
@@ -5192,16 +5205,16 @@ function setupGeradorAssinatura() {
       targetCtx.translate(x, y);
       targetCtx.scale(s, s);
       targetCtx.beginPath();
-      targetCtx.moveTo(12, 4.5);
-      targetCtx.bezierCurveTo(8.7, 4.5, 6.2, 7.0, 6.2, 10.2);
-      targetCtx.bezierCurveTo(6.2, 14.3, 12, 19.6, 12, 19.6);
-      targetCtx.bezierCurveTo(12, 19.6, 17.8, 14.3, 17.8, 10.2);
-      targetCtx.bezierCurveTo(17.8, 7.0, 15.3, 4.5, 12, 4.5);
+      targetCtx.moveTo(12, 4.6);
+      targetCtx.bezierCurveTo(8.8, 4.6, 6.3, 7.1, 6.3, 10.2);
+      targetCtx.bezierCurveTo(6.3, 14.2, 12, 19.4, 12, 19.4);
+      targetCtx.bezierCurveTo(12, 19.4, 17.7, 14.2, 17.7, 10.2);
+      targetCtx.bezierCurveTo(17.7, 7.1, 15.2, 4.6, 12, 4.6);
       targetCtx.closePath();
       targetCtx.fill();
       targetCtx.fillStyle = bgColor;
       targetCtx.beginPath();
-      targetCtx.arc(12, 10.1, 2.3, 0, Math.PI * 2);
+      targetCtx.arc(12, 10.1, 2.2, 0, Math.PI * 2);
       targetCtx.fill();
       targetCtx.restore();
     }
@@ -5209,7 +5222,7 @@ function setupGeradorAssinatura() {
   }
 
   function getSigIconPng(kind, bgColor) {
-    const key = `${kind}:${bgColor}`;
+    const key = `v2:${kind}:${bgColor}`;
     if (iconPngCache.has(key)) return iconPngCache.get(key);
     const c = document.createElement('canvas');
     c.width = 48;
@@ -5221,83 +5234,112 @@ function setupGeradorAssinatura() {
     return url;
   }
 
-  function drawEditorialEmblem(targetCtx, x, y, boxSize, inkColor, cutColor) {
-    const ext = Math.round(boxSize * 0.16);
+  // Original architectural layered prism mark
+  function drawStudioMark(targetCtx, x, y, boxSize, inkColor, accentColor) {
     targetCtx.save();
+    drawRoundedRectPath(targetCtx, x, y, boxSize, boxSize, boxSize * 0.22);
     targetCtx.fillStyle = inkColor;
-    targetCtx.fillRect(x, y, boxSize, boxSize);
+    targetCtx.fill();
+    targetCtx.clip();
 
-    const lineStart = x + boxSize * 0.48;
-    const lineWidthInside = x + boxSize - lineStart;
-    const lineHeight = Math.max(2, Math.round(boxSize * 0.015));
-    const offsets = [0.31, 0.385, 0.46];
+    // Soft glowing geometric corner ribbon
+    targetCtx.fillStyle = accentColor;
+    targetCtx.beginPath();
+    targetCtx.moveTo(x + boxSize * 0.42, y + boxSize);
+    targetCtx.lineTo(x + boxSize, y + boxSize * 0.34);
+    targetCtx.lineTo(x + boxSize, y + boxSize);
+    targetCtx.closePath();
+    targetCtx.fill();
 
-    for (const ratio of offsets) {
-      const ly = Math.round(y + boxSize * ratio);
-      if (!cutColor || cutColor === 'transparent') {
-        targetCtx.clearRect(lineStart, ly, lineWidthInside + 1, lineHeight);
-      } else {
-        targetCtx.fillStyle = cutColor;
-        targetCtx.fillRect(lineStart, ly, lineWidthInside + 1, lineHeight);
-      }
-      targetCtx.fillStyle = inkColor;
-      targetCtx.fillRect(x + boxSize, ly, ext, lineHeight);
-    }
+    // Inner clean frame & diamond prism
+    const pad = boxSize * 0.23;
+    const midX = x + boxSize * 0.5;
+    const midY = y + boxSize * 0.5;
+    const half = boxSize * 0.21;
+
+    targetCtx.strokeStyle = '#FFFFFF';
+    targetCtx.lineWidth = Math.max(2.5, boxSize * 0.045);
+    targetCtx.beginPath();
+    targetCtx.moveTo(midX, midY - half);
+    targetCtx.lineTo(midX + half, midY);
+    targetCtx.lineTo(midX, midY + half);
+    targetCtx.lineTo(midX - half, midY);
+    targetCtx.closePath();
+    targetCtx.stroke();
+
+    targetCtx.fillStyle = '#FFFFFF';
+    targetCtx.beginPath();
+    targetCtx.arc(x + pad, y + pad, boxSize * 0.055, 0, Math.PI * 2);
+    targetCtx.fill();
+
     targetCtx.restore();
   }
 
-  function getEmblemDataUrl(inkColor, cutColor) {
-    const key = `emblem:${inkColor}:${cutColor}`;
+  function getEmblemDataUrl(inkColor, accentColor) {
+    const key = `prism:${inkColor}:${accentColor}`;
     if (iconPngCache.has(key)) return iconPngCache.get(key);
-    const boxSize = 264;
-    const ext = Math.round(boxSize * 0.16);
     const c = document.createElement('canvas');
-    c.width = boxSize + ext;
-    c.height = boxSize;
+    c.width = 256;
+    c.height = 256;
     const ectx = c.getContext('2d');
-    drawEditorialEmblem(ectx, 0, 0, boxSize, inkColor, cutColor);
+    drawStudioMark(ectx, 0, 0, 256, inkColor, accentColor);
     const url = c.toDataURL('image/png');
     iconPngCache.set(key, url);
     return url;
   }
 
-  function getInitialsDataUrl(initials, inkColor) {
-    const key = `init:${initials}:${inkColor}`;
+  function getInitialsDataUrl(initials, inkColor, accentColor, circular) {
+    const key = `init2:${initials}:${inkColor}:${accentColor}:${circular ? '1' : '0'}`;
     if (iconPngCache.has(key)) return iconPngCache.get(key);
     const c = document.createElement('canvas');
-    c.width = 264;
-    c.height = 264;
+    c.width = 256;
+    c.height = 256;
     const tctx = c.getContext('2d');
+    drawRoundedRectPath(tctx, 0, 0, 256, 256, circular ? 128 : 48);
     tctx.fillStyle = inkColor;
-    tctx.fillRect(0, 0, 264, 264);
-    tctx.fillStyle = '#ECEAE2';
-    tctx.font = '700 104px "Plus Jakarta Sans", Arial, sans-serif';
+    tctx.fill();
+    tctx.strokeStyle = accentColor;
+    tctx.lineWidth = 10;
+    tctx.stroke();
+
+    tctx.fillStyle = '#FFFFFF';
+    tctx.font = '700 96px "Plus Jakarta Sans", Arial, sans-serif';
     tctx.textAlign = 'center';
     tctx.textBaseline = 'middle';
-    tctx.fillText(initials, 132, 136);
+    tctx.fillText(initials, 128, 132);
     const url = c.toDataURL('image/png');
     iconPngCache.set(key, url);
     return url;
+  }
+
+  function getVisualDataUrl(s, circular) {
+    if (emVisualMode === 'photo' && uploadedPhotoDataUrl) {
+      return uploadedPhotoDataUrl;
+    }
+    if (emVisualMode === 'initials') {
+      return getInitialsDataUrl(s.initials, s.preset.ink, s.preset.accent, circular);
+    }
+    return getEmblemDataUrl(s.preset.ink, s.preset.accent);
   }
 
   function getSigState() {
     const rawName = (emName?.value || '').trim() || M.assinatura.defaultName;
-    const isUppercase = emUppercase ? emUppercase.checked : true;
+    const isUppercase = emUppercase ? emUppercase.checked : false;
     const displayName = isUppercase ? rawName.toUpperCase() : rawName;
     const rawRole = (emRole?.value || '').trim();
     const rawEmail = (emEmail?.value || '').trim();
     const rawPhone = (emPhone?.value || '').trim();
     const rawSite = (emSite?.value || '').trim();
     const rawAddress = (emAddress?.value || '').trim();
-    const preset = SIG_PRESETS[emPreset] || SIG_PRESETS.editorial;
-    const cardBg = SIG_BGS[emBgMode] || '#ECEAE2';
+    const preset = SIG_PRESETS[emPreset] || SIG_PRESETS.f2;
+    const cardBg = SIG_BGS[emBgMode] || '#FFFFFF';
     const initials =
       rawName
         .split(/\s+/)
         .filter(Boolean)
         .slice(0, 2)
         .map((p) => p[0].toUpperCase())
-        .join('') || 'IJ';
+        .join('') || 'CP';
 
     return {
       rawName,
@@ -5319,8 +5361,8 @@ function setupGeradorAssinatura() {
       emPhotoThumb.innerHTML = `<img src="${uploadedPhotoDataUrl}" alt="" />`;
       if (emPhotoRemoveBtn) emPhotoRemoveBtn.hidden = false;
     } else {
-      const preset = SIG_PRESETS[emPreset] || SIG_PRESETS.editorial;
-      const previewUrl = getEmblemDataUrl(preset.ink, '#ECEAE2');
+      const preset = SIG_PRESETS[emPreset] || SIG_PRESETS.f2;
+      const previewUrl = getEmblemDataUrl(preset.ink, preset.accent);
       emPhotoThumb.innerHTML = `<img src="${previewUrl}" alt="" style="object-fit:contain;padding:4px;" />`;
       if (emPhotoRemoveBtn) emPhotoRemoveBtn.hidden = true;
     }
@@ -5328,7 +5370,7 @@ function setupGeradorAssinatura() {
 
   function buildEmailSignature() {
     const s = getSigState();
-    const { ink, accent } = s.preset;
+    const { ink, accent, soft, border } = s.preset;
     const safeName = escapeSigHtml(s.displayName);
     const safeRole = escapeSigHtml(s.rawRole);
     const safeEmail = escapeSigHtml(s.rawEmail);
@@ -5340,63 +5382,106 @@ function setupGeradorAssinatura() {
     const siteHref = sanitizeSigUrl(s.rawSite);
     const safeSiteDisplay = escapeSigHtml(s.rawSite.replace(/^https?:\/\//i, '').replace(/\/+$/, ''));
 
-    let leftBlockHtml = '';
-    if (emVisualMode === 'photo' && uploadedPhotoDataUrl) {
-      leftBlockHtml = `<img src="${uploadedPhotoDataUrl}" alt="${escapeSigHtml(s.rawName)}" width="132" height="132" style="display:block;width:132px;height:132px;object-fit:cover;border:0;" />`;
-    } else if (emVisualMode === 'initials') {
-      const initPng = getInitialsDataUrl(s.initials, ink);
-      leftBlockHtml = `<img src="${initPng}" alt="${escapeSigHtml(s.initials)}" width="132" height="132" style="display:block;width:132px;height:132px;border:0;" />`;
-    } else {
-      const emblemPng = getEmblemDataUrl(ink, s.cardBg);
-      leftBlockHtml = `<img src="${emblemPng}" alt="" width="153" height="132" style="display:block;width:153px;height:132px;border:0;" />`;
-    }
-
-    const rows = [];
+    const contacts = [];
     if (safeEmail) {
-      rows.push({
+      contacts.push({
+        kind: 'mail',
         icon: getSigIconPng('mail', ink),
-        content: `<a href="mailto:${safeEmail}" style="color:${ink};text-decoration:none;">${safeEmail}</a>`,
+        accentIcon: getSigIconPng('mail', accent),
+        html: `<a href="mailto:${safeEmail}" style="color:${ink};text-decoration:none;">${safeEmail}</a>`,
       });
     }
     if (safePhone) {
-      rows.push({
+      contacts.push({
+        kind: 'phone',
         icon: getSigIconPng('phone', ink),
-        content: waHref
+        accentIcon: getSigIconPng('phone', accent),
+        html: waHref
           ? `<a href="${escapeSigHtml(waHref)}" style="color:${ink};text-decoration:none;" target="_blank" rel="noopener noreferrer">${safePhone}</a>`
           : `<span style="color:${ink};">${safePhone}</span>`,
       });
     }
     if (safeSiteDisplay && siteHref) {
-      rows.push({
+      contacts.push({
+        kind: 'globe',
         icon: getSigIconPng('globe', ink),
-        content: `<a href="${escapeSigHtml(siteHref)}" style="color:${ink};text-decoration:none;" target="_blank" rel="noopener noreferrer">${safeSiteDisplay}</a>`,
+        accentIcon: getSigIconPng('globe', accent),
+        html: `<a href="${escapeSigHtml(siteHref)}" style="color:${ink};text-decoration:none;font-weight:600;" target="_blank" rel="noopener noreferrer">${safeSiteDisplay}</a>`,
       });
     }
     if (safeAddress) {
-      rows.push({
+      contacts.push({
+        kind: 'pin',
         icon: getSigIconPng('pin', ink),
-        content: `<span style="color:${ink};">${safeAddress}</span>`,
+        accentIcon: getSigIconPng('pin', accent),
+        html: `<span style="color:${ink};">${safeAddress}</span>`,
       });
     }
 
-    const contactRowsHtml = rows
-      .map(
-        (r) =>
-          `<tr><td style="padding:3px 0;"><table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;"><tr><td style="width:24px;vertical-align:middle;padding-right:10px;"><img src="${r.icon}" alt="" width="22" height="22" style="display:block;width:22px;height:22px;border:0;" /></td><td style="vertical-align:middle;font-size:14px;line-height:1.35;color:${ink};">${r.content}</td></tr></table></td></tr>`
-      )
-      .join('');
-
     const bgCss = s.cardBg === 'transparent' ? 'transparent' : s.cardBg;
-    const html = `<table cellpadding="0" cellspacing="0" border="0" style="background-color:${bgCss};font-family:'Plus Jakarta Sans','DM Sans',Arial,Helvetica,sans-serif;color:${ink};border-collapse:collapse;">
+    const isCircle = emLayout === 'bento' || emLayout === 'duotone';
+    const visualUrl = getVisualDataUrl(s, isCircle);
+    const visualAlt = emVisualMode === 'photo' ? escapeSigHtml(s.rawName) : '';
+    const avatarRadius = isCircle ? '999px' : '14px';
+
+    let html = '';
+
+    if (emLayout === 'bento') {
+      // Layout 1: Modern 2-Row Bento Card (Top Identity Header + 2x2 Contact Grid)
+      const headerBg = s.cardBg === 'transparent' ? 'transparent' : soft;
+      const cellBorder = s.cardBg === 'transparent' ? 'rgba(15,23,42,0.12)' : border;
+      const gridRows = [];
+      for (let i = 0; i < contacts.length; i += 2) {
+        const leftItem = contacts[i];
+        const rightItem = contacts[i + 1];
+        const renderCell = (item) =>
+          item
+            ? `<td style="padding:5px 18px 5px 0;vertical-align:middle;"><table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;"><tr><td style="width:22px;vertical-align:middle;padding-right:8px;"><img src="${item.accentIcon}" alt="" width="20" height="20" style="display:block;width:20px;height:20px;border:0;" /></td><td style="vertical-align:middle;font-size:13px;line-height:1.35;color:${ink};white-space:nowrap;">${item.html}</td></tr></table></td>`
+            : '<td></td>';
+        gridRows.push(`<tr>${renderCell(leftItem)}${renderCell(rightItem)}</tr>`);
+      }
+
+      html = `<table cellpadding="0" cellspacing="0" border="0" style="background-color:${bgCss};font-family:'Plus Jakarta Sans','DM Sans',Arial,Helvetica,sans-serif;color:${ink};border-collapse:collapse;border:1px solid ${cellBorder};">
   <tr>
-    <td style="padding:26px 28px;">
+    <td style="background-color:${headerBg};padding:18px 24px;border-bottom:2px solid ${accent};">
       <table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
         <tr>
-          <td style="vertical-align:middle;padding-right:20px;">${leftBlockHtml}</td>
+          <td style="vertical-align:middle;padding-right:16px;">
+            <img src="${visualUrl}" alt="${visualAlt}" width="68" height="68" style="display:block;width:68px;height:68px;border-radius:${avatarRadius};object-fit:cover;border:2px solid ${accent};" />
+          </td>
           <td style="vertical-align:middle;">
+            <div style="font-size:19px;font-weight:700;letter-spacing:0.02em;color:${ink};line-height:1.2;">${safeName}</div>
+            ${safeRole ? `<div style="margin-top:4px;font-size:13.5px;font-weight:600;color:${accent};line-height:1.3;">${safeRole}</div>` : ''}
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+  ${contacts.length ? `<tr><td style="padding:14px 24px;"><table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">${gridRows.join('')}</table></td></tr>` : ''}
+</table>`;
+    } else if (emLayout === 'faixa') {
+      // Layout 2: Sleek Vertical Accent Ribbon + Left Avatar + Hairline Rule
+      const contactRowsHtml = contacts
+        .map(
+          (c) =>
+            `<tr><td style="padding:3px 0;"><table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;"><tr><td style="width:22px;vertical-align:middle;padding-right:9px;"><img src="${c.accentIcon}" alt="" width="19" height="19" style="display:block;width:19px;height:19px;border:0;" /></td><td style="vertical-align:middle;font-size:13.5px;line-height:1.35;color:${ink};">${c.html}</td></tr></table></td></tr>`
+        )
+        .join('');
+
+      html = `<table cellpadding="0" cellspacing="0" border="0" style="background-color:${bgCss};font-family:'Plus Jakarta Sans','DM Sans',Arial,Helvetica,sans-serif;color:${ink};border-collapse:collapse;">
+  <tr>
+    <td style="width:6px;background-color:${accent};font-size:0;line-height:0;">&nbsp;</td>
+    <td style="padding:22px 26px 22px 20px;">
+      <table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
+        <tr>
+          <td style="vertical-align:top;padding-right:18px;">
+            <img src="${visualUrl}" alt="${visualAlt}" width="92" height="92" style="display:block;width:92px;height:92px;border-radius:16px;object-fit:cover;border:0;" />
+          </td>
+          <td style="vertical-align:top;">
             <table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
-              <tr><td style="font-size:21px;font-weight:700;letter-spacing:0.06em;color:${ink};line-height:1.2;">${safeName}</td></tr>
-              ${safeRole ? `<tr><td style="padding:3px 0 12px 0;font-size:16px;font-weight:400;color:${accent};line-height:1.3;">${safeRole}</td></tr>` : '<tr><td style="height:10px;"></td></tr>'}
+              <tr><td style="font-size:19px;font-weight:700;color:${ink};line-height:1.2;">${safeName}</td></tr>
+              ${safeRole ? `<tr><td style="padding:3px 0 8px 0;font-size:13.5px;font-weight:600;color:${accent};line-height:1.3;">${safeRole}</td></tr>` : ''}
+              <tr><td style="padding-bottom:8px;"><div style="width:42px;height:2px;background-color:${accent};font-size:0;line-height:0;">&nbsp;</div></td></tr>
               ${contactRowsHtml}
             </table>
           </td>
@@ -5405,6 +5490,67 @@ function setupGeradorAssinatura() {
     </td>
   </tr>
 </table>`;
+    } else if (emLayout === 'duotone') {
+      // Layout 3: Bold Dark Executive Banner + Clean Contact Strip
+      const gridRows = [];
+      for (let i = 0; i < contacts.length; i += 2) {
+        const leftItem = contacts[i];
+        const rightItem = contacts[i + 1];
+        const renderCell = (item) =>
+          item
+            ? `<td style="padding:5px 20px 5px 0;vertical-align:middle;"><table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;"><tr><td style="width:22px;vertical-align:middle;padding-right:8px;"><img src="${item.icon}" alt="" width="20" height="20" style="display:block;width:20px;height:20px;border:0;" /></td><td style="vertical-align:middle;font-size:13px;line-height:1.35;color:${ink};white-space:nowrap;">${item.html}</td></tr></table></td>`
+            : '<td></td>';
+        gridRows.push(`<tr>${renderCell(leftItem)}${renderCell(rightItem)}</tr>`);
+      }
+
+      html = `<table cellpadding="0" cellspacing="0" border="0" style="background-color:${bgCss};font-family:'Plus Jakarta Sans','DM Sans',Arial,Helvetica,sans-serif;color:${ink};border-collapse:collapse;">
+  <tr>
+    <td style="background-color:${ink};padding:18px 24px;">
+      <table cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:collapse;">
+        <tr>
+          <td style="vertical-align:middle;padding-right:20px;">
+            <div style="font-size:19px;font-weight:700;letter-spacing:0.03em;color:#FFFFFF;line-height:1.2;">${safeName}</div>
+            ${safeRole ? `<div style="margin-top:4px;font-size:13.5px;font-weight:600;color:${accent};line-height:1.3;">${safeRole}</div>` : ''}
+          </td>
+          <td style="vertical-align:middle;text-align:right;width:68px;">
+            <img src="${visualUrl}" alt="${visualAlt}" width="64" height="64" style="display:block;width:64px;height:64px;border-radius:999px;object-fit:cover;border:2px solid #FFFFFF;" />
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+  ${contacts.length ? `<tr><td style="padding:14px 24px;border-top:3px solid ${accent};"><table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">${gridRows.join('')}</table></td></tr>` : ''}
+</table>`;
+    } else {
+      // Layout 4: Editorial Split (Square Visual Left + Stacked Contact Rows)
+      const contactRowsHtml = contacts
+        .map(
+          (c) =>
+            `<tr><td style="padding:3px 0;"><table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;"><tr><td style="width:24px;vertical-align:middle;padding-right:10px;"><img src="${c.icon}" alt="" width="21" height="21" style="display:block;width:21px;height:21px;border:0;" /></td><td style="vertical-align:middle;font-size:13.5px;line-height:1.35;color:${ink};">${c.html}</td></tr></table></td></tr>`
+        )
+        .join('');
+
+      html = `<table cellpadding="0" cellspacing="0" border="0" style="background-color:${bgCss};font-family:'Plus Jakarta Sans','DM Sans',Arial,Helvetica,sans-serif;color:${ink};border-collapse:collapse;">
+  <tr>
+    <td style="padding:24px 26px;">
+      <table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
+        <tr>
+          <td style="vertical-align:middle;padding-right:22px;">
+            <img src="${visualUrl}" alt="${visualAlt}" width="118" height="118" style="display:block;width:118px;height:118px;border-radius:16px;object-fit:cover;border:0;" />
+          </td>
+          <td style="vertical-align:middle;">
+            <table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
+              <tr><td style="font-size:20px;font-weight:700;letter-spacing:0.03em;color:${ink};line-height:1.2;">${safeName}</td></tr>
+              ${safeRole ? `<tr><td style="padding:3px 0 10px 0;font-size:14.5px;font-weight:500;color:${accent};line-height:1.3;">${safeRole}</td></tr>` : '<tr><td style="height:8px;"></td></tr>'}
+              ${contactRowsHtml}
+            </table>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>`;
+    }
 
     lastEmailHtml = html;
     lastEmailPlain = [
@@ -5421,12 +5567,51 @@ function setupGeradorAssinatura() {
     if (emPreview) {
       emPreview.innerHTML = html;
     }
+    if (emPreviewFrame) {
+      emPreviewFrame.dataset.bg = emBgMode;
+    }
     updatePhotoThumb();
+  }
+
+  function drawCanvasVisual(octx, x, y, size, radius, s, borderColor) {
+    octx.save();
+    drawRoundedRectPath(octx, x, y, size, size, radius);
+    octx.clip();
+
+    if (emVisualMode === 'photo' && uploadedPhotoImg) {
+      const iw = uploadedPhotoImg.naturalWidth || uploadedPhotoImg.width;
+      const ih = uploadedPhotoImg.naturalHeight || uploadedPhotoImg.height;
+      const side = Math.min(iw, ih);
+      const sx = (iw - side) / 2;
+      const sy = (ih - side) / 2;
+      octx.drawImage(uploadedPhotoImg, sx, sy, side, side, x, y, size, size);
+    } else if (emVisualMode === 'initials') {
+      octx.fillStyle = s.preset.ink;
+      octx.fillRect(x, y, size, size);
+      octx.fillStyle = '#FFFFFF';
+      octx.font = `700 ${Math.round(size * 0.38)}px "Plus Jakarta Sans", Arial, sans-serif`;
+      octx.textAlign = 'center';
+      octx.textBaseline = 'middle';
+      octx.fillText(s.initials, x + size / 2, y + size / 2 + 2);
+      octx.textAlign = 'left';
+    } else {
+      drawStudioMark(octx, x, y, size, s.preset.ink, s.preset.accent);
+    }
+    octx.restore();
+
+    if (borderColor) {
+      octx.save();
+      drawRoundedRectPath(octx, x, y, size, size, radius);
+      octx.strokeStyle = borderColor;
+      octx.lineWidth = 4;
+      octx.stroke();
+      octx.restore();
+    }
   }
 
   function renderEmailCardCanvas() {
     const s = getSigState();
-    const { ink, accent } = s.preset;
+    const { ink, accent, soft, border } = s.preset;
     const items = [];
     if (s.rawEmail) items.push({ kind: 'mail', text: s.rawEmail });
     if (s.rawPhone) items.push({ kind: 'phone', text: s.rawPhone });
@@ -5441,87 +5626,181 @@ function setupGeradorAssinatura() {
     const measureCanvas = document.createElement('canvas');
     const mctx = measureCanvas.getContext('2d');
 
-    const padX = 76;
-    const padY = 64;
-    const boxSize = 276;
-    const visualWidth = emVisualMode === 'emblem' && !(emVisualMode === 'photo' && uploadedPhotoImg)
-      ? boxSize + Math.round(boxSize * 0.16)
-      : boxSize;
-    const gapBetweenCols = 52;
-    const textColX = padX + visualWidth + gapBetweenCols;
+    const out = document.createElement('canvas');
+    const octx = out.getContext('2d');
 
-    mctx.font = '700 44px "Plus Jakarta Sans", "DM Sans", Arial, sans-serif';
-    let maxTextWidth = mctx.measureText(s.displayName).width;
-    mctx.font = '400 32px "Plus Jakarta Sans", "DM Sans", Arial, sans-serif';
-    if (s.rawRole) {
-      maxTextWidth = Math.max(maxTextWidth, mctx.measureText(s.rawRole).width);
+    if (emLayout === 'bento' || emLayout === 'duotone') {
+      const padX = 56;
+      const headerH = 196;
+      const avatarSize = 132;
+      mctx.font = '700 40px "Plus Jakarta Sans", Arial, sans-serif';
+      const nameW = mctx.measureText(s.displayName).width;
+      mctx.font = '600 28px "Plus Jakarta Sans", Arial, sans-serif';
+      const roleW = s.rawRole ? mctx.measureText(s.rawRole).width : 0;
+      const headerTextW = Math.max(nameW, roleW);
+
+      mctx.font = '400 26px "Plus Jakarta Sans", Arial, sans-serif';
+      let col1W = 0;
+      let col2W = 0;
+      items.forEach((item, idx) => {
+        const w = 48 + mctx.measureText(item.text).width;
+        if (idx % 2 === 0) col1W = Math.max(col1W, w);
+        else col2W = Math.max(col2W, w);
+      });
+
+      const gridRowCount = Math.ceil(items.length / 2);
+      const gridH = gridRowCount > 0 ? 44 + gridRowCount * 54 + 34 : 0;
+      const minWFromHeader = padX * 2 + avatarSize + 36 + headerTextW;
+      const minWFromGrid = padX * 2 + col1W + (col2W > 0 ? 52 + col2W : 0);
+      const width = Math.max(1080, Math.ceil(Math.max(minWFromHeader, minWFromGrid)));
+      const height = headerH + gridH;
+
+      out.width = width;
+      out.height = height;
+
+      if (s.cardBg !== 'transparent') {
+        octx.fillStyle = s.cardBg;
+        octx.fillRect(0, 0, width, height);
+      }
+
+      if (emLayout === 'bento') {
+        if (s.cardBg !== 'transparent') {
+          octx.fillStyle = soft;
+          octx.fillRect(0, 0, width, headerH);
+        }
+        octx.fillStyle = accent;
+        octx.fillRect(0, headerH - 4, width, 4);
+
+        const avY = Math.round((headerH - avatarSize) / 2);
+        drawCanvasVisual(octx, padX, avY, avatarSize, avatarSize / 2, s, accent);
+
+        const textX = padX + avatarSize + 32;
+        octx.textAlign = 'left';
+        octx.textBaseline = 'middle';
+        octx.fillStyle = ink;
+        octx.font = '700 40px "Plus Jakarta Sans", Arial, sans-serif';
+        octx.fillText(s.displayName, textX, s.rawRole ? headerH / 2 - 20 : headerH / 2);
+        if (s.rawRole) {
+          octx.fillStyle = accent;
+          octx.font = '600 28px "Plus Jakarta Sans", Arial, sans-serif';
+          octx.fillText(s.rawRole, textX, headerH / 2 + 24);
+        }
+      } else {
+        // duotone dark header
+        octx.fillStyle = ink;
+        octx.fillRect(0, 0, width, headerH);
+        octx.fillStyle = accent;
+        octx.fillRect(0, headerH, width, 6);
+
+        const avX = width - padX - avatarSize;
+        const avY = Math.round((headerH - avatarSize) / 2);
+        drawCanvasVisual(octx, avX, avY, avatarSize, avatarSize / 2, s, '#FFFFFF');
+
+        octx.textAlign = 'left';
+        octx.textBaseline = 'middle';
+        octx.fillStyle = '#FFFFFF';
+        octx.font = '700 40px "Plus Jakarta Sans", Arial, sans-serif';
+        octx.fillText(s.displayName, padX, s.rawRole ? headerH / 2 - 20 : headerH / 2);
+        if (s.rawRole) {
+          octx.fillStyle = accent;
+          octx.font = '600 28px "Plus Jakarta Sans", Arial, sans-serif';
+          octx.fillText(s.rawRole, padX, headerH / 2 + 24);
+        }
+      }
+
+      const col2X = padX + col1W + 52;
+      const iconSize = 36;
+      const badgeColor = emLayout === 'bento' ? accent : ink;
+      items.forEach((item, idx) => {
+        const row = Math.floor(idx / 2);
+        const col = idx % 2;
+        const cx = col === 0 ? padX : col2X;
+        const cy = headerH + 56 + row * 54;
+        drawContactVectorIcon(octx, item.kind, cx, cy - iconSize / 2, iconSize, badgeColor);
+        octx.fillStyle = ink;
+        octx.font = '400 26px "Plus Jakarta Sans", Arial, sans-serif';
+        octx.fillText(item.text, cx + iconSize + 16, cy + 1);
+      });
+
+      if (s.cardBg !== 'transparent' && emLayout === 'bento') {
+        octx.strokeStyle = border;
+        octx.lineWidth = 2;
+        octx.strokeRect(1, 1, width - 2, height - 2);
+      }
+      return out;
     }
-    mctx.font = '400 28px "Plus Jakarta Sans", "DM Sans", Arial, sans-serif';
+
+    // Faixa Lateral or Editorial Split
+    const isRibbon = emLayout === 'faixa';
+    const padX = isRibbon ? 72 : 64;
+    const padY = 56;
+    const boxSize = isRibbon ? 196 : 244;
+    const textColX = padX + boxSize + 44;
+
+    mctx.font = '700 42px "Plus Jakarta Sans", Arial, sans-serif';
+    let maxTextWidth = mctx.measureText(s.displayName).width;
+    mctx.font = '500 30px "Plus Jakarta Sans", Arial, sans-serif';
+    if (s.rawRole) maxTextWidth = Math.max(maxTextWidth, mctx.measureText(s.rawRole).width);
+    mctx.font = '400 27px "Plus Jakarta Sans", Arial, sans-serif';
     for (const item of items) {
-      maxTextWidth = Math.max(maxTextWidth, 56 + mctx.measureText(item.text).width);
+      maxTextWidth = Math.max(maxTextWidth, 54 + mctx.measureText(item.text).width);
     }
 
     const minRightHeight =
-      (s.rawRole ? 96 : 56) + items.length * 50 + (items.length > 0 ? 10 : 0);
+      (s.rawRole ? 98 : 56) + (isRibbon ? 24 : 0) + items.length * 48;
     const contentHeight = Math.max(boxSize, minRightHeight);
-    const width = Math.max(1240, Math.ceil(textColX + maxTextWidth + padX));
-    const height = Math.max(460, Math.ceil(contentHeight + padY * 2));
+    const width = Math.max(1140, Math.ceil(textColX + maxTextWidth + 64));
+    const height = Math.max(400, Math.ceil(contentHeight + padY * 2));
 
-    const out = document.createElement('canvas');
     out.width = width;
     out.height = height;
-    const octx = out.getContext('2d');
 
     if (s.cardBg !== 'transparent') {
       octx.fillStyle = s.cardBg;
       octx.fillRect(0, 0, width, height);
     }
 
-    const visualY = Math.round((height - boxSize) / 2);
-    if (emVisualMode === 'photo' && uploadedPhotoImg) {
-      const iw = uploadedPhotoImg.naturalWidth || uploadedPhotoImg.width;
-      const ih = uploadedPhotoImg.naturalHeight || uploadedPhotoImg.height;
-      const side = Math.min(iw, ih);
-      const sx = (iw - side) / 2;
-      const sy = (ih - side) / 2;
-      octx.drawImage(uploadedPhotoImg, sx, sy, side, side, padX, visualY, boxSize, boxSize);
-    } else if (emVisualMode === 'initials') {
-      octx.fillStyle = ink;
-      octx.fillRect(padX, visualY, boxSize, boxSize);
-      octx.fillStyle = '#ECEAE2';
-      octx.font = '700 108px "Plus Jakarta Sans", "DM Sans", Arial, sans-serif';
-      octx.textAlign = 'center';
-      octx.textBaseline = 'middle';
-      octx.fillText(s.initials, padX + boxSize / 2, visualY + boxSize / 2 + 4);
-      octx.textAlign = 'left';
-    } else {
-      drawEditorialEmblem(octx, padX, visualY, boxSize, ink, s.cardBg);
+    if (isRibbon) {
+      octx.fillStyle = accent;
+      octx.fillRect(0, 0, 14, height);
     }
+
+    const visualY = isRibbon ? padY + 6 : Math.round((height - boxSize) / 2);
+    drawCanvasVisual(octx, padX, visualY, boxSize, 30, s, null);
 
     let cursorY = Math.round((height - minRightHeight) / 2) + 22;
     octx.textAlign = 'left';
     octx.textBaseline = 'middle';
     octx.fillStyle = ink;
-    octx.font = '700 44px "Plus Jakarta Sans", "DM Sans", Arial, sans-serif';
+    octx.font = '700 42px "Plus Jakarta Sans", Arial, sans-serif';
     octx.fillText(s.displayName, textColX, cursorY);
 
     if (s.rawRole) {
-      cursorY += 46;
-      octx.fillStyle = accent;
-      octx.font = '400 32px "Plus Jakarta Sans", "DM Sans", Arial, sans-serif';
-      octx.fillText(s.rawRole, textColX, cursorY);
-      cursorY += 42;
-    } else {
       cursorY += 44;
+      octx.fillStyle = accent;
+      octx.font = '500 30px "Plus Jakarta Sans", Arial, sans-serif';
+      octx.fillText(s.rawRole, textColX, cursorY);
+      cursorY += 34;
+    } else {
+      cursorY += 38;
+    }
+
+    if (isRibbon) {
+      octx.fillStyle = accent;
+      octx.fillRect(textColX, cursorY - 12, 86, 4);
+      cursorY += 22;
+    } else {
+      cursorY += 10;
     }
 
     const iconSize = 34;
+    const badgeColor = isRibbon ? accent : ink;
     for (const item of items) {
-      drawContactVectorIcon(octx, item.kind, textColX, cursorY - iconSize / 2, iconSize, ink);
+      drawContactVectorIcon(octx, item.kind, textColX, cursorY - iconSize / 2, iconSize, badgeColor);
       octx.fillStyle = ink;
-      octx.font = '400 28px "Plus Jakarta Sans", "DM Sans", Arial, sans-serif';
-      octx.fillText(item.text, textColX + iconSize + 18, cursorY + 1);
-      cursorY += 50;
+      octx.font = '400 27px "Plus Jakarta Sans", Arial, sans-serif';
+      octx.fillText(item.text, textColX + iconSize + 16, cursorY + 1);
+      cursorY += 48;
     }
 
     return out;
@@ -5533,9 +5812,17 @@ function setupGeradorAssinatura() {
 
   emUppercase?.addEventListener('change', buildEmailSignature);
 
+  emLayoutBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      emLayout = btn.dataset.sigEmLayout || 'bento';
+      emLayoutBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      buildEmailSignature();
+    });
+  });
+
   emPresetBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
-      emPreset = btn.dataset.sigEmPreset || 'editorial';
+      emPreset = btn.dataset.sigEmPreset || 'f2';
       emPresetBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
       buildEmailSignature();
     });
@@ -5543,7 +5830,7 @@ function setupGeradorAssinatura() {
 
   emBgBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
-      emBgMode = btn.dataset.sigEmBg || 'cream';
+      emBgMode = btn.dataset.sigEmBg || 'white';
       emBgBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
       buildEmailSignature();
     });
@@ -5693,7 +5980,7 @@ function setupGeradorAssinatura() {
 
   emResetBtn?.addEventListener('click', () => {
     if (emName) emName.value = M.assinatura.defaultName;
-    if (emUppercase) emUppercase.checked = true;
+    if (emUppercase) emUppercase.checked = false;
     if (emRole) emRole.value = M.assinatura.defaultRole;
     if (emEmail) emEmail.value = M.assinatura.defaultEmail;
     if (emPhone) emPhone.value = M.assinatura.defaultPhone;
@@ -5703,14 +5990,18 @@ function setupGeradorAssinatura() {
     uploadedPhotoImg = null;
     if (emPhotoInput) emPhotoInput.value = '';
     if (emPhotoErr) emPhotoErr.hidden = true;
-    emPreset = 'editorial';
-    emBgMode = 'cream';
+    emLayout = 'bento';
+    emPreset = 'f2';
+    emBgMode = 'white';
     emVisualMode = 'emblem';
+    emLayoutBtns.forEach((b) =>
+      b.setAttribute('aria-pressed', String(b.dataset.sigEmLayout === 'bento'))
+    );
     emPresetBtns.forEach((b) =>
-      b.setAttribute('aria-pressed', String(b.dataset.sigEmPreset === 'editorial'))
+      b.setAttribute('aria-pressed', String(b.dataset.sigEmPreset === 'f2'))
     );
     emBgBtns.forEach((b) =>
-      b.setAttribute('aria-pressed', String(b.dataset.sigEmBg === 'cream'))
+      b.setAttribute('aria-pressed', String(b.dataset.sigEmBg === 'white'))
     );
     emVisualBtns.forEach((b) =>
       b.setAttribute('aria-pressed', String(b.dataset.sigEmVisual === 'emblem'))

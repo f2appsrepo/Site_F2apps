@@ -158,7 +158,7 @@
                 <label for="sig-em-name" class="cp-label">Nombre completo *</label>
                 <input id="sig-em-name" type="text" class="cp-input" />
                 <label class="cp-sig-checkbox-row">
-                  <input id="sig-em-uppercase" type="checkbox" checked />
+                  <input id="sig-em-uppercase" type="checkbox" />
                   <span>Mostrar nombre en MAYÚSCULAS</span>
                 </label>
               </div>
@@ -200,18 +200,28 @@
             <p id="sig-em-photo-err" class="cp-error-msg" role="alert" hidden></p>
 
             <div class="cp-sig-toolbar">
+              <div class="cp-sig-tool-group" aria-label="Diseño de tarjeta">
+                <span style="font-size: 0.82rem; font-weight: 700; color: var(--cp-muted);">Diseño:</span>
+                <button type="button" class="cp-chip-btn" data-sig-em-layout="bento" aria-pressed="true">Panel Moderno</button>
+                <button type="button" class="cp-chip-btn" data-sig-em-layout="faixa" aria-pressed="false">Franja Lateral</button>
+                <button type="button" class="cp-chip-btn" data-sig-em-layout="duotone" aria-pressed="false">Cabecera</button>
+                <button type="button" class="cp-chip-btn" data-sig-em-layout="editorial" aria-pressed="false">Lado a Lado</button>
+              </div>
+            </div>
+
+            <div class="cp-sig-toolbar">
               <div class="cp-sig-tool-group" aria-label="Paleta de colores">
                 <span style="font-size: 0.82rem; font-weight: 700; color: var(--cp-muted);">Paleta:</span>
-                <button type="button" class="cp-sig-preset-dot" data-sig-em-preset="editorial" aria-pressed="true" aria-label="Editorial Terracota" style="background: linear-gradient(135deg, #0D0D0D 50%, #B95C5C 50%);"></button>
-                <button type="button" class="cp-sig-preset-dot" data-sig-em-preset="f2" aria-pressed="false" aria-label="Azul y Verde" style="background: linear-gradient(135deg, #171A3B 50%, #00897B 50%);"></button>
+                <button type="button" class="cp-sig-preset-dot" data-sig-em-preset="f2" aria-pressed="true" aria-label="Marino y Esmeralda" style="background: linear-gradient(135deg, #171A3B 50%, #00897B 50%);"></button>
+                <button type="button" class="cp-sig-preset-dot" data-sig-em-preset="editorial" aria-pressed="false" aria-label="Carbón y Terracota" style="background: linear-gradient(135deg, #1C1917 50%, #B95C5C 50%);"></button>
                 <button type="button" class="cp-sig-preset-dot" data-sig-em-preset="corporate" aria-pressed="false" aria-label="Azul Corporativo" style="background: linear-gradient(135deg, #0F172A 50%, #2563EB 50%);"></button>
-                <button type="button" class="cp-sig-preset-dot" data-sig-em-preset="minimal" aria-pressed="false" aria-label="Grafito Minimalista" style="background: linear-gradient(135deg, #18181B 50%, #52525B 50%);"></button>
+                <button type="button" class="cp-sig-preset-dot" data-sig-em-preset="minimal" aria-pressed="false" aria-label="Grafito y Ámbar" style="background: linear-gradient(135deg, #18181B 50%, #B45309 50%);"></button>
               </div>
 
               <div class="cp-sig-tool-group" aria-label="Fondo de tarjeta">
                 <span style="font-size: 0.82rem; font-weight: 700; color: var(--cp-muted);">Fondo:</span>
-                <button type="button" class="cp-chip-btn" data-sig-em-bg="cream" aria-pressed="true">Crema</button>
-                <button type="button" class="cp-chip-btn" data-sig-em-bg="white" aria-pressed="false">Blanco</button>
+                <button type="button" class="cp-chip-btn" data-sig-em-bg="white" aria-pressed="true">Blanco</button>
+                <button type="button" class="cp-chip-btn" data-sig-em-bg="cream" aria-pressed="false">Crema</button>
                 <button type="button" class="cp-chip-btn" data-sig-em-bg="transparent" aria-pressed="false">Transparente</button>
               </div>
             </div>
@@ -222,7 +232,7 @@
               <span>Vista previa de la tarjeta (100% en tu navegador)</span>
               <span>PNG alta resolución + Gmail / Outlook</span>
             </div>
-            <div class="cp-sig-em-preview-frame">
+            <div id="sig-em-preview-frame" class="cp-sig-em-preview-frame" data-bg="white">
               <div id="sig-email-preview"></div>
             </div>
           </div>

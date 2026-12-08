@@ -158,7 +158,7 @@
                 <label for="sig-em-name" class="cp-label">Full name *</label>
                 <input id="sig-em-name" type="text" class="cp-input" />
                 <label class="cp-sig-checkbox-row">
-                  <input id="sig-em-uppercase" type="checkbox" checked />
+                  <input id="sig-em-uppercase" type="checkbox" />
                   <span>Display name in UPPERCASE</span>
                 </label>
               </div>
@@ -200,18 +200,28 @@
             <p id="sig-em-photo-err" class="cp-error-msg" role="alert" hidden></p>
 
             <div class="cp-sig-toolbar">
+              <div class="cp-sig-tool-group" aria-label="Card layout">
+                <span style="font-size: 0.82rem; font-weight: 700; color: var(--cp-muted);">Layout:</span>
+                <button type="button" class="cp-chip-btn" data-sig-em-layout="bento" aria-pressed="true">Modern Grid</button>
+                <button type="button" class="cp-chip-btn" data-sig-em-layout="faixa" aria-pressed="false">Accent Ribbon</button>
+                <button type="button" class="cp-chip-btn" data-sig-em-layout="duotone" aria-pressed="false">Header Banner</button>
+                <button type="button" class="cp-chip-btn" data-sig-em-layout="editorial" aria-pressed="false">Side Split</button>
+              </div>
+            </div>
+
+            <div class="cp-sig-toolbar">
               <div class="cp-sig-tool-group" aria-label="Color palette">
                 <span style="font-size: 0.82rem; font-weight: 700; color: var(--cp-muted);">Palette:</span>
-                <button type="button" class="cp-sig-preset-dot" data-sig-em-preset="editorial" aria-pressed="true" aria-label="Editorial Terracotta" style="background: linear-gradient(135deg, #0D0D0D 50%, #B95C5C 50%);"></button>
-                <button type="button" class="cp-sig-preset-dot" data-sig-em-preset="f2" aria-pressed="false" aria-label="Navy &amp; Teal" style="background: linear-gradient(135deg, #171A3B 50%, #00897B 50%);"></button>
+                <button type="button" class="cp-sig-preset-dot" data-sig-em-preset="f2" aria-pressed="true" aria-label="Navy &amp; Teal" style="background: linear-gradient(135deg, #171A3B 50%, #00897B 50%);"></button>
+                <button type="button" class="cp-sig-preset-dot" data-sig-em-preset="editorial" aria-pressed="false" aria-label="Charcoal &amp; Terracotta" style="background: linear-gradient(135deg, #1C1917 50%, #B95C5C 50%);"></button>
                 <button type="button" class="cp-sig-preset-dot" data-sig-em-preset="corporate" aria-pressed="false" aria-label="Corporate Blue" style="background: linear-gradient(135deg, #0F172A 50%, #2563EB 50%);"></button>
-                <button type="button" class="cp-sig-preset-dot" data-sig-em-preset="minimal" aria-pressed="false" aria-label="Minimal Slate" style="background: linear-gradient(135deg, #18181B 50%, #52525B 50%);"></button>
+                <button type="button" class="cp-sig-preset-dot" data-sig-em-preset="minimal" aria-pressed="false" aria-label="Slate &amp; Amber" style="background: linear-gradient(135deg, #18181B 50%, #B45309 50%);"></button>
               </div>
 
               <div class="cp-sig-tool-group" aria-label="Card background">
                 <span style="font-size: 0.82rem; font-weight: 700; color: var(--cp-muted);">Background:</span>
-                <button type="button" class="cp-chip-btn" data-sig-em-bg="cream" aria-pressed="true">Cream</button>
-                <button type="button" class="cp-chip-btn" data-sig-em-bg="white" aria-pressed="false">White</button>
+                <button type="button" class="cp-chip-btn" data-sig-em-bg="white" aria-pressed="true">White</button>
+                <button type="button" class="cp-chip-btn" data-sig-em-bg="cream" aria-pressed="false">Cream</button>
                 <button type="button" class="cp-chip-btn" data-sig-em-bg="transparent" aria-pressed="false">Transparent</button>
               </div>
             </div>
@@ -222,7 +232,7 @@
               <span>Live email signature card preview (100% browser-side)</span>
               <span>Hi-res PNG + Gmail / Outlook</span>
             </div>
-            <div class="cp-sig-em-preview-frame">
+            <div id="sig-em-preview-frame" class="cp-sig-em-preview-frame" data-bg="white">
               <div id="sig-email-preview"></div>
             </div>
           </div>
