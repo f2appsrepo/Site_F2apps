@@ -812,7 +812,7 @@
       "destination": "/es/caixa-pratica/guias/ferramentas-privadas-offline/index.html"
     },
     {
-      "source": "/((?!caixa-pratica|solucoes|og/|en/|es/|en$|es$|assets|sitemap\\.xml|robots\\.txt|favicon\\.ico|favicon-.*\\.png|apple-touch-icon\\.png).*)",
+      "source": "/((?!caixa-pratica|solucoes|og/|en/|es/|en$|es$|assets|sitemap\\.xml|robots\\.txt|ads\\.txt|favicon\\.ico|favicon-.*\\.png|apple-touch-icon\\.png).*)",
       "destination": "/index.html"
     }
   ]
