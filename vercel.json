@@ -140,6 +140,14 @@
       "destination": "/caixa-pratica/margem-lucro/index.html"
     },
     {
+      "source": "/caixa-pratica/gerador-assinatura",
+      "destination": "/caixa-pratica/gerador-assinatura/index.html"
+    },
+    {
+      "source": "/caixa-pratica/gerador-assinatura/",
+      "destination": "/caixa-pratica/gerador-assinatura/index.html"
+    },
+    {
       "source": "/caixa-pratica/orcamento-eletricista",
       "destination": "/caixa-pratica/orcamento-eletricista/index.html"
     },
@@ -412,6 +420,14 @@
       "destination": "/en/caixa-pratica/margem-lucro/index.html"
     },
     {
+      "source": "/en/caixa-pratica/gerador-assinatura",
+      "destination": "/en/caixa-pratica/gerador-assinatura/index.html"
+    },
+    {
+      "source": "/en/caixa-pratica/gerador-assinatura/",
+      "destination": "/en/caixa-pratica/gerador-assinatura/index.html"
+    },
+    {
       "source": "/en/caixa-pratica/orcamento-eletricista",
       "destination": "/en/caixa-pratica/orcamento-eletricista/index.html"
     },
@@ -666,6 +682,14 @@
     {
       "source": "/es/caixa-pratica/margem-lucro/",
       "destination": "/es/caixa-pratica/margem-lucro/index.html"
+    },
+    {
+      "source": "/es/caixa-pratica/gerador-assinatura",
+      "destination": "/es/caixa-pratica/gerador-assinatura/index.html"
+    },
+    {
+      "source": "/es/caixa-pratica/gerador-assinatura/",
+      "destination": "/es/caixa-pratica/gerador-assinatura/index.html"
     },
     {
       "source": "/es/caixa-pratica/orcamento-eletricista",

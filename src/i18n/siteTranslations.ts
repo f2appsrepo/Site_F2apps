@@ -431,7 +431,7 @@ const PT_DICTIONARY: SiteDictionary = {
       tag: 'PWA Offline-First · Hub de Micro-soluções',
       tagline: 'Caixa de ferramentas práticas para o seu negócio',
       description:
-        'Hub de 13 micro-apps rápidos (link WhatsApp + QR Code, recibo em PDF, preço de venda e margem, orçamento em PDF, comissão de vendas, times aleatórios, IMC, rateio, humor, última vez, porcentagem, juros e idade) rodando 100% no navegador e offline.',
+        'Hub de 14 micro-apps rápidos (gerador de assinatura PNG e e-mail, link WhatsApp + QR Code, recibo em PDF, preço de venda e margem, orçamento em PDF, comissão de vendas, times aleatórios, IMC, rateio, humor, última vez, porcentagem, juros e idade) rodando 100% no navegador e offline.',
       tools: [
         {
           label: 'Orçamentos & Recibos',
@@ -452,7 +452,7 @@ const PT_DICTIONARY: SiteDictionary = {
       ctaDetails: 'Detalhes',
       modalSubtitle: 'PWA Offline-First · Armazenamento Local',
       modalDescription:
-        'Inclui Link WhatsApp + QR Code, Gerador de Recibo PDF, Preço de Venda & Margem, CalculaComissão, Gerador de Orçamento PDF, Times Aleatórios, IMC, Rateio, Humor, Última Vez, Porcentagem, Juros e Idade — 100% no navegador e offline.',
+        'Inclui Gerador de Assinatura PNG e E-mail, Link WhatsApp + QR Code, Gerador de Recibo PDF, Preço de Venda & Margem, CalculaComissão, Gerador de Orçamento PDF, Times Aleatórios, IMC, Rateio, Humor, Última Vez, Porcentagem, Juros e Idade — 100% no navegador e offline.',
       modalCtaOpen: 'Acessar hub CaixaPrática',
       modalEmailLabel: 'Receber novidades do CaixaPrática',
       modalEmailPlaceholder: 'seuemail@negocio.com.br',
@@ -806,7 +806,7 @@ const EN_DICTIONARY: SiteDictionary = {
       tag: 'Offline-First PWA · Micro-App Hub',
       tagline: 'Practical everyday toolkit for your business',
       description:
-        'A suite of 13 fast micro-apps (WhatsApp link + QR code, PDF receipt, selling price & margin, PDF quote generator, sales commission, random teams, BMI, bill splitter, mood tracker, habit timer, percentage, interest, and exact age) running 100% locally in your browser, even offline.',
+        'A suite of 14 fast micro-apps (PNG & email signature generator, WhatsApp link + QR code, PDF receipt, selling price & margin, PDF quote generator, sales commission, random teams, BMI, bill splitter, mood tracker, habit timer, percentage, interest, and exact age) running 100% locally in your browser, even offline.',
       tools: [
         {
           label: 'PDF Quotes & Receipts',
@@ -827,7 +827,7 @@ const EN_DICTIONARY: SiteDictionary = {
       ctaDetails: 'Details',
       modalSubtitle: 'Offline-First PWA · Local Storage',
       modalDescription:
-        'Includes WhatsApp Link + QR Code, PDF Receipt Generator, Selling Price & Margin, CalculaComissão, PDF Quote Generator, Random Teams, BMI, Bill Splitter, Mood Tracker, Last Time, Percentage, Interest, and Age — 100% private in your browser.',
+        'Includes Signature Generator, WhatsApp Link + QR Code, PDF Receipt Generator, Selling Price & Margin, CalculaComissão, PDF Quote Generator, Random Teams, BMI, Bill Splitter, Mood Tracker, Last Time, Percentage, Interest, and Age — 100% private in your browser.',
       modalCtaOpen: 'Go to CaixaPrática hub',
       modalEmailLabel: 'Get notified about new CaixaPrática tools',
       modalEmailPlaceholder: 'you@business.com',
@@ -1181,7 +1181,7 @@ const ES_DICTIONARY: SiteDictionary = {
       tag: 'PWA Offline-First · Hub de Micro-soluciones',
       tagline: 'Caja de herramientas prácticas para tu negocio',
       description:
-        'Hub de 13 micro-apps rápidas (enlace WhatsApp + QR, recibos PDF, precio de venta y margen, presupuestos en PDF, comisión de ventas, equipos aleatorios, IMC, dividir cuenta, ánimo, última vez, porcentajes, intereses y edad) 100% en el navegador y sin conexión.',
+        'Hub de 14 micro-apps rápidas (generador de firmas PNG y correo, enlace WhatsApp + QR, recibos PDF, precio de venta y margen, presupuestos en PDF, comisión de ventas, equipos aleatorios, IMC, dividir cuenta, ánimo, última vez, porcentajes, intereses y edad) 100% en el navegador y sin conexión.',
       tools: [
         {
           label: 'Presupuestos y Recibos',
@@ -1202,7 +1202,7 @@ const ES_DICTIONARY: SiteDictionary = {
       ctaDetails: 'Detalles',
       modalSubtitle: 'PWA Offline-First · Almacenamiento Local',
       modalDescription:
-        'Incluye Enlace WhatsApp + QR, Generador de Recibos PDF, Precio de Venta y Margen, CalculaComissão, Presupuestos PDF, Equipos Aleatorios, IMC, Dividir Cuenta, Ánimo, Última Vez, Porcentaje, Intereses y Edad — 100% privado en tu navegador.',
+        'Incluye Generador de Firmas PNG y Correo, Enlace WhatsApp + QR, Generador de Recibos PDF, Precio de Venta y Margen, CalculaComissão, Presupuestos PDF, Equipos Aleatorios, IMC, Dividir Cuenta, Ánimo, Última Vez, Porcentaje, Intereses y Edad — 100% privado en tu navegador.',
       modalCtaOpen: 'Ir al hub CaixaPrática',
       modalEmailLabel: 'Recibir novedades de CaixaPrática',
       modalEmailPlaceholder: 'tucorreo@negocio.com',

@@ -2177,3 +2177,118 @@ html[data-cp-theme="light"] .cp-b2b-cta-strip {
   background: linear-gradient(135deg, rgba(0, 153, 128, 0.08) 0%, rgba(23, 26, 59, 0.05) 100%);
 }
 
+/* ============================================================
+   GERADOR DE ASSINATURA (CANVAS PNG + ASSINATURA DE E-MAIL)
+   ============================================================ */
+.cp-sig-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--cp-border);
+  background: var(--cp-surface);
+}
+
+.cp-sig-tool-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.cp-color-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  padding: 0;
+  transition: transform var(--cp-transition), box-shadow var(--cp-transition);
+}
+
+.cp-color-dot:hover {
+  transform: scale(1.08);
+}
+
+.cp-color-dot[aria-pressed="true"] {
+  border-color: #ffffff;
+  box-shadow: 0 0 0 2px var(--cp-accent);
+}
+
+html[data-cp-theme="light"] .cp-color-dot[aria-pressed="true"] {
+  border-color: #ffffff;
+  box-shadow: 0 0 0 2px #171a3b;
+}
+
+.cp-sig-canvas-wrap {
+  position: relative;
+  margin-top: 14px;
+  border-radius: 16px;
+  border: 2px dashed rgba(148, 163, 184, 0.45);
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(45deg, #f8fafc 25%, transparent 25%),
+    linear-gradient(-45deg, #f8fafc 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #f8fafc 75%),
+    linear-gradient(-45deg, transparent 75%, #f8fafc 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+  overflow: hidden;
+}
+
+.cp-sig-canvas {
+  display: block;
+  width: 100%;
+  height: 220px;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.cp-sig-guide-line {
+  position: absolute;
+  left: 28px;
+  right: 28px;
+  bottom: 44px;
+  border-bottom: 1.5px solid rgba(100, 116, 139, 0.35);
+  pointer-events: none;
+}
+
+.cp-sig-guide-mark {
+  position: absolute;
+  left: 28px;
+  bottom: 48px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: rgba(100, 116, 139, 0.55);
+  pointer-events: none;
+  user-select: none;
+}
+
+.cp-email-preview-paper {
+  margin-top: 18px;
+  padding: 22px 24px;
+  border-radius: 14px;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  background: #ffffff;
+  color: #0f172a;
+  overflow-x: auto;
+}
+
+.cp-email-preview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #64748b;
+}
+
+

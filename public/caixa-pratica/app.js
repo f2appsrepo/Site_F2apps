@@ -283,6 +283,21 @@ const CP_I18N = {
       shareText: (price, cost, marginPct, profit, mult, url) =>
         `🏷️ *Precificação (CaixaPrática)*\nCusto total: ${cost}\nPreço ideal de venda: *${price}*\nLucro líquido (${marginPct}%): ${profit} (Markup ${mult}x)\n\nCalcule grátis: ${url}`,
     },
+    assinatura: {
+      errEmpty: 'Desenhe sua assinatura ou digite seu nome antes de baixar.',
+      dlSuccess: 'Assinatura em PNG baixada! Nenhum dado saiu do dispositivo.',
+      copyImgSuccess: 'Imagem da assinatura copiada!',
+      copyImgUnsupported: 'Seu navegador não permite copiar PNG direto; use o botão Baixar PNG.',
+      copyEmailSuccess: 'Assinatura formatada copiada! Cole direto no Gmail ou Outlook.',
+      copyHtmlSuccess: 'Código HTML da assinatura copiado!',
+      defaultName: 'Mariana Oliveira',
+      defaultRole: 'Consultora Comercial',
+      defaultCompany: 'F2 APPS Soluções',
+      defaultPhone: '+55 11 99999-9999',
+      defaultEmail: 'mariana@empresa.com.br',
+      defaultSite: 'https://f2apps.com',
+      cleared: 'Assinatura limpa.',
+    },
     orcPresets: {
       eletricista: {
         mode: 'completo',
@@ -581,6 +596,21 @@ const CP_I18N = {
       shareText: (price, cost, marginPct, profit, mult, url) =>
         `🏷️ *Pricing Breakdown (CaixaPrática)*\nTotal cost: ${cost}\nIdeal selling price: *${price}*\nNet profit (${marginPct}%): ${profit} (Markup ${mult}x)\n\nCalculate free: ${url}`,
     },
+    assinatura: {
+      errEmpty: 'Draw your signature or type your name before exporting.',
+      dlSuccess: 'Signature PNG downloaded! Nothing left your device.',
+      copyImgSuccess: 'Signature image copied to clipboard!',
+      copyImgUnsupported: 'Direct PNG copy is unavailable in this browser; use Download PNG.',
+      copyEmailSuccess: 'Formatted email signature copied! Paste directly into Gmail or Outlook.',
+      copyHtmlSuccess: 'Email signature HTML code copied!',
+      defaultName: 'Alex Morgan',
+      defaultRole: 'Operations Lead',
+      defaultCompany: 'Northwind Studio',
+      defaultPhone: '+1 (555) 234-5678',
+      defaultEmail: 'alex@northwind.co',
+      defaultSite: 'https://f2apps.com/en',
+      cleared: 'Signature cleared.',
+    },
     orcPresets: {
       eletricista: {
         mode: 'completo',
@@ -878,6 +908,21 @@ const CP_I18N = {
       copied: '¡Resumen de precios copiado!',
       shareText: (price, cost, marginPct, profit, mult, url) =>
         `🏷️ *Cálculo de Precio (CaixaPrática)*\nCosto total: ${cost}\nPrecio de venta ideal: *${price}*\nGanancia neta (${marginPct}%): ${profit} (Markup ${mult}x)\n\nCalcula gratis: ${url}`,
+    },
+    assinatura: {
+      errEmpty: 'Dibuja tu firma o escribe tu nombre antes de descargar.',
+      dlSuccess: '¡Firma en PNG descargada! Ningún dato salió de tu dispositivo.',
+      copyImgSuccess: '¡Imagen de la firma copiada!',
+      copyImgUnsupported: 'Tu navegador no permite copiar PNG directo; usa Descargar PNG.',
+      copyEmailSuccess: '¡Firma con formato copiada! Pégala directo en Gmail u Outlook.',
+      copyHtmlSuccess: '¡Código HTML de la firma copiado!',
+      defaultName: 'Lucía Fernández',
+      defaultRole: 'Consultora Comercial',
+      defaultCompany: 'Estudio Sur',
+      defaultPhone: '+34 600 123 456',
+      defaultEmail: 'lucia@estudiosur.es',
+      defaultSite: 'https://f2apps.com/es',
+      cleared: 'Firma limpiada.',
     },
     orcPresets: {
       eletricista: {
@@ -4702,6 +4747,543 @@ function setupMargemLucro() {
 }
 
 /* ------------------------------------------------------------
+   MICRO-APP 13: GERADOR DE ASSINATURA (PNG + E-MAIL HTML)
+   ------------------------------------------------------------ */
+function escapeSigHtml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function sanitizeSigUrl(raw) {
+  const trimmed = String(raw || '').trim();
+  if (!trimmed) return '';
+  if (/^(javascript|data|vbscript):/i.test(trimmed)) return '';
+  if (/^https?:\/\//i.test(trimmed)) return trimmed;
+  return `https://${trimmed}`;
+}
+
+function setupGeradorAssinatura() {
+  const root = document.getElementById('sig-app-root');
+  if (!root) return;
+
+  const mainTabBtns = Array.from(document.querySelectorAll('[data-sig-tab]'));
+  const panelDraw = document.getElementById('sig-panel-draw');
+  const panelEmail = document.getElementById('sig-panel-email');
+
+  const inputModeBtns = Array.from(document.querySelectorAll('[data-sig-input-mode]'));
+  const handControls = document.getElementById('sig-hand-controls');
+  const typeControls = document.getElementById('sig-type-controls');
+  const typedTextInput = document.getElementById('sig-typed-text');
+  const typedFontSelect = document.getElementById('sig-typed-font');
+
+  const canvas = document.getElementById('sig-canvas');
+  const colorBtns = Array.from(document.querySelectorAll('[data-sig-color]'));
+  const widthBtns = Array.from(document.querySelectorAll('[data-sig-width]'));
+  const undoBtn = document.getElementById('sig-undo-btn');
+  const clearBtn = document.getElementById('sig-clear-btn');
+  const errEl = document.getElementById('sig-err');
+  const dlTransBtn = document.getElementById('sig-dl-transparent');
+  const dlWhiteBtn = document.getElementById('sig-dl-white');
+  const copyImgBtn = document.getElementById('sig-copy-img');
+
+  let inputMode = 'hand';
+  let inkColor = '#0F172A';
+  let strokeWidth = 5;
+  let strokes = [];
+  let activeStroke = null;
+  let isDrawing = false;
+
+  const ctx = canvas ? canvas.getContext('2d') : null;
+
+  function renderCanvas() {
+    if (!canvas || !ctx) return;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    if (inputMode === 'type') {
+      const text = (typedTextInput?.value || '').trim();
+      if (!text) return;
+      const fontFamily = typedFontSelect?.value || 'Dancing Script';
+      ctx.save();
+      ctx.fillStyle = inkColor;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      let fontSize = 132;
+      ctx.font = `700 ${fontSize}px "${fontFamily}", cursive`;
+      while (fontSize > 48 && ctx.measureText(text).width > canvas.width - 120) {
+        fontSize -= 6;
+        ctx.font = `700 ${fontSize}px "${fontFamily}", cursive`;
+      }
+      ctx.fillText(text, canvas.width / 2, canvas.height / 2);
+      ctx.restore();
+      return;
+    }
+
+    ctx.save();
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    for (const st of strokes) {
+      if (!st.points.length) continue;
+      ctx.strokeStyle = st.color;
+      ctx.fillStyle = st.color;
+      ctx.lineWidth = st.width;
+      if (st.points.length === 1) {
+        ctx.beginPath();
+        ctx.arc(st.points[0].x, st.points[0].y, st.width / 2, 0, Math.PI * 2);
+        ctx.fill();
+        continue;
+      }
+      ctx.beginPath();
+      ctx.moveTo(st.points[0].x, st.points[0].y);
+      for (let i = 1; i < st.points.length - 1; i++) {
+        const midX = (st.points[i].x + st.points[i + 1].x) / 2;
+        const midY = (st.points[i].y + st.points[i + 1].y) / 2;
+        ctx.quadraticCurveTo(st.points[i].x, st.points[i].y, midX, midY);
+      }
+      const last = st.points[st.points.length - 1];
+      ctx.lineTo(last.x, last.y);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function hasSignatureContent() {
+    if (inputMode === 'type') {
+      return Boolean((typedTextInput?.value || '').trim());
+    }
+    return strokes.length > 0;
+  }
+
+  function getCroppedExportCanvas(whiteBg) {
+    if (!canvas || !ctx || !hasSignatureContent()) return null;
+    const w = canvas.width;
+    const h = canvas.height;
+    const imgData = ctx.getImageData(0, 0, w, h).data;
+
+    let minX = w;
+    let minY = h;
+    let maxX = -1;
+    let maxY = -1;
+
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        const alpha = imgData[(y * w + x) * 4 + 3];
+        if (alpha > 8) {
+          if (x < minX) minX = x;
+          if (x > maxX) maxX = x;
+          if (y < minY) minY = y;
+          if (y > maxY) maxY = y;
+        }
+      }
+    }
+
+    if (maxX < minX || maxY < minY) return null;
+
+    const pad = 28;
+    const sx = Math.max(0, minX - pad);
+    const sy = Math.max(0, minY - pad);
+    const sw = Math.min(w - sx, maxX - minX + 1 + pad * 2);
+    const sh = Math.min(h - sy, maxY - minY + 1 + pad * 2);
+
+    const out = document.createElement('canvas');
+    out.width = sw;
+    out.height = sh;
+    const oCtx = out.getContext('2d');
+    if (whiteBg) {
+      oCtx.fillStyle = '#FFFFFF';
+      oCtx.fillRect(0, 0, sw, sh);
+    }
+    oCtx.drawImage(canvas, sx, sy, sw, sh, 0, 0, sw, sh);
+    return out;
+  }
+
+  function getPointerCoords(event) {
+    const rect = canvas.getBoundingClientRect();
+    return {
+      x: ((event.clientX - rect.left) / rect.width) * canvas.width,
+      y: ((event.clientY - rect.top) / rect.height) * canvas.height,
+    };
+  }
+
+  if (canvas && ctx) {
+    canvas.addEventListener('pointerdown', (e) => {
+      if (inputMode !== 'hand') return;
+      e.preventDefault();
+      errEl.hidden = true;
+      canvas.setPointerCapture(e.pointerId);
+      isDrawing = true;
+      activeStroke = {
+        color: inkColor,
+        width: strokeWidth,
+        points: [getPointerCoords(e)],
+      };
+      strokes.push(activeStroke);
+      renderCanvas();
+    });
+
+    canvas.addEventListener('pointermove', (e) => {
+      if (!isDrawing || !activeStroke || inputMode !== 'hand') return;
+      e.preventDefault();
+      activeStroke.points.push(getPointerCoords(e));
+      renderCanvas();
+    });
+
+    const endDraw = (e) => {
+      if (!isDrawing) return;
+      isDrawing = false;
+      activeStroke = null;
+      try {
+        if (canvas.hasPointerCapture(e.pointerId)) {
+          canvas.releasePointerCapture(e.pointerId);
+        }
+      } catch {
+        // Ignore pointer capture release errors
+      }
+    };
+
+    canvas.addEventListener('pointerup', endDraw);
+    canvas.addEventListener('pointercancel', endDraw);
+  }
+
+  inputModeBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      inputMode = btn.dataset.sigInputMode === 'type' ? 'type' : 'hand';
+      inputModeBtns.forEach((b) => {
+        b.setAttribute('aria-pressed', String(b === btn));
+      });
+      if (handControls) handControls.hidden = inputMode !== 'hand';
+      if (typeControls) typeControls.hidden = inputMode !== 'type';
+      if (errEl) errEl.hidden = true;
+      renderCanvas();
+    });
+  });
+
+  if (typedTextInput) {
+    typedTextInput.addEventListener('input', () => {
+      if (errEl) errEl.hidden = true;
+      renderCanvas();
+    });
+  }
+
+  if (typedFontSelect) {
+    typedFontSelect.addEventListener('change', () => {
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(renderCanvas);
+      }
+      renderCanvas();
+    });
+  }
+
+  colorBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      inkColor = btn.dataset.sigColor || '#0F172A';
+      colorBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      if (inputMode === 'type') renderCanvas();
+    });
+  });
+
+  widthBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      strokeWidth = Number(btn.dataset.sigWidth) || 5;
+      widthBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    });
+  });
+
+  if (undoBtn) {
+    undoBtn.addEventListener('click', () => {
+      if (inputMode === 'hand' && strokes.length > 0) {
+        strokes.pop();
+        renderCanvas();
+      }
+    });
+  }
+
+  if (clearBtn) {
+    clearBtn.addEventListener('click', () => {
+      strokes = [];
+      if (typedTextInput) typedTextInput.value = '';
+      if (errEl) errEl.hidden = true;
+      renderCanvas();
+      showToast(M.assinatura.cleared);
+    });
+  }
+
+  function triggerDownload(whiteBg) {
+    const exported = getCroppedExportCanvas(whiteBg);
+    if (!exported) {
+      if (errEl) {
+        errEl.textContent = M.assinatura.errEmpty;
+        errEl.hidden = false;
+      }
+      return;
+    }
+    if (errEl) errEl.hidden = true;
+    const link = document.createElement('a');
+    link.download = whiteBg ? 'assinatura-fundo-branco.png' : 'assinatura-transparente.png';
+    link.href = exported.toDataURL('image/png');
+    link.click();
+    showToast(M.assinatura.dlSuccess);
+  }
+
+  dlTransBtn?.addEventListener('click', () => triggerDownload(false));
+  dlWhiteBtn?.addEventListener('click', () => triggerDownload(true));
+
+  copyImgBtn?.addEventListener('click', async () => {
+    const exported = getCroppedExportCanvas(false);
+    if (!exported) {
+      if (errEl) {
+        errEl.textContent = M.assinatura.errEmpty;
+        errEl.hidden = false;
+      }
+      return;
+    }
+    if (errEl) errEl.hidden = true;
+    try {
+      if (typeof ClipboardItem === 'undefined' || !navigator.clipboard?.write) {
+        showToast(M.assinatura.copyImgUnsupported, 'error');
+        return;
+      }
+      const blob = await new Promise((resolve) => exported.toBlob(resolve, 'image/png'));
+      if (!blob) throw new Error('Empty blob');
+      await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+      showToast(M.assinatura.copyImgSuccess);
+    } catch {
+      showToast(M.assinatura.copyImgUnsupported, 'error');
+    }
+  });
+
+  mainTabBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.sigTab === 'email' ? 'email' : 'draw';
+      mainTabBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      if (panelDraw) panelDraw.hidden = target !== 'draw';
+      if (panelEmail) panelEmail.hidden = target !== 'email';
+    });
+  });
+
+  // Tab 2: Email signature builder
+  const emName = document.getElementById('sig-em-name');
+  const emRole = document.getElementById('sig-em-role');
+  const emCompany = document.getElementById('sig-em-company');
+  const emPhone = document.getElementById('sig-em-phone');
+  const emEmail = document.getElementById('sig-em-email');
+  const emSite = document.getElementById('sig-em-website');
+  const emSocial = document.getElementById('sig-em-social');
+  const emPreview = document.getElementById('sig-email-preview');
+  const emColorBtns = Array.from(document.querySelectorAll('[data-sig-em-color]'));
+  const emLayoutBtns = Array.from(document.querySelectorAll('[data-sig-em-layout]'));
+  const emCopyRichBtn = document.getElementById('sig-em-copy-rich');
+  const emCopyHtmlBtn = document.getElementById('sig-em-copy-html');
+  const emResetBtn = document.getElementById('sig-em-reset');
+
+  let emAccent = '#171A3B';
+  let emLayout = 'classic';
+  let lastEmailHtml = '';
+  let lastEmailPlain = '';
+
+  function buildEmailSignature() {
+    const rawName = (emName?.value || '').trim() || M.assinatura.defaultName;
+    const rawRole = (emRole?.value || '').trim();
+    const rawCompany = (emCompany?.value || '').trim();
+    const rawPhone = (emPhone?.value || '').trim();
+    const rawEmail = (emEmail?.value || '').trim();
+    const rawSite = (emSite?.value || '').trim();
+    const rawSocial = (emSocial?.value || '').trim();
+
+    const safeName = escapeSigHtml(rawName);
+    const safeRole = escapeSigHtml(rawRole);
+    const safeCompany = escapeSigHtml(rawCompany);
+    const safePhone = escapeSigHtml(rawPhone);
+    const safeEmail = escapeSigHtml(rawEmail);
+
+    const phoneDigits = rawPhone.replace(/\D+/g, '');
+    const waHref = phoneDigits.length >= 8 ? `https://wa.me/${phoneDigits}` : '';
+    const siteHref = sanitizeSigUrl(rawSite);
+    const safeSiteDisplay = escapeSigHtml(rawSite.replace(/^https?:\/\//i, '').replace(/\/+$/, ''));
+    const safeSocial = escapeSigHtml(rawSocial);
+
+    const initials = rawName
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((p) => p[0].toUpperCase())
+      .join('') || 'CP';
+
+    const roleLine = [safeRole, safeCompany].filter(Boolean).join(' · ');
+
+    const contactParts = [];
+    if (safePhone) {
+      contactParts.push(
+        waHref
+          ? `<a href="${escapeSigHtml(waHref)}" style="color:#334155;text-decoration:none;" target="_blank" rel="noopener noreferrer">WhatsApp: ${safePhone}</a>`
+          : `<span>${safePhone}</span>`
+      );
+    }
+    if (safeEmail) {
+      contactParts.push(
+        `<a href="mailto:${safeEmail}" style="color:#334155;text-decoration:none;">${safeEmail}</a>`
+      );
+    }
+    if (safeSiteDisplay && siteHref) {
+      contactParts.push(
+        `<a href="${escapeSigHtml(siteHref)}" style="color:${emAccent};font-weight:600;text-decoration:none;" target="_blank" rel="noopener noreferrer">${safeSiteDisplay}</a>`
+      );
+    }
+    if (safeSocial) {
+      contactParts.push(`<span style="color:#475569;">${safeSocial}</span>`);
+    }
+
+    const contactRowsHtml = contactParts
+      .map(
+        (item) =>
+          `<tr><td style="padding:2px 0;font-size:13px;line-height:1.45;color:#334155;">${item}</td></tr>`
+      )
+      .join('');
+
+    let html = '';
+    if (emLayout === 'modern') {
+      html = `<table cellpadding="0" cellspacing="0" border="0" style="font-family:Arial,Helvetica,sans-serif;color:#0f172a;border-collapse:collapse;">
+  <tr>
+    <td style="vertical-align:top;padding-right:16px;">
+      <div style="width:52px;height:52px;border-radius:12px;background-color:${emAccent};color:#ffffff;font-size:18px;font-weight:700;line-height:52px;text-align:center;">${escapeSigHtml(initials)}</div>
+    </td>
+    <td style="vertical-align:top;border-left:2px solid ${emAccent};padding-left:16px;">
+      <table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
+        <tr><td style="font-size:16px;font-weight:700;color:#0f172a;line-height:1.3;">${safeName}</td></tr>
+        ${roleLine ? `<tr><td style="padding:2px 0 8px 0;font-size:13px;font-weight:600;color:${emAccent};line-height:1.35;">${roleLine}</td></tr>` : ''}
+        ${contactRowsHtml}
+      </table>
+    </td>
+  </tr>
+</table>`;
+    } else if (emLayout === 'minimal') {
+      const inlineContacts = contactParts.join(' <span style="color:#cbd5e1;">|</span> ');
+      html = `<table cellpadding="0" cellspacing="0" border="0" style="font-family:Arial,Helvetica,sans-serif;color:#0f172a;border-collapse:collapse;">
+  <tr>
+    <td style="padding-bottom:6px;border-bottom:2px solid ${emAccent};">
+      <div style="font-size:16px;font-weight:700;color:#0f172a;line-height:1.3;">${safeName}</div>
+      ${roleLine ? `<div style="font-size:13px;font-weight:600;color:${emAccent};margin-top:2px;">${roleLine}</div>` : ''}
+    </td>
+  </tr>
+  ${inlineContacts ? `<tr><td style="padding-top:8px;font-size:13px;line-height:1.5;color:#334155;">${inlineContacts}</td></tr>` : ''}
+</table>`;
+    } else {
+      html = `<table cellpadding="0" cellspacing="0" border="0" style="font-family:Arial,Helvetica,sans-serif;color:#0f172a;border-collapse:collapse;">
+  <tr>
+    <td style="border-left:4px solid ${emAccent};padding-left:14px;vertical-align:top;">
+      <table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
+        <tr><td style="font-size:17px;font-weight:700;color:#0f172a;line-height:1.3;">${safeName}</td></tr>
+        ${roleLine ? `<tr><td style="padding:2px 0 8px 0;font-size:13px;font-weight:600;color:${emAccent};line-height:1.35;">${roleLine}</td></tr>` : ''}
+        ${contactRowsHtml}
+      </table>
+    </td>
+  </tr>
+</table>`;
+    }
+
+    lastEmailHtml = html;
+    lastEmailPlain = [
+      rawName,
+      [rawRole, rawCompany].filter(Boolean).join(' · '),
+      rawPhone,
+      rawEmail,
+      rawSite,
+      rawSocial,
+    ]
+      .filter(Boolean)
+      .join('\n');
+
+    if (emPreview) {
+      emPreview.innerHTML = html;
+    }
+  }
+
+  [emName, emRole, emCompany, emPhone, emEmail, emSite, emSocial].forEach((el) => {
+    el?.addEventListener('input', buildEmailSignature);
+  });
+
+  emColorBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      emAccent = btn.dataset.sigEmColor || '#171A3B';
+      emColorBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      buildEmailSignature();
+    });
+  });
+
+  emLayoutBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      emLayout = btn.dataset.sigEmLayout || 'classic';
+      emLayoutBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      buildEmailSignature();
+    });
+  });
+
+  emCopyRichBtn?.addEventListener('click', async () => {
+    if (!lastEmailHtml) return;
+    try {
+      if (typeof ClipboardItem !== 'undefined' && navigator.clipboard?.write) {
+        await navigator.clipboard.write([
+          new ClipboardItem({
+            'text/html': new Blob([lastEmailHtml], { type: 'text/html' }),
+            'text/plain': new Blob([lastEmailPlain], { type: 'text/plain' }),
+          }),
+        ]);
+        showToast(M.assinatura.copyEmailSuccess);
+        return;
+      }
+      throw new Error('ClipboardItem unavailable');
+    } catch {
+      try {
+        const range = document.createRange();
+        range.selectNodeContents(emPreview);
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        document.execCommand('copy');
+        sel.removeAllRanges();
+        showToast(M.assinatura.copyEmailSuccess);
+      } catch {
+        showToast(M.copyErr, 'error');
+      }
+    }
+  });
+
+  emCopyHtmlBtn?.addEventListener('click', async () => {
+    if (!lastEmailHtml) return;
+    try {
+      await navigator.clipboard.writeText(lastEmailHtml);
+      showToast(M.assinatura.copyHtmlSuccess);
+    } catch {
+      showToast(M.copyErr, 'error');
+    }
+  });
+
+  emResetBtn?.addEventListener('click', () => {
+    if (emName) emName.value = M.assinatura.defaultName;
+    if (emRole) emRole.value = M.assinatura.defaultRole;
+    if (emCompany) emCompany.value = M.assinatura.defaultCompany;
+    if (emPhone) emPhone.value = M.assinatura.defaultPhone;
+    if (emEmail) emEmail.value = M.assinatura.defaultEmail;
+    if (emSite) emSite.value = M.assinatura.defaultSite;
+    if (emSocial) emSocial.value = '@f2.apps';
+    buildEmailSignature();
+    showToast(M.assinatura.cleared);
+  });
+
+  if (emName && !emName.value) emName.value = M.assinatura.defaultName;
+  if (emRole && !emRole.value) emRole.value = M.assinatura.defaultRole;
+  if (emCompany && !emCompany.value) emCompany.value = M.assinatura.defaultCompany;
+  if (emPhone && !emPhone.value) emPhone.value = M.assinatura.defaultPhone;
+  if (emEmail && !emEmail.value) emEmail.value = M.assinatura.defaultEmail;
+  if (emSite && !emSite.value) emSite.value = M.assinatura.defaultSite;
+  if (emSocial && !emSocial.value) emSocial.value = '@f2.apps';
+  buildEmailSignature();
+}
+
+/* ------------------------------------------------------------
    BOOTSTRAP POR PÁGINA
    ------------------------------------------------------------ */
 initLanguageSwitcher();
@@ -4723,6 +5305,7 @@ if (page === 'calculadora-imc') setupCalculadoraImc();
 if (page === 'link-whatsapp') setupLinkWhatsapp();
 if (page === 'gerador-recibo') setupGeradorRecibo();
 if (page === 'margem-lucro') setupMargemLucro();
+if (page === 'gerador-assinatura') setupGeradorAssinatura();
 
 // Os apps 100% em memória NÃO inicializam nem gravam no PGlite.
 const PGLITE_PAGES = new Set([
